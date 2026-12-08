@@ -1,0 +1,18 @@
+---
+import type { VerificationCopy } from '../i18n/messages';
+
+type Props = {
+  copy: VerificationCopy;
+};
+
+const { copy } = Astro.props;
+---
+
+<div class="theme-control">
+  <label for="theme-select">{copy.themeLabel}</label>
+  <select id="theme-select" data-theme-select>
+    <option value="system">{copy.themeSystem}</option>
+    <option value="light">{copy.themeLight}</option>
+    <option value="dark">{copy.themeDark}</option>
+  </select>
+</div>

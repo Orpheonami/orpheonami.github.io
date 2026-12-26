@@ -1,0 +1,64 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import type { Locale, VerificationCopy } from '../i18n/messages';
+import ThemeSelect from '../components/ThemeSelect.astro';
+import '../styles/site.css';
+
+type Props = {
+  locale: Locale;
+  copy: VerificationCopy;
+};
+
+const { locale, copy } = Astro.props;
+const englishUrl = getRelativeLocaleUrl('en');
+const spanishUrl = getRelativeLocaleUrl('es');
+---
+
+<!doctype html>
+<html lang={locale} data-theme="system">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content={copy.description} />
+    <title>{copy.pageTitle}</title>
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('orpheonami-theme');
+        if (theme === 'system' || theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">
+      {copy.skipLink}
+    </a>
+    <div class="site-frame">
+      <header class="site-header">
+        <a class="wordmark" href={getRelativeLocaleUrl(locale)}>
+          Orpheonami
+        </a>
+        <nav class="language-nav" aria-label={copy.languageNav}>
+          <a href={englishUrl} aria-current={locale === 'en' ? 'page' : undefined}>
+            English
+          </a>
+          <a href={spanishUrl} aria-current={locale === 'es' ? 'page' : undefined}>
+            Español
+          </a>
+        </nav>
+        <ThemeSelect copy={copy} />
+      </header>
+      <main id="main-content">
+        <slot />
+      </main>
+      <footer class="site-footer">
+        <p>{copy.footer}</p>
+      </footer>
+    </div>
+    <script>
+      import '../scripts/theme.ts';
+    </script>
+  </body>
+</html>

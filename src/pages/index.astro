@@ -1,0 +1,20 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+const englishUrl = getRelativeLocaleUrl('en');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content={`0;url=${englishUrl}`} />
+    <title>Orpheonami</title>
+  </head>
+  <body>
+    <p>
+      <a href={englishUrl}>Continue in English</a>
+    </p>
+  </body>
+</html>

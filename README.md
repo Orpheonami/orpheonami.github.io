@@ -1,3 +1,68 @@
 # Orpheonami Web
 
-Official website project for Orpheonami. This repository is being initialized; foundation work will be developed on `chore/web-foundation`.
+The official website for the Orpheonami client and daemon. This repository contains the website only; its milestones are tracked separately from the software releases.
+
+WEB-00 provides the static site foundation and two temporary pages for checking language routes, the GitHub Pages base path, and theme preferences. The definitive home page and the rest of the site are later milestones.
+
+## Requirements
+
+- Node.js 26.13.0 (Astro 7.4.14 requires Node.js 22.23.4 or newer)
+- pnpm 12.27.0
+
+Install dependencies and the browser used by the end-to-end tests:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm exec playwright install chromium
+```
+
+## Local development
+
+```sh
+pnpm dev
+```
+
+The current verification pages are available at `/Orpheonami-Web/en/` and `/Orpheonami-Web/es/`. The repository root redirects to English. Internal routes use Astro's i18n helpers so they retain the GitHub Pages base path.
+
+Useful checks:
+
+```sh
+pnpm format
+pnpm format:check
+pnpm lint
+pnpm check
+pnpm build
+pnpm test:e2e
+pnpm verify
+```
+
+`pnpm test:e2e` builds the static site, serves the production output locally, and tests both language routes, theme behavior, base-path links, JavaScript-free navigation, and axe checks for WCAG 2.2 AA rules.
+
+## Architecture
+
+- Astro 7.4.14 with static output and native i18n routing.
+- TypeScript 6.0.3 in Astro's strictest configuration.
+- pnpm 12.27.0 with exact direct dependency versions and a committed lockfile.
+- Native CSS custom properties for light, dark, and system themes. The WEB-00 layout uses neutral provisional colors; visual identity work belongs to WEB-01.
+- Astro Content Collections for Markdown documentation and blog entries. MDX is not installed until a content need justifies it.
+- ESLint covers the TypeScript files; `astro check` covers Astro templates and project types; Prettier formats the project.
+- Playwright and axe-core provide initial browser and accessibility checks.
+
+No UI framework, analytics service, donation provider, or backend is included.
+
+## GitHub Pages
+
+`astro.config.mjs` sets the site URL to `https://spicymip.github.io` and the repository base path to `/Orpheonami-Web`. The deploy workflow is manual-only and restricted to `main`; it has not been run. GitHub Pages must remain disabled until the publication milestone is approved.
+
+## Website milestones
+
+- WEB-00: Audit and foundations
+- WEB-01: Design system
+- WEB-02: Home page
+- WEB-03: Download center
+- WEB-04: Documentation
+- WEB-05: Blog and devlogs
+- WEB-06: Community and contributions
+- WEB-07: Privacy, security, SEO, and quality
+- WEB-08: Initial publication
+- WEB-09: Release and changelog automation

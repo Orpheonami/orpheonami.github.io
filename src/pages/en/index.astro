@@ -1,0 +1,36 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { verificationCopy } from '../../i18n/messages';
+
+const copy = verificationCopy.en;
+const englishUrl = getRelativeLocaleUrl('en');
+const spanishUrl = getRelativeLocaleUrl('es');
+---
+
+<SiteLayout locale="en" copy={copy}>
+  <section class="page-grid" aria-labelledby="page-title">
+    <div>
+      <p class="page-context">{copy.context}</p>
+      <h1 id="page-title">{copy.heading}</h1>
+      <p class="introduction">{copy.introduction}</p>
+      <p class="details">{copy.details}</p>
+    </div>
+    <aside class="route-index" aria-labelledby="routes-heading">
+      <h2 id="routes-heading">{copy.routesHeading}</h2>
+      <p>{copy.routesIntroduction}</p>
+      <dl class="route-list">
+        <dt>{copy.englishRoute}</dt>
+        <dd>
+          <a href={englishUrl}>{englishUrl}</a>
+        </dd>
+        <dt>{copy.spanishRoute}</dt>
+        <dd>
+          <a href={spanishUrl}>{spanishUrl}</a>
+        </dd>
+        <dt>{copy.defaultLanguage}</dt>
+        <dd>{copy.defaultLanguageValue}</dd>
+      </dl>
+    </aside>
+  </section>
+</SiteLayout>

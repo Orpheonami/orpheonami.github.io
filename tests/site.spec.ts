@@ -1,101 +1,138 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-test('localized routes keep the GitHub Pages base path', async ({ page }) => {
+test('the repository root routes to the English default', async ({ page }) => {
+  await page.goto('');
+
+  await expect(page).toHaveURL(/\/Orpheonami-Web\/en\/$/);
+  await expect(page).toHaveTitle('Orpheonami · Soulseek client');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
+test('localized navigation and assets keep the GitHub Pages base path', async ({ page }) => {
   await page.goto('en/');
 
-  await expect(page).toHaveTitle('Orpheonami · Web foundation');
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('link', { name: 'Español' })).toHaveAttribute(
-    'href',
-    '/Orpheonami-Web/es/',
-  );
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Find files on\s*Soulseek\./);
   const internalLinks = await page
     .locator('a[href^="/"]')
     .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
   expect(internalLinks.length).toBeGreaterThan(0);
   expect(internalLinks.every((href) => href.startsWith('/Orpheonami-Web/'))).toBe(true);
 
-  await page.getByRole('link', { name: 'Español' }).click();
+  const images = await page.locator('img').evaluateAll((items) =>
+    items.map((item) => ({
+      src: item.getAttribute('src') ?? '',
+      loaded: item instanceof HTMLImageElement && item.complete && item.naturalWidth > 0,
+    })),
+  );
+  expect(images.every((image) => image.src.startsWith('/Orpheonami-Web/'))).toBe(true);
+  expect(images.filter((image) => image.loaded).length).toBeGreaterThan(0);
+
+  await page.getByRole('link', { name: 'ES', exact: true }).click();
   await expect(page).toHaveURL(/\/Orpheonami-Web\/es\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Fundamentos web');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Busca en\s*Soulseek\./);
 });
 
-test('the repository root routes to the English default', async ({ page }) => {
-  await page.goto('');
+for (const locale of ['en', 'es'] as const) {
+  test(`${locale} links reach the client and architecture sections`, async ({ page }) => {
+    await page.goto(`${locale}/`);
+    const client = locale === 'en' ? 'View client features' : 'Ver funciones del cliente';
+    const architecture = locale === 'en' ? 'How it connects' : 'Cómo se conecta';
 
-  await expect(page).toHaveURL(/\/Orpheonami-Web\/en\/$/);
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await page.getByRole('link', { name: client }).click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/#features$`));
+    await expect(page.locator('#features')).toBeVisible();
+
+    await page.getByRole('link', { name: architecture }).first().click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/#architecture$`));
+    await expect(page.locator('#architecture')).toBeVisible();
+    await expect(page.locator('.connection-path li')).toHaveCount(3);
+  });
+}
+
+test('the support link opens the provided Ko-fi page', async ({ page }) => {
+  await page.route('https://ko-fi.com/spicymip17', (route) =>
+    route.fulfill({ status: 200, contentType: 'text/html', body: 'Ko-fi' }),
+  );
+  await page.goto('es/');
+  const support = page.getByRole('link', { name: 'Apoyar en Ko-fi' });
+  await expect(support).toHaveAttribute('href', 'https://ko-fi.com/spicymip17');
+  await support.click();
+  await expect(page).toHaveURL('https://ko-fi.com/spicymip17');
 });
 
 test('theme selection is applied and saved across reloads', async ({ page }) => {
   await page.goto('en/');
+  const theme = page.getByLabel('Theme');
+  await theme.selectOption('dark');
 
-  const themeSelect = page.getByLabel('Theme');
-  await themeSelect.selectOption('dark');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(24, 30, 31)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(15, 31, 36)');
   expect(await page.evaluate(() => localStorage.getItem('orpheonami-theme'))).toBe('dark');
 
   await page.reload();
-  await expect(themeSelect).toHaveValue('dark');
+  await expect(theme).toHaveValue('dark');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
 test('system theme follows the browser preference until changed', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('en/');
-
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'system');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(24, 30, 31)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(15, 31, 36)');
 
   await page.getByLabel('Theme').selectOption('light');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(241, 240, 235)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 247, 225)');
 });
 
-test('localized navigation works when JavaScript is disabled', async ({ browser }) => {
+test('localized navigation works without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({
     baseURL: 'http://127.0.0.1:4321/Orpheonami-Web/',
     javaScriptEnabled: false,
   });
   const page = await context.newPage();
-
   await page.goto('en/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Web foundation');
-  await page.getByRole('link', { name: 'Español' }).click();
+  await page.getByRole('link', { name: 'ES', exact: true }).click();
   await expect(page).toHaveURL(/\/Orpheonami-Web\/es\/$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Fundamentos web');
-
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Busca en/);
   await context.close();
 });
 
-test('keyboard focus is visible and narrow layouts do not scroll horizontally', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 320, height: 568 });
+test('the page is still when reduced motion is requested', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('en/');
-  await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+});
 
-  const skipLink = page.getByRole('link', { name: 'Skip to main content' });
+test('keyboard focus and responsive layouts remain usable', async ({ page }) => {
+  await page.goto('es/');
+  await page.keyboard.press('Tab');
+  const skipLink = page.getByRole('link', { name: 'Saltar al contenido principal' });
   await expect(skipLink).toBeFocused();
   expect(await skipLink.evaluate((element) => getComputedStyle(element).outlineWidth)).toBe('3px');
 
-  for (const width of [320, 160]) {
-    await page.setViewportSize({ width, height: 568 });
+  for (const width of [3840, 1920, 900, 320, 160]) {
+    await page.setViewportSize({ width, height: width >= 1920 ? 1080 : 600 });
     const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(documentWidth).toBeLessThanOrEqual(width);
   }
 });
 
-for (const localePath of ['en/', 'es/']) {
-  test(`${localePath} has no WCAG 2.2 AA axe violations`, async ({ page }) => {
-    await page.goto(localePath);
-
-    const results = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-      .analyze();
-
-    expect(results.violations).toEqual([]);
-  });
+for (const locale of ['en', 'es'] as const) {
+  for (const theme of ['light', 'dark'] as const) {
+    for (const width of [320, 1920]) {
+      test(`${locale} in ${theme} at ${width}px has no automated WCAG 2.2 AA violations`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`${locale}/`);
+        await page.getByLabel(locale === 'en' ? 'Theme' : 'Tema').selectOption(theme);
+        const results = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+          .analyze();
+        expect(results.violations).toEqual([]);
+      });
+    }
+  }
 }

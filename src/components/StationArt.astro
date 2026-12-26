@@ -1,0 +1,82 @@
+---
+import PixelIcon from './PixelIcon.astro';
+
+type Props = { kind: 'client' | 'daemon' | 'network' };
+const { kind } = Astro.props;
+const brand = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/brand`;
+const peers = [
+  { x: 70, y: 86, r: 62, icon: 'music' },
+  { x: 214, y: 62, r: 54, icon: 'books' },
+  { x: 150, y: 170, r: 78, icon: 'folder' },
+  { x: 262, y: 176, r: 50, icon: 'games' },
+  { x: 40, y: 212, r: 42, icon: 'film' },
+] as const;
+---
+
+<svg
+  class:list={['station-art', `station-${kind}`]}
+  viewBox="0 0 320 260"
+  width="320"
+  height="260"
+  aria-hidden="true"
+  focusable="false"
+>
+  {kind === 'client' && (
+    <>
+      <path class="fill-ink" d="M10 8h300v196H10zM120 204h80v26h-80zM76 230h168v22H76z" />
+      <path class="fill-cream" d="M22 20h276v172H22z" />
+      <path class="fill-ink" d="M22 44h276v4H22z" />
+      {[26, 31, 36].map((y) => (
+        <path class="fill-ink" d={`M30 ${y}h70v2H30zM220 ${y}h70v2h-70z`} />
+      ))}
+      <text class="art-label" x="160" y="38" text-anchor="middle">
+        orpheonami
+      </text>
+      <path class="fill-ink" d="M34 60h200v20H34z" />
+      <path class="fill-cream" d="M37 63h194v14H37z" />
+      <path class="fill-accent" d="M240 60h46v20h-46z" />
+      {[92, 116, 140, 164].map((y, row) => (
+        <>
+          <path class="fill-ink" d={`M34 ${y}h${[92, 128, 74, 110][row]}v5H34z`} />
+          <path class="fill-ink" d={`M34 ${y + 10}h252v2H34z`} />
+          <path
+            class="fill-accent"
+            d={`M204 ${y - 2}h${[82, 50, 66, 24][row]}v8h-${[82, 50, 66, 24][row]}z`}
+          />
+        </>
+      ))}
+    </>
+  )}
+  {kind === 'daemon' && (
+    <>
+      <path class="fill-ink" d="M52 6h216v246H52z" />
+      <path class="fill-lilac" d="M62 16h196v128H62z" />
+      <image href={`${brand}/symbol.svg`} x="96" y="14" width="128" height="128" />
+      <path class="fill-cream" d="M62 154h196v24H62zM62 186h196v24H62zM62 218h196v24H62z" />
+      {[154, 186, 218].map((y, row) => (
+        <>
+          <path
+            class="fill-ink"
+            d={`M72 ${y + 6}h110v2H72zM72 ${y + 11}h110v2H72zM72 ${y + 16}h110v2H72z`}
+          />
+          <path class={row === 0 ? 'fill-accent' : 'fill-ink'} d={`M232 ${y + 7}h16v10h-16z`} />
+        </>
+      ))}
+    </>
+  )}
+  {kind === 'network' &&
+    peers.map((peer) => (
+      <>
+        <circle class="fill-ink" cx={peer.x} cy={peer.y} r={peer.r} />
+        <circle class="fill-lilac" cx={peer.x} cy={peer.y} r={peer.r - 5} />
+        <circle class="fill-ink" cx={peer.x} cy={peer.y} r={peer.r - 12} />
+        <circle class="fill-cream" cx={peer.x} cy={peer.y} r={peer.r - 17} />
+        <PixelIcon
+          name={peer.icon}
+          x={peer.x - (peer.r > 60 ? 28 : 14)}
+          y={peer.y - (peer.r > 60 ? 28 : 14)}
+          size={peer.r > 60 ? 56 : 28}
+        />
+      </>
+    ))}
+</svg>

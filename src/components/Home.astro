@@ -1,0 +1,110 @@
+---
+import { siteCopy, type Locale } from '../i18n/messages';
+import ClientDesktop from './ClientDesktop.astro';
+import HeroLettering from './HeroLettering.astro';
+import PixelIcon from './PixelIcon.astro';
+import StationArt from './StationArt.astro';
+import Strings from './Strings.astro';
+import Waves from './Waves.astro';
+
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const copy = siteCopy[locale];
+const mediaKinds = ['music', 'books', 'film', 'series', 'games'] as const;
+const stations = ['client', 'daemon', 'network'] as const;
+const cable =
+  'M250 150H470a88 88 0 1 0-88-88V90a60 60 0 0 0 60 60H780M780 150H1010a70 70 0 0 0 70-70V70a70 70 0 0 1 140 0V80a70 70 0 0 0 70 70H1380';
+const swell = (position: number) =>
+  0.42 - 0.34 * Math.sin(position * Math.PI * 1.7 + 0.2) + 0.08 * Math.sin(position * 11);
+---
+
+<section class="hero" aria-labelledby="page-title">
+  <div class="hero-text">
+    <h1 id="page-title">
+      <span>{copy.heroStart}</span>
+      <span>{copy.heroEnd}</span>
+    </h1>
+    <div class="hero-aside">
+      <p>{copy.heroIntro}</p>
+      <div class="hero-actions">
+        <a class="action action-solid" href="#features">
+          {copy.exploreClient}
+        </a>
+        <a class="action" href="#architecture">
+          {copy.howItConnects}
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-lettering">
+    <HeroLettering variant="wide" />
+    <HeroLettering variant="tall" />
+    <p class="hero-note">{copy.heroNote}</p>
+  </div>
+</section>
+
+<section class="tracks" aria-labelledby="tracks-title">
+  <div class="tracks-heading">
+    <h2 id="tracks-title">{copy.mediaTitle}</h2>
+    <p>{copy.mediaIntro}</p>
+  </div>
+  <ol class="track-list">
+    {mediaKinds.map((kind, index) => (
+      <li class="track" style={`--n:${index + 1}`}>
+        <h3>{copy.media[kind].name}</h3>
+        <ul>
+          {copy.media[kind].files.map((file) => (
+            <li>
+              <PixelIcon name={kind} />
+              {file}
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section id="features" class="client" aria-labelledby="client-title" tabindex="-1">
+  <Waves class="client-waves" width={1920} height={900} radius={150} crest={swell} />
+  <div class="client-heading">
+    <h2 id="client-title">{copy.clientTitle}</h2>
+    <p>{copy.clientIntro}</p>
+  </div>
+  <ClientDesktop copy={copy} />
+  <p class="client-caption">{copy.displayCaption}</p>
+  <div class="client-more">
+    <h3>{copy.moreTitle}</h3>
+    <ul>
+      {copy.moreFeatures.map((feature) => (
+        <li>{feature}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section id="architecture" class="architecture" aria-labelledby="architecture-title" tabindex="-1">
+  <h2 id="architecture-title">{copy.architectureTitle}</h2>
+  <p class="architecture-intro">{copy.architectureIntro}</p>
+  <div class="connection">
+    <svg
+      class="cable"
+      viewBox="0 0 1600 220"
+      width="1600"
+      height="220"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <Strings d={cable} line={5} gap={7} />
+    </svg>
+    <ol class="connection-path">
+      {stations.map((station) => (
+        <li>
+          <StationArt kind={station} />
+          <h3>{copy.stations[station].name}</h3>
+          <p>{copy.stations[station].description}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

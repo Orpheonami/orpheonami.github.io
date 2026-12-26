@@ -51,7 +51,7 @@ pnpm verify
 
 The project branding is used with the owner’s approval. Comfortaa, Familjen Grotesk and Silkscreen are distributed under SIL OFL 1.1; their licenses are in `public/fonts/`.
 
-The footer links to the owner’s Ko-fi page. The site loads no Ko-fi scripts and handles no payments.
+The footer links to the owner’s Ko-fi page with the unmodified Ko-fi cup, which Ko-fi lets creators use to promote their page. Ko-fi owns that mark. The site loads no Ko-fi scripts and handles no payments.
 
 No UI framework, analytics service, or backend is included.
 

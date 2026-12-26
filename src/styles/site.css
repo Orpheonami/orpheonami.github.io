@@ -947,6 +947,17 @@ main {
   text-decoration: none;
 }
 
+.footer-inner .ko-fi {
+  grid-auto-flow: column;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.ko-fi img {
+  width: auto;
+  height: 1.5rem;
+}
+
 .footer-inner a:hover {
   background: var(--ink);
   color: var(--paper);

@@ -1,0 +1,83 @@
+---
+import type { siteCopy } from '../i18n/messages';
+import PixelIcon from './PixelIcon.astro';
+
+type Props = { copy: (typeof siteCopy)['en'] };
+const { copy } = Astro.props;
+const { mock, clientFeatures } = copy;
+const results = [
+  { format: 'FLAC', icon: 'music', size: '312 MB' },
+  { format: 'EPUB', icon: 'books', size: '2 MB' },
+  { format: 'MKV', icon: 'film', size: '1.4 GB' },
+  { format: 'MP3', icon: 'music', size: '9 MB' },
+  { format: 'PDF', icon: 'books', size: '18 MB' },
+] as const;
+const users = ['vinilo78', 'biblioteca', 'nitrato', 'orfeo', 'papiro'];
+const transfers = [
+  { icon: 'film', done: 17 },
+  { icon: 'music', done: 24 },
+  { icon: 'games', done: 6 },
+] as const;
+const blocks = 24;
+const windows = ['search', 'transfers', 'shared', 'chat'] as const;
+---
+
+<div class="desktop">
+  {windows.map((name) => (
+    <article class:list={['window', `window-${name}`]}>
+      <header class="window-bar">
+        <h3>{clientFeatures[name].title}</h3>
+      </header>
+      <p class="window-text">{clientFeatures[name].description}</p>
+      <div class="window-body" aria-hidden="true">
+        {name === 'search' && (
+          <>
+            <div class="mock-query">
+              <span class="mock-input">{mock.query}</span>
+              <span class="mock-button">{mock.search}</span>
+            </div>
+            <div class="mock-results">
+              {results.map((row, index) => (
+                <div class:list={['mock-row', { 'is-selected': index === 2 }]}>
+                  <PixelIcon name={row.icon} />
+                  <span class="mock-name">{mock.results[index]}</span>
+                  <span class="mock-extra">{users[index]}</span>
+                  <span class="mock-format">{row.format}</span>
+                  <span class="mock-size">{row.size}</span>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+        {name === 'transfers' &&
+          transfers.map((transfer, index) => (
+            <div class="mock-transfer">
+              <PixelIcon name={transfer.icon} />
+              <span class="mock-name">{mock.transfers[index]}</span>
+              <span class="mock-blocks">
+                {Array.from({ length: blocks }, (_, block) => (
+                  <i class:list={{ 'is-done': block < transfer.done }} />
+                ))}
+              </span>
+            </div>
+          ))}
+        {name === 'shared' && (
+          <ul class="mock-tree">
+            {mock.folders.map((folder) => (
+              <li>
+                <PixelIcon name="folder" />
+                {folder}
+              </li>
+            ))}
+          </ul>
+        )}
+        {name === 'chat' &&
+          mock.messages.map((message, index) => (
+            <p class="mock-message">
+              <b>{['nitrato', 'papiro', 'nitrato'][index]}</b> {message}
+            </p>
+          ))}
+      </div>
+    </article>
+  ))}
+</div>

@@ -1,17 +1,17 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import type { Locale, VerificationCopy } from '../i18n/messages';
+import type { Locale } from '../i18n/messages';
+import { siteCopy } from '../i18n/messages';
 import ThemeSelect from '../components/ThemeSelect.astro';
+import Waves from '../components/Waves.astro';
 import '../styles/site.css';
 
-type Props = {
-  locale: Locale;
-  copy: VerificationCopy;
-};
-
-const { locale, copy } = Astro.props;
-const englishUrl = getRelativeLocaleUrl('en');
-const spanishUrl = getRelativeLocaleUrl('es');
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const copy = siteCopy[locale];
+const homeUrl = getRelativeLocaleUrl(locale);
+const brand = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/brand`;
+const surf = (position: number) => 0.58 - 0.54 * Math.exp(-(((position - 0.86) / 0.17) ** 2));
 ---
 
 <!doctype html>
@@ -21,6 +21,7 @@ const spanishUrl = getRelativeLocaleUrl('es');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content={copy.description} />
+    <link rel="icon" type="image/svg+xml" href={`${brand}/icon.svg`} />
     <title>{copy.pageTitle}</title>
     <script is:inline>
       try {
@@ -31,32 +32,73 @@ const spanishUrl = getRelativeLocaleUrl('es');
       } catch {}
     </script>
   </head>
-  <body>
+  <body id="site-top">
     <a class="skip-link" href="#main-content">
       {copy.skipLink}
     </a>
-    <div class="site-frame">
-      <header class="site-header">
-        <a class="wordmark" href={getRelativeLocaleUrl(locale)}>
-          Orpheonami
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href={homeUrl} aria-label="Orpheonami">
+          <img class="brand-light" src={`${brand}/wordmark.svg`} width="1620" height="380" alt="" />
+          <img
+            class="brand-dark"
+            src={`${brand}/wordmark-dark.svg`}
+            width="1620"
+            height="380"
+            alt=""
+          />
         </a>
-        <nav class="language-nav" aria-label={copy.languageNav}>
-          <a href={englishUrl} aria-current={locale === 'en' ? 'page' : undefined}>
-            English
+        <nav class="primary-nav" aria-label={copy.primaryNav}>
+          <a href={homeUrl} aria-current="page">
+            {copy.overview}
           </a>
-          <a href={spanishUrl} aria-current={locale === 'es' ? 'page' : undefined}>
-            Español
-          </a>
+          <a href={`${homeUrl}#features`}>{copy.features}</a>
+          <a href={`${homeUrl}#architecture`}>{copy.architecture}</a>
         </nav>
-        <ThemeSelect copy={copy} />
-      </header>
-      <main id="main-content">
-        <slot />
-      </main>
-      <footer class="site-footer">
-        <p>{copy.footer}</p>
-      </footer>
-    </div>
+        <div class="header-tools">
+          <nav class="language-nav" aria-label={copy.languageNav}>
+            <a
+              href={getRelativeLocaleUrl('en')}
+              lang="en"
+              hreflang="en"
+              aria-current={locale === 'en' ? 'page' : undefined}
+            >
+              EN
+            </a>
+            <a
+              href={getRelativeLocaleUrl('es')}
+              lang="es"
+              hreflang="es"
+              aria-current={locale === 'es' ? 'page' : undefined}
+            >
+              ES
+            </a>
+          </nav>
+          <ThemeSelect copy={copy} />
+        </div>
+      </div>
+    </header>
+    <main id="main-content">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <Waves
+        class="footer-waves"
+        width={1920}
+        height={320}
+        radius={80}
+        crest={surf}
+        align="xMaxYMin"
+      />
+      <div class="footer-inner">
+        <p>{copy.footerNote}</p>
+        <a class="ko-fi" href="https://ko-fi.com/spicymip17">
+          <img src={`${brand}/ko-fi-symbol.svg`} width="241" height="194" alt="" />
+          {copy.supportOnKoFi}
+        </a>
+        <a href="#site-top">{copy.backToTop}</a>
+      </div>
+    </footer>
     <script>
       import '../scripts/theme.ts';
     </script>

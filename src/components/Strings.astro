@@ -1,0 +1,11 @@
+---
+type Props = { d: string; line?: number; gap?: number; class?: string };
+const { d, line = 6, gap = 10, class: className } = Astro.props;
+const widths = [5 * line + 4 * gap, 3 * line + 4 * gap, 3 * line + 2 * gap, line + 2 * gap, line];
+---
+
+<g class:list={['strings', className]} fill="none">
+  {widths.map((width) => (
+    <path d={d} stroke-width={width} pathLength="1" />
+  ))}
+</g>

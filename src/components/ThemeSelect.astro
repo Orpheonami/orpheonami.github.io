@@ -1,10 +1,7 @@
 ---
-import type { VerificationCopy } from '../i18n/messages';
+import { siteCopy } from '../i18n/messages';
 
-type Props = {
-  copy: VerificationCopy;
-};
-
+type Props = { copy: (typeof siteCopy)['en'] };
 const { copy } = Astro.props;
 ---
 

@@ -1,0 +1,91 @@
+---
+import { setLettering } from '../graphics/strings';
+import PixelIcon from './PixelIcon.astro';
+import Strings from './Strings.astro';
+
+type Props = { variant: 'wide' | 'tall' };
+const { variant } = Astro.props;
+const brand = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/brand`;
+
+// The offsets put stems of different lines in one column: p over n (wide), r over h (tall).
+// They stay apart, because joined they read as other letters.
+const wide = variant === 'wide';
+const { d, centers } = wide
+  ? setLettering(
+      [
+        { text: 'orphe', left: 0 },
+        { text: 'onami', left: 163 },
+      ],
+      348,
+      { h: 900, p: 193, i: 900, iTop: -60 },
+    )
+  : setLettering(
+      [
+        { text: 'or', left: 0 },
+        { text: 'phe', left: 0 },
+        { text: 'ona', left: 0 },
+        { text: 'mi', left: 386 },
+      ],
+      348,
+      { h: 193, p: 193, i: 900, iTop: -40 },
+    );
+const at = (key: string) => centers[key] ?? { x: 0, y: 0 };
+const disc = at('o0');
+const book = at(wide ? 'p0' : 'p1');
+const reel = at(wide ? 'o1' : 'o2');
+const game = at(wide ? 'a1' : 'a2');
+const dot = at(wide ? 'i1' : 'i3');
+const dotRadius = wide ? 74 : 38;
+const dotY = dot.y - (wide ? 146 : 92);
+const size = wide ? { width: 1516, height: 618 } : { width: 842, height: 1314 };
+const reelHoles = Array.from({ length: 5 }, (_, index) => {
+  const angle = (index * 2 * Math.PI) / 5 - Math.PI / 2;
+  return { cx: reel.x + 33 * Math.cos(angle), cy: reel.y + 33 * Math.sin(angle) };
+});
+---
+
+<svg
+  class:list={['lettering', `lettering-${variant}`]}
+  viewBox={`0 0 ${size.width} ${size.height}`}
+  width={size.width}
+  height={size.height}
+  aria-hidden="true"
+  focusable="false"
+>
+  <Strings d={d} />
+  <g class="spin">
+    <circle class="fill-ink" cx={disc.x} cy={disc.y} r="58" />
+    {[53, 49, 45, 41, 37, 33].map((r) => (
+      <circle class="groove" cx={disc.x} cy={disc.y} r={r} />
+    ))}
+    <path
+      class="disc-shine"
+      d={`M${disc.x} ${disc.y}l-20-54a58 58 0 0 1 28-3zM${disc.x} ${disc.y}l20 54a58 58 0 0 1-28 3z`}
+    />
+    <circle class="fill-accent" cx={disc.x} cy={disc.y} r="25" />
+    <path
+      class="fill-ink"
+      d={`M${disc.x - 14} ${disc.y - 13}h28v3h-28zM${disc.x - 10} ${disc.y - 7}h20v2h-20zM${disc.x - 12} ${disc.y + 10}h24v2h-24z`}
+    />
+    <circle class="fill-paper" cx={disc.x} cy={disc.y} r="4" />
+  </g>
+  <PixelIcon name="books" x={book.x - 38} y={book.y - 38} size={76} />
+  <g class="spin">
+    <circle class="fill-ink" cx={reel.x} cy={reel.y} r="58" />
+    {reelHoles.map((hole) => (
+      <circle class="fill-paper" cx={hole.cx} cy={hole.cy} r="14" />
+    ))}
+    <circle class="fill-accent" cx={reel.x} cy={reel.y} r="11" />
+  </g>
+  {!wide && <PixelIcon name="series" x={560} y={64} size={154} />}
+  <PixelIcon name="games" x={game.x - 38} y={game.y - 38} size={76} />
+  <circle class="fill-ink" cx={dot.x} cy={dotY} r={dotRadius} />
+  <circle class="fill-cream" cx={dot.x} cy={dotY} r={dotRadius * 0.92} />
+  <image
+    href={`${brand}/symbol.svg`}
+    x={dot.x - dotRadius * 0.68}
+    y={dotY - dotRadius * 0.66}
+    width={dotRadius * 1.36}
+    height={dotRadius * 1.36}
+  />
+</svg>

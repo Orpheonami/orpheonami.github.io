@@ -1,0 +1,42 @@
+---
+import { waveField } from '../graphics/waves';
+
+type Props = {
+  width: number;
+  height: number;
+  radius: number;
+  crest: (position: number) => number;
+  align?: 'xMidYMin' | 'xMaxYMin';
+  class?: string;
+};
+const { width, height, radius, crest, align = 'xMidYMin', class: className } = Astro.props;
+const scales = waveField(width, height, radius, crest);
+const id = `scale-${className ?? 'wave'}`;
+const rings = [1, 0.88, 0.7, 0.58, 0.4, 0.28];
+---
+
+<svg
+  class:list={['waves', className]}
+  viewBox={`0 0 ${width} ${height}`}
+  width={width}
+  height={height}
+  preserveAspectRatio={`${align} slice`}
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <g id={id}>
+      {rings.map((ring, index) => (
+        <circle r={radius * ring} class={index % 2 === 0 ? 'wave-line' : 'wave-gap'} />
+      ))}
+    </g>
+  </defs>
+  {scales.map((scale) => (
+    <use
+      href={`#${id}`}
+      x={scale.x}
+      y={scale.y}
+      class={scale.tone === 0 ? 'wave-bright' : undefined}
+    />
+  ))}
+</svg>

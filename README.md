@@ -2,7 +2,7 @@
 
 The official website for the Orpheonami client and daemon. This repository contains the website only; its milestones are tracked separately from the software releases.
 
-WEB-00 provides the static site foundation and two temporary pages for checking language routes, the GitHub Pages base path, and theme preferences. The definitive home page and the rest of the site are later milestones.
+WEB-01 and WEB-02 provide the visual system and bilingual home page. The home page introduces the client and daemon, with illustrated client windows and a connection diagram. Other pages remain separate milestones.
 
 ## Requirements
 
@@ -22,7 +22,7 @@ pnpm exec playwright install chromium
 pnpm dev
 ```
 
-The current verification pages are available at `/Orpheonami-Web/en/` and `/Orpheonami-Web/es/`. The repository root redirects to English. Internal routes use Astro's i18n helpers so they retain the GitHub Pages base path.
+The home pages are available at `/Orpheonami-Web/en/` and `/Orpheonami-Web/es/`. The repository root redirects to English. Internal routes use Astro's i18n helpers so they retain the GitHub Pages base path.
 
 Useful checks:
 
@@ -43,12 +43,17 @@ pnpm verify
 - Astro 7.4.14 with static output and native i18n routing.
 - TypeScript 6.0.3 in Astro's strictest configuration.
 - pnpm 12.27.0 with exact direct dependency versions and a committed lockfile.
-- Native CSS custom properties for light, dark, and system themes. The WEB-00 layout uses neutral provisional colors; visual identity work belongs to WEB-01.
+- Native CSS custom properties for light, dark, and system themes. The visual system uses the Orpheonami logo palette plus lilac, Comfortaa headings, Familjen Grotesk text and Silkscreen labels.
+- One motif runs through the page: five parallel strings. `src/graphics/strings.ts` draws the hero lettering with them, and they return as track lines, window title bars, the connection cable and the footer waves. `src/graphics/pixels.ts` holds the pixel icons and `src/graphics/waves.ts` the wave pattern. All artwork is generated as SVG at build time.
 - Astro Content Collections for Markdown documentation and blog entries. MDX is not installed until a content need justifies it.
 - ESLint covers the TypeScript files; `astro check` covers Astro templates and project types; Prettier formats the project.
 - Playwright and axe-core provide initial browser and accessibility checks.
 
-No UI framework, analytics service, donation provider, or backend is included.
+The project branding is used with the owner’s approval. Comfortaa, Familjen Grotesk and Silkscreen are distributed under SIL OFL 1.1; their licenses are in `public/fonts/`.
+
+The footer links to the owner’s Ko-fi page. The site loads no Ko-fi scripts and handles no payments.
+
+No UI framework, analytics service, or backend is included.
 
 ## GitHub Pages
 

@@ -2,7 +2,7 @@
 
 The official website for the Orpheonami client and daemon. This repository contains the website only; its milestones are tracked separately from the software releases.
 
-WEB-01 and WEB-02 provide the visual system and bilingual home page. The home page introduces the client and daemon, with illustrated client windows and a connection diagram. Other pages remain separate milestones.
+WEB-01 and WEB-02 provide the visual system and bilingual home page. The home page introduces the client and daemon, with illustrated client windows and a connection diagram. The questions page (`/faq/`) keeps its texts in `src/i18n/faq.ts`. Other pages remain separate milestones.
 
 ## Requirements
 

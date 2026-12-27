@@ -966,6 +966,12 @@ main {
   height: 1.5rem;
 }
 
+.footer-inner a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.35em;
+}
+
 .footer-inner a:hover {
   background: var(--ink);
   color: var(--paper);
@@ -1295,8 +1301,13 @@ main {
     border-top: 0.125rem solid var(--ink);
   }
 
-  .footer-inner a:first-of-type {
+  .footer-inner a:first-of-type,
+  .footer-inner a:last-of-type {
     border-left: 0;
+  }
+
+  .footer-inner a:last-of-type {
+    flex-basis: 100%;
   }
 }
 

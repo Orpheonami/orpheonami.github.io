@@ -1,0 +1,42 @@
+---
+import { faqCopy } from '../i18n/faq';
+import type { Locale } from '../i18n/messages';
+import Strings from './Strings.astro';
+import '../styles/faq.css';
+
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const copy = faqCopy[locale];
+const brand = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/brand`;
+// A question mark built from the home page's strings: a bowl, a turn and a short stem.
+const mark = 'M35 135a100 100 0 1 1 100 100a60 60 0 0 0-60 60v55';
+---
+
+<div class="faq">
+  <div class="faq-panel">
+    <div class="faq-sticky">
+      <h1>{copy.title}</h1>
+      <svg
+        class="faq-mark"
+        viewBox="0 0 270 530"
+        width="270"
+        height="530"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <Strings d={mark} />
+        <circle class="fill-ink" cx="75" cy="450" r="74" />
+        <circle class="fill-cream" cx="75" cy="450" r="68" />
+        <image href={`${brand}/symbol.svg`} x="25" y="401" width="100" height="100" />
+      </svg>
+    </div>
+  </div>
+  <div class="faq-list">
+    {copy.questions.map((item) => (
+      <section id={item.id}>
+        <h2>{item.question}</h2>
+        <p>{item.answer}</p>
+      </section>
+    ))}
+  </div>
+</div>

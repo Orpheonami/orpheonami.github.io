@@ -495,21 +495,29 @@ main {
   paint-order: stroke fill;
 }
 
+.track:nth-child(1) {
+  --n: 1;
+}
+
 .track:nth-child(2) {
+  --n: 2;
   --indent: 13;
   --string-color: var(--coral);
 }
 
 .track:nth-child(3) {
+  --n: 3;
   --indent: 4;
 }
 
 .track:nth-child(4) {
+  --n: 4;
   --indent: 22;
   --string-color: var(--coral);
 }
 
 .track:nth-child(5) {
+  --n: 5;
   --indent: 9;
 }
 

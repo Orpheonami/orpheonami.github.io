@@ -49,8 +49,8 @@ const swell = (position: number) =>
     <p>{copy.mediaIntro}</p>
   </div>
   <ol class="track-list">
-    {mediaKinds.map((kind, index) => (
-      <li class="track" style={`--n:${index + 1}`}>
+    {mediaKinds.map((kind) => (
+      <li class="track">
         <h3>{copy.media[kind].name}</h3>
         <ul>
           {copy.media[kind].files.map((file) => (

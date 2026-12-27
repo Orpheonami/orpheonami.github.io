@@ -1,4 +1,5 @@
 ---
+import { createHash } from 'node:crypto';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import type { Locale } from '../i18n/messages';
 import { siteCopy } from '../i18n/messages';
@@ -12,6 +13,16 @@ const copy = siteCopy[locale];
 const homeUrl = getRelativeLocaleUrl(locale);
 const brand = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/brand`;
 const surf = (position: number) => 0.58 - 0.54 * Math.exp(-(((position - 0.86) / 0.17) ** 2));
+
+// Runs before the first paint, so it stays inline. Astro only hashes the scripts it bundles.
+const applySavedTheme = `try {
+  const theme = localStorage.getItem('orpheonami-theme');
+  if (theme === 'system' || theme === 'light' || theme === 'dark') {
+    document.documentElement.dataset.theme = theme;
+  }
+} catch {}`;
+const themeHash = createHash('sha256').update(applySavedTheme).digest('base64');
+Astro.csp?.insertScriptHash(`sha256-${themeHash}`);
 ---
 
 <!doctype html>
@@ -23,14 +34,7 @@ const surf = (position: number) => 0.58 - 0.54 * Math.exp(-(((position - 0.86) /
     <meta name="description" content={copy.description} />
     <link rel="icon" type="image/svg+xml" href={`${brand}/icon.svg`} />
     <title>{copy.pageTitle}</title>
-    <script is:inline>
-      try {
-        const theme = localStorage.getItem('orpheonami-theme');
-        if (theme === 'system' || theme === 'light' || theme === 'dark') {
-          document.documentElement.dataset.theme = theme;
-        }
-      } catch {}
-    </script>
+    <script is:inline set:html={applySavedTheme} />
   </head>
   <body id="site-top">
     <a class="skip-link" href="#main-content">

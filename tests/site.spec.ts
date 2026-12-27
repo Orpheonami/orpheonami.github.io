@@ -99,6 +99,55 @@ test('localized navigation works without JavaScript', async ({ browser }) => {
   await context.close();
 });
 
+test('the content security policy allows the pages and nothing else', async ({ page }) => {
+  const problems: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') problems.push(message.text());
+  });
+  await page.goto('');
+  await page.waitForURL('**/en/');
+  for (const path of ['en/', 'es/']) {
+    await page.goto(path);
+    const missing = await page.evaluate(async () => {
+      const policy =
+        document
+          .querySelector('meta[http-equiv="content-security-policy" i]')
+          ?.getAttribute('content') ?? '';
+      const absent: string[] = [];
+      for (const script of document.querySelectorAll('script:not([src])')) {
+        const digest = await crypto.subtle.digest(
+          'SHA-256',
+          new TextEncoder().encode(script.textContent),
+        );
+        const hash = btoa(String.fromCharCode(...new Uint8Array(digest)));
+        if (!policy.includes(`'sha256-${hash}'`)) absent.push(script.textContent.slice(0, 60));
+      }
+      return absent;
+    });
+    expect(missing).toEqual([]);
+  }
+  await page.getByLabel('Tema').selectOption('dark');
+  await page.reload();
+  expect(problems).toEqual([]);
+});
+
+test('the content security policy blocks injected code', async ({ page }) => {
+  await page.route('**/en/', async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(
+      '<main',
+      '<script>window.injected = true;</script><img src="x" onerror="window.injected = true"><main',
+    );
+    await route.fulfill({ response, body });
+  });
+  const blocked = page.waitForEvent('console', (message) =>
+    message.text().includes('Content Security Policy'),
+  );
+  await page.goto('en/');
+  await blocked;
+  expect(await page.evaluate(() => 'injected' in window)).toBe(false);
+});
+
 test('the page is still when reduced motion is requested', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('en/');

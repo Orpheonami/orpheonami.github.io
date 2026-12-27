@@ -1,0 +1,47 @@
+# Reached only through astro > svgo, which Astro loads when svgOptimizer is configured. This site does not set it.
+# No compatible fixed version exists yet. The dates make the check fail again so this gets reviewed.
+
+[[IgnoredVulns]]
+id = "GHSA-2xp8-p559-r942"
+effectiveUntil = 2027-03-31
+reason = "css-what: build-time only, not loaded in this configuration"
+
+[[IgnoredVulns]]
+id = "GHSA-4x64-245j-54h4"
+effectiveUntil = 2027-03-31
+reason = "css-what: build-time only, not loaded in this configuration"
+
+[[IgnoredVulns]]
+id = "GHSA-9j36-46c5-8qff"
+effectiveUntil = 2027-03-31
+reason = "css-what: build-time only, not loaded in this configuration"
+
+[[IgnoredVulns]]
+id = "GHSA-42h4-gpjh-8xhf"
+effectiveUntil = 2027-03-31
+reason = "domutils: build-time only, not loaded in this configuration"
+
+[[IgnoredVulns]]
+id = "GHSA-5pwf-qwq7-cwxj"
+effectiveUntil = 2027-03-31
+reason = "domutils: build-time only, not loaded in this configuration"
+
+[[IgnoredVulns]]
+id = "GHSA-67qx-9g9r-35qr"
+effectiveUntil = 2027-03-31
+reason = "domutils: build-time only, not loaded in this configuration"
+
+[[IgnoredVulns]]
+id = "GHSA-f3vc-4w2g-4762"
+effectiveUntil = 2027-03-31
+reason = "domutils: build-time only, not loaded in this configuration"
+
+[[IgnoredVulns]]
+id = "GHSA-pvqx-4ghw-x6gp"
+effectiveUntil = 2027-03-31
+reason = "domutils: build-time only, not loaded in this configuration"
+
+[[IgnoredVulns]]
+id = "GHSA-qx47-vpjg-465w"
+effectiveUntil = 2027-03-31
+reason = "domutils: build-time only, not loaded in this configuration"

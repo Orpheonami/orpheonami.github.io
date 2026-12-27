@@ -51,6 +51,27 @@ for (const locale of ['en', 'es'] as const) {
   });
 }
 
+test('the questions page is reachable and keeps its place between languages', async ({ page }) => {
+  await page.goto('en/');
+  await page.getByRole('link', { name: 'Questions', exact: true }).click();
+  await expect(page).toHaveURL(/\/Orpheonami-Web\/en\/faq\/$/);
+  await expect(page).toHaveTitle('Questions · Orpheonami');
+  await expect(page.getByRole('link', { name: 'Overview' })).not.toHaveAttribute('aria-current');
+
+  const ids = () =>
+    page.locator('.faq-list section').evaluateAll((items) => items.map((item) => item.id));
+  const english = await ids();
+  expect(english).toHaveLength(11);
+
+  await page.getByRole('link', { name: 'ES', exact: true }).click();
+  await expect(page).toHaveURL(/\/Orpheonami-Web\/es\/faq\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Preguntas frecuentes');
+  expect(await ids()).toEqual(english);
+
+  await page.getByRole('link', { name: 'Arquitectura' }).click();
+  await expect(page).toHaveURL(/\/es\/#architecture$/);
+});
+
 test('the support link opens the provided Ko-fi page', async ({ page }) => {
   await page.route('https://ko-fi.com/spicymip17', (route) =>
     route.fulfill({ status: 200, contentType: 'text/html', body: 'Ko-fi' }),
@@ -106,7 +127,7 @@ test('the content security policy allows the pages and nothing else', async ({ p
   });
   await page.goto('');
   await page.waitForURL('**/en/');
-  for (const path of ['en/', 'es/']) {
+  for (const path of ['en/', 'es/', 'en/faq/', 'es/faq/']) {
     await page.goto(path);
     const missing = await page.evaluate(async () => {
       const policy =
@@ -161,10 +182,13 @@ test('keyboard focus and responsive layouts remain usable', async ({ page }) => 
   await expect(skipLink).toBeFocused();
   expect(await skipLink.evaluate((element) => getComputedStyle(element).outlineWidth)).toBe('3px');
 
-  for (const width of [3840, 1920, 900, 320, 160]) {
-    await page.setViewportSize({ width, height: width >= 1920 ? 1080 : 600 });
-    const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
-    expect(documentWidth).toBeLessThanOrEqual(width);
+  for (const path of ['es/', 'es/faq/']) {
+    await page.goto(path);
+    for (const width of [3840, 1920, 900, 320, 160]) {
+      await page.setViewportSize({ width, height: width >= 1920 ? 1080 : 600 });
+      const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(documentWidth).toBeLessThanOrEqual(width);
+    }
   }
 });
 
@@ -175,12 +199,14 @@ for (const locale of ['en', 'es'] as const) {
         page,
       }) => {
         await page.setViewportSize({ width, height: 900 });
-        await page.goto(`${locale}/`);
-        await page.getByLabel(locale === 'en' ? 'Theme' : 'Tema').selectOption(theme);
-        const results = await new AxeBuilder({ page })
-          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-          .analyze();
-        expect(results.violations).toEqual([]);
+        for (const path of ['', 'faq/']) {
+          await page.goto(`${locale}/${path}`);
+          await page.getByLabel(locale === 'en' ? 'Theme' : 'Tema').selectOption(theme);
+          const results = await new AxeBuilder({ page })
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+            .analyze();
+          expect(results.violations).toEqual([]);
+        }
       });
     }
   }

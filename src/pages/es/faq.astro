@@ -1,0 +1,11 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Faq from '../../components/Faq.astro';
+import { faqCopy } from '../../i18n/faq';
+
+const { pageTitle, description } = faqCopy.es;
+---
+
+<SiteLayout locale="es" path="faq" title={pageTitle} description={description}>
+  <Faq locale="es" />
+</SiteLayout>

@@ -7,8 +7,14 @@ import ThemeSelect from '../components/ThemeSelect.astro';
 import Waves from '../components/Waves.astro';
 import '../styles/site.css';
 
-type Props = { locale: Locale };
-const { locale } = Astro.props;
+type Props = {
+  locale: Locale;
+  /** Path below the locale, shared by both languages. Empty for the home page. */
+  path?: string;
+  title?: string;
+  description?: string;
+};
+const { locale, path = '', title, description } = Astro.props;
 const copy = siteCopy[locale];
 const homeUrl = getRelativeLocaleUrl(locale);
 const brand = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/brand`;
@@ -31,9 +37,9 @@ Astro.csp?.insertScriptHash(`sha256-${themeHash}`);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content={copy.description} />
+    <meta name="description" content={description ?? copy.description} />
     <link rel="icon" type="image/svg+xml" href={`${brand}/icon.svg`} />
-    <title>{copy.pageTitle}</title>
+    <title>{title ?? copy.pageTitle}</title>
     <script is:inline set:html={applySavedTheme} />
   </head>
   <body id="site-top">
@@ -53,7 +59,7 @@ Astro.csp?.insertScriptHash(`sha256-${themeHash}`);
           />
         </a>
         <nav class="primary-nav" aria-label={copy.primaryNav}>
-          <a href={homeUrl} aria-current="page">
+          <a href={homeUrl} aria-current={path === '' ? 'page' : undefined}>
             {copy.overview}
           </a>
           <a href={`${homeUrl}#features`}>{copy.features}</a>
@@ -62,7 +68,7 @@ Astro.csp?.insertScriptHash(`sha256-${themeHash}`);
         <div class="header-tools">
           <nav class="language-nav" aria-label={copy.languageNav}>
             <a
-              href={getRelativeLocaleUrl('en')}
+              href={getRelativeLocaleUrl('en', path)}
               lang="en"
               hreflang="en"
               aria-current={locale === 'en' ? 'page' : undefined}
@@ -70,7 +76,7 @@ Astro.csp?.insertScriptHash(`sha256-${themeHash}`);
               EN
             </a>
             <a
-              href={getRelativeLocaleUrl('es')}
+              href={getRelativeLocaleUrl('es', path)}
               lang="es"
               hreflang="es"
               aria-current={locale === 'es' ? 'page' : undefined}
@@ -96,6 +102,12 @@ Astro.csp?.insertScriptHash(`sha256-${themeHash}`);
       />
       <div class="footer-inner">
         <p>{copy.footerNote}</p>
+        <a
+          href={getRelativeLocaleUrl(locale, 'faq')}
+          aria-current={path === 'faq' ? 'page' : undefined}
+        >
+          {copy.faq}
+        </a>
         <a class="ko-fi" href="https://ko-fi.com/spicymip17">
           <img src={`${brand}/ko-fi-symbol.svg`} width="241" height="194" alt="" />
           {copy.supportOnKoFi}

@@ -48,6 +48,7 @@ pnpm verify
 - Astro Content Collections for Markdown documentation and blog entries. MDX is not installed until a content need justifies it.
 - ESLint covers the TypeScript files; `astro check` covers Astro templates and project types; Prettier formats the project.
 - Playwright and axe-core provide initial browser and accessibility checks.
+- CI runs on a self-hosted runner. `secrets` scans the Git history with Gitleaks and `dependency-audit` scans the lockfile with OSV-Scanner; accepted advisories expire and are listed in `osv-scanner.toml`. Update `@playwright/test` together with the Playwright image in the workflows.
 
 The project branding is used with the owner’s approval. Comfortaa, Familjen Grotesk and Silkscreen are distributed under SIL OFL 1.1; their licenses are in `public/fonts/`.
 

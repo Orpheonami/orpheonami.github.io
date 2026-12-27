@@ -20,7 +20,7 @@ export const faqCopy: Record<Locale, FaqCopy> = {
         id: 'soulseek',
         question: 'What is Soulseek? Do I need an account?',
         answer:
-          'It is a network where people share files with each other, best known for music. Yes, you need one: choose a name and a password and, if the name is free, the account is created when you log in.',
+          'It is a network where people share files with each other, best known for music. Yes, you need one: choose a name and a password and, if the name is free, the account is created when you log in. If you go 30 days without logging in, Soulseek may free your name.',
       },
       {
         id: 'official',
@@ -92,7 +92,7 @@ export const faqCopy: Record<Locale, FaqCopy> = {
         id: 'soulseek',
         question: '¿Qué es Soulseek? ¿Necesito una cuenta?',
         answer:
-          'Es una red para compartir archivos entre personas, conocida sobre todo por la música. Sí: eliges nombre y contraseña, y si el nombre está libre, la cuenta se crea al entrar.',
+          'Es una red para compartir archivos entre personas, conocida sobre todo por la música. Sí: eliges nombre y contraseña, y si el nombre está libre, la cuenta se crea al entrar. Si pasas 30 días sin entrar, Soulseek puede liberar tu nombre.',
       },
       {
         id: 'official',

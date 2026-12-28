@@ -1,8 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://spicymip.github.io',
-  base: '/Orpheonami-Web',
+  site: 'https://orpheonami.github.io',
   output: 'static',
   trailingSlash: 'always',
   security: {

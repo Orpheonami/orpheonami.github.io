@@ -22,7 +22,7 @@ pnpm exec playwright install chromium
 pnpm dev
 ```
 
-The home pages are available at `/Orpheonami-Web/en/` and `/Orpheonami-Web/es/`. The repository root redirects to English. Internal routes use Astro's i18n helpers so they retain the GitHub Pages base path.
+The home pages are available at `/en/` and `/es/`. The repository root redirects to English. Internal routes use Astro's i18n helpers so they follow the address set in `astro.config.mjs`.
 
 Useful checks:
 
@@ -59,7 +59,7 @@ No UI framework, analytics service, or backend is included.
 
 ## GitHub Pages
 
-`astro.config.mjs` sets the site URL to `https://spicymip.github.io` and the repository base path to `/Orpheonami-Web`. The deploy workflow is manual-only and restricted to `main`; it has not been run. GitHub Pages must remain disabled until the publication milestone is approved.
+`astro.config.mjs` sets the site URL to `https://orpheonami.github.io`. GitHub serves it without a path because the repository is named `orpheonami.github.io`. The deploy workflow is manual-only and restricted to `main`; it has not been run. GitHub Pages must remain disabled until the publication milestone is approved.
 
 ## Website milestones
 

@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
-const baseURL = 'http://127.0.0.1:4321/Orpheonami-Web/';
+const baseURL = 'http://127.0.0.1:4321/';
 
 export default defineConfig({
   testDir: './tests',

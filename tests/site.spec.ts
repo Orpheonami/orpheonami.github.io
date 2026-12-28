@@ -4,32 +4,31 @@ import { expect, test } from '@playwright/test';
 test('the repository root routes to the English default', async ({ page }) => {
   await page.goto('');
 
-  await expect(page).toHaveURL(/\/Orpheonami-Web\/en\/$/);
+  await expect(page).toHaveURL('/en/');
   await expect(page).toHaveTitle('Orpheonami · Soulseek client');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
-test('localized navigation and assets keep the GitHub Pages base path', async ({ page }) => {
+test('localized navigation and assets resolve inside the site', async ({ page }) => {
   await page.goto('en/');
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Find files on\s*Soulseek\./);
-  const internalLinks = await page
-    .locator('a[href^="/"]')
-    .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
-  expect(internalLinks.length).toBeGreaterThan(0);
-  expect(internalLinks.every((href) => href.startsWith('/Orpheonami-Web/'))).toBe(true);
-
-  const images = await page.locator('img').evaluateAll((items) =>
-    items.map((item) => ({
-      src: item.getAttribute('src') ?? '',
-      loaded: item instanceof HTMLImageElement && item.complete && item.naturalWidth > 0,
-    })),
+  const targets = await page.evaluate(() => {
+    const links = [...document.querySelectorAll('a[href^="/"]')].map((a) => a.getAttribute('href'));
+    const images = [...document.querySelectorAll('img, svg image')].map(
+      (image) => image.getAttribute('src') ?? image.getAttribute('href'),
+    );
+    return [...new Set([...links, ...images])].map((target) => target ?? '');
+  });
+  expect(targets).toEqual(
+    expect.arrayContaining(['/en/', '/es/', '/en/faq/', '/brand/wordmark.svg']),
   );
-  expect(images.every((image) => image.src.startsWith('/Orpheonami-Web/'))).toBe(true);
-  expect(images.filter((image) => image.loaded).length).toBeGreaterThan(0);
+  for (const target of targets) {
+    expect((await page.request.get(target)).status(), target).toBe(200);
+  }
 
   await page.getByRole('link', { name: 'ES', exact: true }).click();
-  await expect(page).toHaveURL(/\/Orpheonami-Web\/es\/$/);
+  await expect(page).toHaveURL('/es/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Busca en\s*Soulseek\./);
 });
@@ -54,7 +53,7 @@ for (const locale of ['en', 'es'] as const) {
 test('the questions page is reachable and keeps its place between languages', async ({ page }) => {
   await page.goto('en/');
   await page.getByRole('link', { name: 'Questions', exact: true }).click();
-  await expect(page).toHaveURL(/\/Orpheonami-Web\/en\/faq\/$/);
+  await expect(page).toHaveURL('/en/faq/');
   await expect(page).toHaveTitle('Questions · Orpheonami');
   await expect(page.getByRole('link', { name: 'Overview' })).not.toHaveAttribute('aria-current');
 
@@ -64,7 +63,7 @@ test('the questions page is reachable and keeps its place between languages', as
   expect(english).toHaveLength(11);
 
   await page.getByRole('link', { name: 'ES', exact: true }).click();
-  await expect(page).toHaveURL(/\/Orpheonami-Web\/es\/faq\/$/);
+  await expect(page).toHaveURL('/es/faq/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Preguntas frecuentes');
   expect(await ids()).toEqual(english);
 
@@ -109,13 +108,13 @@ test('system theme follows the browser preference until changed', async ({ page 
 
 test('localized navigation works without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({
-    baseURL: 'http://127.0.0.1:4321/Orpheonami-Web/',
+    baseURL: 'http://127.0.0.1:4321/',
     javaScriptEnabled: false,
   });
   const page = await context.newPage();
   await page.goto('en/');
   await page.getByRole('link', { name: 'ES', exact: true }).click();
-  await expect(page).toHaveURL(/\/Orpheonami-Web\/es\/$/);
+  await expect(page).toHaveURL('/es/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Busca en/);
   await context.close();
 });

@@ -15,11 +15,13 @@ test('localized navigation and assets resolve inside the site', async ({ page })
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Find files on\s*Soulseek\./);
   const targets = await page.evaluate(() => {
     const links = [...document.querySelectorAll('a[href^="/"]')].map((a) => a.getAttribute('href'));
-    const images = [...document.images].map((image) => image.getAttribute('src'));
+    const images = [...document.querySelectorAll('img, svg image')].map(
+      (image) => image.getAttribute('src') ?? image.getAttribute('href'),
+    );
     return [...new Set([...links, ...images])].map((target) => target ?? '');
   });
   expect(targets).toEqual(
-    expect.arrayContaining(['/en/', '/es/', '/en/faq/', '/brand/symbol.svg']),
+    expect.arrayContaining(['/en/', '/es/', '/en/faq/', '/brand/wordmark.svg']),
   );
   for (const target of targets) {
     expect((await page.request.get(target)).status(), target).toBe(200);

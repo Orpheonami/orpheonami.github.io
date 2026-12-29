@@ -1066,6 +1066,25 @@ main {
   }
 }
 
+/* With four links, the menu takes its own row before the header runs out of width. */
+@media (max-width: 1000px) {
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    flex: 1;
+  }
+
+  .primary-nav {
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    order: 1;
+    border-top: 0.125rem solid var(--ink);
+    border-left: 0;
+  }
+}
+
 /* Phone: the lettering is reset in four lines and the cable runs down the page. */
 
 @media (max-width: 760px) {

@@ -223,6 +223,26 @@
   font-weight: 600;
 }
 
+.post-list {
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.post-list li {
+  padding: clamp(1.5rem, 3cqw, 4rem) var(--pad);
+  border-bottom: 0.125rem solid var(--ink);
+}
+
+.post-list h2 {
+  margin-block: 0.25rem 0.5rem;
+  font-size: clamp(1.5rem, 3cqw, 5rem);
+}
+
+.post-list p {
+  max-width: 60ch;
+}
+
 @media (max-width: 760px) {
   .doc {
     grid-template-columns: minmax(0, 1fr);

@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { blogCopy, postDate } from '../../../i18n/blog';
+import { locales, type Locale } from '../../../i18n/messages';
+import '../../../styles/pages.css';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const copy = blogCopy[locale];
+const posts = (
+  await getCollection('blog', (post) => post.data.locale === locale && !post.data.draft)
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<SiteLayout locale={locale} path="blog" title={copy.pageTitle} description={copy.description}>
+  <div class="page-banner">
+    <h1>{copy.title}</h1>
+    <p>{copy.intro}</p>
+  </div>
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li>
+        <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
+          {postDate(post.data.pubDate, locale)}
+        </time>
+        <h2>
+          <a href={getRelativeLocaleUrl(locale, `blog/${post.id.split('/')[1]}`)}>
+            {post.data.title}
+          </a>
+        </h2>
+        <p>{post.data.description}</p>
+      </li>
+    ))}
+  </ul>
+</SiteLayout>

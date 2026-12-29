@@ -51,11 +51,22 @@ pnpm verify
 - A content security policy in a `<meta>` allows only the site's own files and the scripts it knows by hash. Inline styles and inline event handlers are blocked: use the style sheet and `src/scripts`. It is absent from `pnpm dev`, so check with `pnpm preview`.
 - CI runs on a self-hosted runner. `secrets` scans the Git history with Gitleaks and `dependency-audit` scans the lockfile with OSV-Scanner; accepted advisories expire and are listed in `osv-scanner.toml`. Update `@playwright/test` together with the Playwright image in the workflows.
 
-The project branding is used with the owner’s approval. Comfortaa, Familjen Grotesk and Silkscreen are distributed under SIL OFL 1.1; their licenses are in `public/fonts/`. Comfortaa is the unmodified upstream file, because its name is reserved and a subset could not keep it.
-
-The footer links to the owner’s Ko-fi page with the unmodified Ko-fi cup, which Ko-fi lets creators use to promote their page. Ko-fi owns that mark. The site loads no Ko-fi scripts and handles no payments.
+The footer links to the owner’s Ko-fi page. The site loads no Ko-fi scripts and handles no payments.
 
 No UI framework, analytics service, or backend is included.
+
+## License
+
+Copyright (C) 2026 SpicyMip.
+
+- **Code**, including the code that draws the artwork: GNU Affero General Public License, version 3 or (at your option) any later version ([AGPL-3.0-or-later](LICENSE)).
+- **Texts** of the site in English and Spanish (`src/i18n/`) and its **original artwork** as rendered: [Creative Commons Attribution-ShareAlike 4.0](LICENSE-CC-BY-SA-4.0) (CC BY-SA 4.0).
+- **The Orpheonami name and logo** (`public/brand/`, and the logo wherever it appears, including inside the artwork) are not covered by either license. All rights reserved. You may use them to refer to the Orpheonami project, without suggesting that it endorses you. A fork must use its own name and logo.
+
+Third-party material keeps its own terms:
+
+- Comfortaa, Familjen Grotesk and Silkscreen: SIL Open Font License 1.1; the license texts are in `public/fonts/`. Comfortaa is the unmodified upstream file, because its name is reserved and a subset could not keep it.
+- The Ko-fi cup (`public/brand/ko-fi-symbol.svg`) is a mark of Ko-fi, used unmodified to link to the owner’s page.
 
 ## GitHub Pages
 

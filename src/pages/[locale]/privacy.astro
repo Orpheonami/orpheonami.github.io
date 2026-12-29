@@ -1,0 +1,50 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { locales, type Locale } from '../../i18n/messages';
+import { privacyCopy } from '../../i18n/privacy';
+import '../../styles/pages.css';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const copy = privacyCopy[locale];
+---
+
+<SiteLayout locale={locale} path="privacy" title={copy.pageTitle} description={copy.description}>
+  <div class="page-banner">
+    <h1>{copy.title}</h1>
+    <p>{copy.intro}</p>
+  </div>
+  <article class="prose">
+    {copy.sections.map((section) => (
+      <section id={section.id}>
+        <h2>{section.title}</h2>
+        {section.paragraphs.map((text) => (
+          <p>{text}</p>
+        ))}
+        {section.items && (
+          <ul>
+            {section.items.map((text) => (
+              <li>{text}</li>
+            ))}
+          </ul>
+        )}
+        {section.id === 'website' && (
+          <p>
+            <a href={copy.githubLink.href}>{copy.githubLink.label}</a>
+          </p>
+        )}
+      </section>
+    ))}
+    <section id="contact">
+      <h2>{copy.contactTitle}</h2>
+      <p>{copy.contact}</p>
+      <p>
+        <a href={copy.contactLink.href}>{copy.contactLink.label}</a>
+      </p>
+      <p>{copy.updated}</p>
+    </section>
+  </article>
+</SiteLayout>

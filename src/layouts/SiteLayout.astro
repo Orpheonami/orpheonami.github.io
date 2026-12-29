@@ -156,6 +156,18 @@ Astro.csp?.insertScriptHash(`sha256-${themeHash}`);
           {copy.faq}
         </a>
         <a
+          href={getRelativeLocaleUrl(locale, 'features')}
+          aria-current={path === 'features' ? 'page' : undefined}
+        >
+          {copy.features}
+        </a>
+        <a
+          href={getRelativeLocaleUrl(locale, 'architecture')}
+          aria-current={path === 'architecture' ? 'page' : undefined}
+        >
+          {copy.architecture}
+        </a>
+        <a
           href={getRelativeLocaleUrl(locale, 'contribute')}
           aria-current={path === 'contribute' ? 'page' : undefined}
         >

@@ -918,6 +918,12 @@ main {
 
 /* Footer: the wave breaks over a bar that mirrors the header. */
 
+.section-more {
+  display: inline-block;
+  padding: 0.75rem 0;
+  font-weight: 600;
+}
+
 .site-footer {
   background: var(--paper);
 }

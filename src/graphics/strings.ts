@@ -67,3 +67,34 @@ export function setLettering(lines: Line[], pitch: number, reach: Reach) {
 
   return { d, centers };
 }
+
+const TOP = H;
+const BOTTOM = 400 - H;
+const NARROW = 90;
+
+/** Digits 400 units tall and 250 wide, drawn with the same strings. */
+function digit(value: string, left: number): string {
+  const x = left + H;
+  const right = x + 2 * NARROW;
+
+  switch (value) {
+    case '0':
+      return `M${x} ${TOP + NARROW}a90 90 0 0 1 180 0V${BOTTOM - NARROW}a90 90 0 0 1-180 0Z`;
+    case '2':
+      return `M${x} ${TOP + NARROW}a90 90 0 0 1 180 0C${right} 240 ${x} 230 ${x} ${BOTTOM}H${right + H}`;
+    case '3':
+      return `M${x} ${TOP + 82.5}a82.5 82.5 0 1 1 82.5 82.5a82.5 82.5 0 1 1-82.5 82.5`;
+    case '4':
+      return `M${x} 0V205a60 60 0 0 0 60 60H${right + H}M${x + 135} 130V400`;
+    case '6':
+      return `M${right - 12} 80A90 90 0 0 0 ${x} ${TOP + NARROW}V${BOTTOM - NARROW}a90 90 0 1 0 180 0a90 90 0 1 0-180 0`;
+    case '7':
+      return `M${left} ${TOP}H${right - 90}Q${right} ${TOP} ${right - 34} 118L${x + 50} 400`;
+    default:
+      throw new Error(`No string digit for "${value}"`);
+  }
+}
+
+/** Draws a number as one path. Digit n starts at n × 266. */
+export const setNumber = (number: string) =>
+  [...number].map((value, index) => digit(value, index * (250 + GAP))).join('');

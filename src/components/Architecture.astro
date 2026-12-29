@@ -1,0 +1,243 @@
+---
+import { setNumber } from '../graphics/strings';
+import { architectureCopy } from '../i18n/architecture';
+import type { Locale } from '../i18n/messages';
+import PixelIcon from './PixelIcon.astro';
+import Strings from './Strings.astro';
+import '../styles/architecture.css';
+
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const copy = architectureCopy[locale];
+const [daemon, client, access, data] = copy.sections as [Section, Section, Section, Section];
+type Section = (typeof copy.sections)[number];
+const brand = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/brand`;
+
+const peers = [
+  { x: 178, y: 168, r: 132, icon: 'music' },
+  { x: 610, y: 150, r: 104, icon: 'series' },
+  { x: 418, y: 108, r: 92, icon: 'books' },
+  { x: 118, y: 408, r: 98, icon: 'film' },
+  { x: 638, y: 390, r: 112, icon: 'games' },
+  { x: 380, y: 340, r: 170, icon: 'folder' },
+] as const;
+const rings = ['ink', 'lilac', 'ink', 'lilac', 'ink', 'cream'] as const;
+const bays = [
+  { icon: 'music', done: 11 },
+  { icon: 'books', done: 7 },
+  { icon: 'film', done: 9 },
+  { icon: 'series', done: 4 },
+  { icon: 'games', done: 6 },
+] as const;
+const rows = [
+  { icon: 'music', name: 210, size: 60 },
+  { icon: 'film', name: 270, size: 84 },
+  { icon: 'books', name: 160, size: 44 },
+  { icon: 'games', name: 236, size: 70 },
+] as const;
+// One icon for each thing the text of that section says is kept, in the same order.
+const kept = [
+  ['key', 'folder', 'settings', 'queue', 'wish', 'friend', 'blocked', 'chat'],
+  ['server', 'key', 'search', 'settings'],
+] as const;
+---
+
+<div class="arch-hero">
+  <h1>{copy.title}</h1>
+  <p class="arch-intro">{copy.intro}</p>
+  <svg
+    class="arch-art"
+    viewBox="0 0 760 570"
+    width="760"
+    height="570"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <Strings d="M380 340V4000" line={8} gap={10} />
+    {peers.map((peer) => (
+      <>
+        {rings.map((tone, ring) => (
+          <circle class={`fill-${tone}`} cx={peer.x} cy={peer.y} r={peer.r - 8 * ring} />
+        ))}
+        <PixelIcon
+          name={peer.icon}
+          x={peer.x - (peer.r - 40) * 0.62}
+          y={peer.y - (peer.r - 40) * 0.62}
+          size={(peer.r - 40) * 1.24}
+        />
+      </>
+    ))}
+  </svg>
+</div>
+
+<section id={daemon.id} class="arch-daemon">
+  <svg
+    class="arch-art"
+    viewBox="0 0 760 800"
+    width="760"
+    height="800"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <Strings d="M380 -4000V120" line={8} gap={10} />
+    <Strings class="cable-out" d="M380 790V4000" line={8} gap={10} />
+    <path class="fill-cream" d="M306 96h148v34H306zM90 124h580v676H90z" />
+    <svg x="112" y="146" width="536" height="250" viewBox="0 0 536 250">
+      <path class="fill-lilac" d="M0 0h536v250H0z" />
+      {[300, 260, 220, 180, 140].map((r) => (
+        <circle class="arch-ripple" cx="268" cy="125" r={r} />
+      ))}
+      <image href={`${brand}/symbol.svg`} x="158" y="15" width="220" height="220" />
+    </svg>
+    {bays.map((bay, index) => {
+      const y = 414 + index * 74;
+      return (
+        <>
+          <path class="fill-ink" d={`M112 ${y}h536v62H112z`} />
+          <path class="fill-cream" d={`M118 ${y + 6}h58v50h-58z`} />
+          <PixelIcon name={bay.icon} x={126} y={y + 10} size={42} />
+          <path
+            class="fill-cream"
+            d={[0, 1, 2, 3, 4].map((line) => `M190 ${y + 15 + line * 7}h150v4H190z`).join('')}
+          />
+          {Array.from({ length: 12 }, (_, block) => (
+            <path
+              class={block < bay.done ? 'fill-accent' : 'arch-idle'}
+              d={`M${366 + block * 22} ${y + 15}h16v32h-16z`}
+            />
+          ))}
+        </>
+      );
+    })}
+  </svg>
+  <div class="arch-text">
+    <h2>{daemon.title}</h2>
+    {daemon.paragraphs?.map((text) => (
+      <p>{text}</p>
+    ))}
+  </div>
+</section>
+
+<section id={client.id} class="arch-client">
+  <svg
+    class="arch-bend"
+    viewBox="0 0 1600 400"
+    width="1600"
+    height="400"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <Strings d="M1180 -4000V40a130 130 0 0 1-130 130H-100" line={8} gap={10} />
+  </svg>
+  <svg
+    class="arch-art"
+    viewBox="0 0 760 604"
+    width="760"
+    height="604"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <Strings class="cable-through" d="M-2000 170H3000" line={8} gap={10} />
+    <path class="fill-ink" d="M20 20h720v476H20zM300 496h160v64H300zM190 560h380v44H190z" />
+    <path class="fill-cream" d="M42 42h676v432H42z" />
+    <path class="fill-ink" d="M42 92h676v6H42z" />
+    <path
+      class="fill-ink"
+      d={[0, 1, 2, 3, 4]
+        .map((line) => `M56 ${52 + line * 7}h170v4H56zM534 ${52 + line * 7}h170v4H534z`)
+        .join('')}
+    />
+    <text class="art-label arch-name" x="380" y="78" text-anchor="middle">
+      orpheonami
+    </text>
+    <path class="fill-ink" d="M64 120h632v62H64z" />
+    <path class="fill-cream" d="M70 126h484v50H70z" />
+    <path class="fill-accent" d="M90 136h5v30h-5z" />
+    <PixelIcon name="search" x={604} y={130} size={42} />
+    {rows.map((row, index) => {
+      const y = 202 + index * 66;
+      return (
+        <>
+          {index === 1 && <path class="fill-lilac" d={`M64 ${y}h632v60H64z`} />}
+          <PixelIcon name={row.icon} x={78} y={y + 9} size={42} />
+          <path class="fill-ink" d={`M142 ${y + 24}h${row.name}v12H142zM64 ${y + 60}h632v4H64z`} />
+          <path
+            class="fill-accent"
+            d={`M${680 - row.size} ${y + 20}h${row.size}v20h-${row.size}z`}
+          />
+        </>
+      );
+    })}
+  </svg>
+  <div class="arch-text">
+    <h2>{client.title}</h2>
+    {client.paragraphs?.map((text) => (
+      <p>{text}</p>
+    ))}
+    {client.links?.map((link) => (
+      <p>
+        <a href={link.href}>{link.label}</a>
+      </p>
+    ))}
+  </div>
+</section>
+
+<section id={access.id} class="arch-access">
+  <svg
+    class="arch-number arch-local"
+    viewBox="0 0 1048 400"
+    width="1048"
+    height="400"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <Strings d={`M-3000 35H1${setNumber('7600')}`} />
+    <PixelIcon name="key" x={611} y={154} size={92} />
+    <PixelIcon name="screen" x={877} y={154} size={92} />
+  </svg>
+  <div class="arch-text">
+    <h2>{access.title}</h2>
+    <p>{access.paragraphs?.[0]}</p>
+  </div>
+  <svg
+    class="arch-number arch-public"
+    viewBox="0 0 1048 400"
+    width="1048"
+    height="400"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <Strings d={`${setNumber('2234')}M1000 265H4000`} />
+  </svg>
+  <div class="arch-text">
+    {access.paragraphs?.slice(1).map((text) => (
+      <p>{text}</p>
+    ))}
+    {access.links?.map((link) => (
+      <p>
+        <a href={link.href}>{link.label}</a>
+      </p>
+    ))}
+  </div>
+</section>
+
+<section id={data.id} class="arch-data">
+  <h2>{data.title}</h2>
+  <ul>
+    {data.items?.map((text, index) => (
+      <li class="window">
+        <div class="window-bar" aria-hidden="true">
+          <span>{[daemon, client][index]?.title}</span>
+        </div>
+        <div class="arch-drawers" aria-hidden="true">
+          {kept[index]?.map((name) => (
+            <span>
+              <PixelIcon name={name} />
+            </span>
+          ))}
+        </div>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ul>
+</section>

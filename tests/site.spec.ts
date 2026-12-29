@@ -104,7 +104,7 @@ for (const page_ of ['features', 'architecture', 'contribute']) {
     await page.locator(`.site-footer a[href="/en/${page_}/"]`).click();
     await expect(page).toHaveURL(`/en/${page_}/`);
     const ids = () =>
-      page.locator('.prose section').evaluateAll((items) => items.map((item) => item.id));
+      page.locator('main section[id]').evaluateAll((items) => items.map((item) => item.id));
     const english = await ids();
     expect(english.length).toBeGreaterThan(0);
 

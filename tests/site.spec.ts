@@ -155,7 +155,7 @@ test('pages carry sharing data and are listed in the sitemap', async ({ page }) 
 
   const sitemap = await (await page.request.get('sitemap.xml')).text();
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]!);
-  expect(urls).toHaveLength(28);
+  expect(urls).toHaveLength(32);
   for (const url of urls) {
     expect((await page.request.get(new URL(url).pathname)).status(), url).toBe(200);
   }
@@ -171,6 +171,23 @@ test('an unknown address shows the error page in both languages', async ({ page 
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   await page.getByRole('link', { name: 'Descargas' }).click();
   await expect(page).toHaveURL('/es/downloads/');
+});
+
+test('the blog is in the menu and its posts lead to real pages', async ({ page }) => {
+  await page.goto('en/');
+  await page.getByRole('link', { name: 'Blog', exact: true }).click();
+  await expect(page).toHaveURL('/en/blog/');
+  await page.getByRole('link', { name: 'A website before the beta' }).click();
+  await expect(page.locator('time')).toHaveText('December 29, 2026');
+  for (const href of await page
+    .locator('.doc-body a')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')!))) {
+    expect((await page.request.get(href)).status()).toBe(200);
+  }
+
+  await page.getByRole('link', { name: 'ES', exact: true }).click();
+  await expect(page).toHaveURL('/es/blog/a-website-before-the-beta/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Una web antes de la beta');
 });
 
 test('the support link opens the provided Ko-fi page', async ({ page }) => {
@@ -242,6 +259,8 @@ test('the content security policy allows the pages and nothing else', async ({ p
     'en/contribute/',
     'en/features/',
     'en/architecture/',
+    'en/blog/',
+    'en/blog/a-website-before-the-beta/',
     '404.html',
   ]) {
     await page.goto(path);
@@ -308,10 +327,12 @@ test('keyboard focus and responsive layouts remain usable', async ({ page }) => 
     'es/contribute/',
     'es/features/',
     'es/architecture/',
+    'es/blog/',
+    'es/blog/a-website-before-the-beta/',
     '404.html',
   ]) {
     await page.goto(path);
-    for (const width of [3840, 1920, 900, 320, 160]) {
+    for (const width of [3840, 1920, 1001, 900, 761, 320, 160]) {
       await page.setViewportSize({ width, height: width >= 1920 ? 1080 : 600 });
       const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
       expect(documentWidth).toBeLessThanOrEqual(width);
@@ -336,6 +357,8 @@ for (const locale of ['en', 'es'] as const) {
           'contribute/',
           'features/',
           'architecture/',
+          'blog/',
+          'blog/a-website-before-the-beta/',
         ];
         for (const path of [...pages.map((page) => `${locale}/${page}`), '404.html']) {
           await page.goto(path);

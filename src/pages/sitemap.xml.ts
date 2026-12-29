@@ -5,6 +5,9 @@ import { locales } from '../i18n/messages';
 
 export const GET: APIRoute = async ({ site }) => {
   const guides = (await getCollection('docs')).map((doc) => doc.id.split('/'));
+  const posts = (await getCollection('blog', (post) => !post.data.draft)).map((post) =>
+    post.id.split('/'),
+  );
   const urls = locales.flatMap((locale) =>
     [
       '',
@@ -15,6 +18,8 @@ export const GET: APIRoute = async ({ site }) => {
       'contribute',
       'privacy',
       'docs',
+      'blog',
+      ...posts.filter(([language]) => language === locale).map(([, slug]) => `blog/${slug}`),
       ...guides.filter(([language]) => language === locale).map(([, slug]) => `docs/${slug}`),
     ].map((path) => new URL(getRelativeLocaleUrl(locale, path), site).href),
   );

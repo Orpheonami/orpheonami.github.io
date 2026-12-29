@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from 'astro:content';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { blogCopy, postDate } from '../../../i18n/blog';
+import type { Locale } from '../../../i18n/messages';
+import '../../../styles/pages.css';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (post) => !post.data.draft);
+  return posts.map((post) => {
+    const [locale, slug] = post.id.split('/');
+    return { params: { locale, slug }, props: { post } };
+  });
+}
+
+const locale = Astro.params.locale as Locale;
+const { post } = Astro.props;
+const copy = blogCopy[locale];
+const { Content } = await render(post);
+---
+
+<SiteLayout
+  locale={locale}
+  path={`blog/${Astro.params.slug}`}
+  title={`${post.data.title} · Orpheonami`}
+  description={post.data.description}
+>
+  <div class="page-banner">
+    <h1>{post.data.title}</h1>
+    <p>
+      <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
+        {postDate(post.data.pubDate, locale)}
+      </time>
+    </p>
+  </div>
+  <div class="doc">
+    <article class="doc-body">
+      <Content />
+    </article>
+    <nav aria-label={copy.title}>
+      <ul class="guide-list">
+        <li>
+          <a href={getRelativeLocaleUrl(locale, 'blog')}>{copy.all}</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</SiteLayout>

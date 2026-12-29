@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import type { Locale } from '../i18n/messages';
-import { siteCopy } from '../i18n/messages';
+import { locales, siteCopy } from '../i18n/messages';
 import ThemeSelect from '../components/ThemeSelect.astro';
 import Waves from '../components/Waves.astro';
 import '../styles/site.css';
@@ -13,11 +13,18 @@ type Props = {
   path?: string;
   title?: string;
   description?: string;
+  /** The error page has no address of its own, so it gets no canonical or language links. */
+  notFound?: boolean;
 };
-const { locale, path = '', title, description } = Astro.props;
+const { locale, path = '', title, description, notFound = false } = Astro.props;
 const copy = siteCopy[locale];
 const homeUrl = getRelativeLocaleUrl(locale);
 const brand = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/brand`;
+const pageTitle = title ?? copy.pageTitle;
+const pageDescription = description ?? copy.description;
+const absolute = (url: string) => new URL(url, Astro.site).href;
+const pageUrl = absolute(getRelativeLocaleUrl(locale, path));
+const languagePath = notFound ? '' : path;
 const surf = (position: number) => 0.58 - 0.54 * Math.exp(-(((position - 0.86) / 0.17) ** 2));
 
 // Runs before the first paint, so it stays inline. Astro only hashes the scripts it bundles.
@@ -37,9 +44,39 @@ Astro.csp?.insertScriptHash(`sha256-${themeHash}`);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content={description ?? copy.description} />
+    <meta name="description" content={pageDescription} />
+    {notFound ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={pageUrl} />
+        {locales.map((other) => (
+          <link
+            rel="alternate"
+            hreflang={other}
+            href={absolute(getRelativeLocaleUrl(other, path))}
+          />
+        ))}
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={absolute(getRelativeLocaleUrl('en', path))}
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Orpheonami" />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'es_ES'} />
+        <meta property="og:image" content={absolute(`${brand}/share.png`)} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Orpheonami" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href={`${brand}/icon.svg`} />
-    <title>{title ?? copy.pageTitle}</title>
+    <title>{pageTitle}</title>
     <script is:inline set:html={applySavedTheme} />
   </head>
   <body id="site-top">
@@ -78,7 +115,7 @@ Astro.csp?.insertScriptHash(`sha256-${themeHash}`);
         <div class="header-tools">
           <nav class="language-nav" aria-label={copy.languageNav}>
             <a
-              href={getRelativeLocaleUrl('en', path)}
+              href={getRelativeLocaleUrl('en', languagePath)}
               lang="en"
               hreflang="en"
               aria-current={locale === 'en' ? 'page' : undefined}
@@ -86,7 +123,7 @@ Astro.csp?.insertScriptHash(`sha256-${themeHash}`);
               EN
             </a>
             <a
-              href={getRelativeLocaleUrl('es', path)}
+              href={getRelativeLocaleUrl('es', languagePath)}
               lang="es"
               hreflang="es"
               aria-current={locale === 'es' ? 'page' : undefined}
@@ -124,6 +161,7 @@ Astro.csp?.insertScriptHash(`sha256-${themeHash}`);
         >
           {copy.privacy}
         </a>
+        <a href="https://github.com/Orpheonami">GitHub</a>
         <a class="ko-fi" href="https://ko-fi.com/spicymip17">
           <img src={`${brand}/ko-fi-symbol.svg`} width="241" height="194" alt="" />
           {copy.supportOnKoFi}

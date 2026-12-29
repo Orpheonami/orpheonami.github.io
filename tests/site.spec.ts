@@ -121,6 +121,40 @@ test('the guides are listed and keep their place between languages', async ({ pa
   expect(await paths()).toEqual(english);
 });
 
+test('pages carry sharing data and are listed in the sitemap', async ({ page }) => {
+  const site = 'https://orpheonami.github.io';
+  await page.goto('es/docs/api/');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    `${site}/es/docs/api/`,
+  );
+  await expect(page.locator('link[hreflang="en"][rel="alternate"]')).toHaveAttribute(
+    'href',
+    `${site}/en/docs/api/`,
+  );
+  const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect((await page.request.get(new URL(image!).pathname)).status()).toBe(200);
+
+  const sitemap = await (await page.request.get('sitemap.xml')).text();
+  const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]!);
+  expect(urls).toHaveLength(22);
+  for (const url of urls) {
+    expect((await page.request.get(new URL(url).pathname)).status(), url).toBe(200);
+  }
+  const robots = await (await page.request.get('robots.txt')).text();
+  expect(robots).toContain(`Sitemap: ${site}/sitemap.xml`);
+});
+
+test('an unknown address shows the error page in both languages', async ({ page }) => {
+  const response = await page.goto('no-such-page/');
+  expect(response!.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
+  await expect(page.locator('section[lang="es"]')).toContainText('No hay nada');
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Descargas' }).click();
+  await expect(page).toHaveURL('/es/downloads/');
+});
+
 test('the support link opens the provided Ko-fi page', async ({ page }) => {
   await page.route('https://ko-fi.com/spicymip17', (route) =>
     route.fulfill({ status: 200, contentType: 'text/html', body: 'Ko-fi' }),
@@ -187,6 +221,7 @@ test('the content security policy allows the pages and nothing else', async ({ p
     'es/privacy/',
     'en/docs/',
     'es/docs/install-daemon/',
+    '404.html',
   ]) {
     await page.goto(path);
     const missing = await page.evaluate(async () => {
@@ -207,7 +242,7 @@ test('the content security policy allows the pages and nothing else', async ({ p
     });
     expect(missing).toEqual([]);
   }
-  await page.getByLabel('Tema').selectOption('dark');
+  await page.getByRole('combobox').selectOption('dark');
   await page.reload();
   expect(problems).toEqual([]);
 });
@@ -249,6 +284,7 @@ test('keyboard focus and responsive layouts remain usable', async ({ page }) => 
     'es/privacy/',
     'es/docs/',
     'es/docs/administration/',
+    '404.html',
   ]) {
     await page.goto(path);
     for (const width of [3840, 1920, 900, 320, 160]) {
@@ -266,9 +302,10 @@ for (const locale of ['en', 'es'] as const) {
         page,
       }) => {
         await page.setViewportSize({ width, height: 900 });
-        for (const path of ['', 'faq/', 'downloads/', 'privacy/', 'docs/', 'docs/api/']) {
-          await page.goto(`${locale}/${path}`);
-          await page.getByLabel(locale === 'en' ? 'Theme' : 'Tema').selectOption(theme);
+        const pages = ['', 'faq/', 'downloads/', 'privacy/', 'docs/', 'docs/api/'];
+        for (const path of [...pages.map((page) => `${locale}/${page}`), '404.html']) {
+          await page.goto(path);
+          await page.getByRole('combobox').selectOption(theme);
           const results = await new AxeBuilder({ page })
             .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
             .analyze();

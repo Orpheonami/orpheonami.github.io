@@ -196,6 +196,33 @@
   white-space: pre-wrap;
 }
 
+.not-found {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 2rem;
+  padding: clamp(2rem, 4cqw, 6rem) var(--pad);
+  font-size: clamp(1.125rem, 1.3cqw, 2.4rem);
+}
+
+.not-found h2 {
+  font-size: 1.5em;
+  overflow-wrap: anywhere;
+}
+
+.not-found ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.not-found a {
+  display: inline-block;
+  padding-block: 0.6rem;
+  font-weight: 600;
+}
+
 @media (max-width: 760px) {
   .doc {
     grid-template-columns: minmax(0, 1fr);

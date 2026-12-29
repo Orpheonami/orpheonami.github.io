@@ -51,7 +51,7 @@ pnpm verify
 - A content security policy in a `<meta>` allows only the site's own files and the scripts it knows by hash. Inline styles and inline event handlers are blocked: use the style sheet and `src/scripts`. It is absent from `pnpm dev`, so check with `pnpm preview`.
 - CI runs on a self-hosted runner. `secrets` scans the Git history with Gitleaks and `dependency-audit` scans the lockfile with OSV-Scanner; accepted advisories expire and are listed in `osv-scanner.toml`. Update `@playwright/test` together with the Playwright image in the workflows.
 
-The project branding is used with the owner’s approval. Comfortaa, Familjen Grotesk and Silkscreen are distributed under SIL OFL 1.1; their licenses are in `public/fonts/`.
+The project branding is used with the owner’s approval. Comfortaa, Familjen Grotesk and Silkscreen are distributed under SIL OFL 1.1; their licenses are in `public/fonts/`. Comfortaa is the unmodified upstream file, because its name is reserved and a subset could not keep it.
 
 The footer links to the owner’s Ko-fi page with the unmodified Ko-fi cup, which Ko-fi lets creators use to promote their page. Ko-fi owns that mark. The site loads no Ko-fi scripts and handles no payments.
 

@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Comfortaa';
-  src: url('../assets/comfortaa-variable.woff2') format('woff2');
+  src: url('../assets/comfortaa-variable.ttf') format('truetype');
   font-weight: 300 700;
   font-display: swap;
 }

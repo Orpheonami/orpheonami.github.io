@@ -24,6 +24,14 @@ La API escucha en `127.0.0.1` por defecto. Mira [administración](/es/docs/admin
 
 Define `ORPHEONAMI_LISTEN_PORT` y reenvía ese puerto TCP desde tu router al equipo del demonio. Luego comprueba que la carpeta aparece en **Compartidos**.
 
+## Las descargas esperan después de un corte
+
+Es lo que deben hacer. Sin sesión con Soulseek, las descargas esperan y siguen solas cuando vuelve.
+
+## Una descarga falló porque el disco está lleno
+
+Libera espacio en el equipo del demonio y elige **Reintentar**. Sigue desde donde iba.
+
 ## Pedir ayuda
 
 **Informe para compartir**, en **Revisar la conexión**, guarda un archivo pequeño con versiones y resultados, sin tu dirección, token ni cuenta. El registro de depuración es distinto: incluye tus búsquedas, descargas y la dirección del demonio, así que léelo antes de compartirlo.

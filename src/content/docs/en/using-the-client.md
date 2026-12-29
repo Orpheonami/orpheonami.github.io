@@ -26,6 +26,17 @@ Add folders under **Shares**. Everything inside a shared folder is offered to an
 
 The **People** page keeps friends and blocked users. **Chat** has rooms and private messages.
 
+## With the keyboard
+
+Tab goes through everything on a screen, and the arrows move along a list. These keys save time:
+
+- Ctrl+F: search. Ctrl+T, Ctrl+W and Ctrl+Tab open, close and change tabs.
+- Ctrl+1 to Ctrl+6: search, downloads, uploads, shares, settings and server.
+- Ctrl+7 to Ctrl+0: connection, wishlist, browse and people.
+- In a chat, Page Up and Page Down read back what was said.
+
+The text follows the size set in your system.
+
 ## Look and language
 
 Settings, **This client** changes the theme and the language. There are Orpheonami, Frutiger Aero and Y2K looks, each in light and dark, in English or Spanish.

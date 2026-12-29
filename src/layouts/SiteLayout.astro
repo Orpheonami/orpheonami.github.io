@@ -62,8 +62,12 @@ Astro.csp?.insertScriptHash(`sha256-${themeHash}`);
           <a href={homeUrl} aria-current={path === '' ? 'page' : undefined}>
             {copy.overview}
           </a>
-          <a href={`${homeUrl}#features`}>{copy.features}</a>
-          <a href={`${homeUrl}#architecture`}>{copy.architecture}</a>
+          <a
+            href={getRelativeLocaleUrl(locale, 'downloads')}
+            aria-current={path === 'downloads' ? 'page' : undefined}
+          >
+            {copy.downloads}
+          </a>
         </nav>
         <div class="header-tools">
           <nav class="language-nav" aria-label={copy.languageNav}>

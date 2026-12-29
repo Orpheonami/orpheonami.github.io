@@ -1,0 +1,37 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { downloadsCopy } from '../../i18n/downloads';
+import { locales, type Locale } from '../../i18n/messages';
+import '../../styles/pages.css';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const copy = downloadsCopy[locale];
+---
+
+<SiteLayout locale={locale} path="downloads" title={copy.pageTitle} description={copy.description}>
+  <div class="page-banner">
+    <h1>{copy.title}</h1>
+    <p class="page-status">{copy.status}</p>
+    <p>{copy.intro}</p>
+  </div>
+  <div class="download-groups">
+    {copy.groups.map((group) => (
+      <section aria-labelledby={`${group.id}-title`}>
+        <h2 id={`${group.id}-title`}>{group.title}</h2>
+        <p>{group.system}</p>
+        <ul aria-label={copy.planned}>
+          {group.formats.map((format) => (
+            <li>
+              <strong>{format.name}</strong>
+              <span>{format.detail}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</SiteLayout>

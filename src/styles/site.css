@@ -1309,13 +1309,14 @@ main {
     flex-basis: 100%;
   }
 
+  /* Two links a row, so that only the right-hand one has a line on its left. */
   .footer-inner a {
-    flex: 1 1 auto;
+    flex: 1 1 50%;
     padding-inline: 0.75rem;
     border-top: 0.125rem solid var(--ink);
   }
 
-  .footer-inner a:first-of-type,
+  .footer-inner a:nth-of-type(odd),
   .footer-inner a:last-of-type {
     border-left: 0;
   }

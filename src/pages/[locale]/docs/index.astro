@@ -1,11 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import PixelIcon from '../../../components/PixelIcon.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
-import { docsCopy } from '../../../i18n/docs';
+import { docsCopy, guideIcon } from '../../../i18n/docs';
 import { locales, type Locale } from '../../../i18n/messages';
 import { componentsArePublic } from '../../../release';
-import '../../../styles/pages.css';
+import '../../../styles/docs.css';
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
@@ -16,21 +17,34 @@ const copy = docsCopy[locale];
 const guides = (await getCollection('docs', (doc) => doc.data.locale === locale)).sort(
   (a, b) => a.data.order - b.data.order,
 );
+// The first three guides are read in order. The rest are looked up when needed.
+const stations = 3;
 ---
 
 <SiteLayout locale={locale} path="docs" title={copy.pageTitle} description={copy.description}>
-  <div class="page-banner">
+  <div class="route-head">
     <h1>{copy.title}</h1>
-    <p>{copy.intro}</p>
-    {!componentsArePublic && <p>{copy.notPublic}</p>}
+    <div class="route-intro">
+      <p>{copy.intro}</p>
+      {!componentsArePublic && <p>{copy.notPublic}</p>}
+    </div>
   </div>
-  <ul class="guide-list" aria-label={copy.guides}>
-    {guides.map((guide) => (
-      <li>
-        <a href={getRelativeLocaleUrl(locale, `docs/${guide.id.split('/')[1]}`)}>
-          {guide.data.title}
-        </a>
-      </li>
-    ))}
-  </ul>
+  <ol class="route guide-list" aria-label={copy.guides}>
+    {guides.map((guide, index) => {
+      const id = guide.id.split('/')[1] ?? '';
+      return (
+        <li class={index < stations ? 'route-station' : 'route-branch'}>
+          <a href={getRelativeLocaleUrl(locale, `docs/${id}`)}>
+            {index < stations && (
+              <span class="route-stop" aria-hidden="true">
+                {index + 1}
+              </span>
+            )}
+            {guide.data.title}
+          </a>
+          <PixelIcon name={guideIcon(id)} />
+        </li>
+      );
+    })}
+  </ol>
 </SiteLayout>

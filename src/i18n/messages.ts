@@ -1,4 +1,5 @@
-export type Locale = 'en' | 'es';
+export const locales = ['en', 'es'] as const;
+export type Locale = (typeof locales)[number];
 
 type Entry = { title: string; description: string };
 type Media = { name: string; files: string[] };
@@ -19,8 +20,7 @@ type SiteCopy = {
   themeLight: string;
   themeDark: string;
   overview: string;
-  features: string;
-  architecture: string;
+  downloads: string;
   heroStart: string;
   heroEnd: string;
   heroIntro: string;
@@ -65,8 +65,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     themeLight: 'Light',
     themeDark: 'Dark',
     overview: 'Overview',
-    features: 'Features',
-    architecture: 'Architecture',
+    downloads: 'Downloads',
     heroStart: 'Find files on',
     heroEnd: 'Soulseek.',
     heroIntro:
@@ -161,8 +160,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     themeLight: 'Claro',
     themeDark: 'Oscuro',
     overview: 'Inicio',
-    features: 'Características',
-    architecture: 'Arquitectura',
+    downloads: 'Descargas',
     heroStart: 'Busca en',
     heroEnd: 'Soulseek.',
     heroIntro:

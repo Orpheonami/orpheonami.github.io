@@ -1,0 +1,91 @@
+/* Text pages: a coral band with the title, then columns ruled like the home page's tracks. */
+
+.page-banner {
+  display: grid;
+  padding: clamp(2rem, 4cqw, 6rem) var(--pad);
+  gap: 1rem;
+  justify-items: start;
+  background: var(--hero-ground);
+  color: var(--hero-text);
+}
+
+.page-banner h1 {
+  font-size: clamp(3rem, 8cqw, 13rem);
+  line-height: 0.98;
+}
+
+.page-banner p {
+  max-width: 56ch;
+  font-size: clamp(1.125rem, 1.3cqw, 2.4rem);
+}
+
+.page-banner .page-status {
+  padding: 0.3rem 0.9rem;
+  background: var(--petrol);
+  color: var(--cream);
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.5cqw, 4rem);
+  font-weight: 700;
+}
+
+.download-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.download-groups section {
+  padding: clamp(2rem, 3cqw, 5rem) var(--pad);
+}
+
+.download-groups section + section {
+  border-left: 0.125rem solid var(--ink);
+}
+
+.download-groups h2 {
+  font-size: clamp(1.75rem, 3cqw, 5rem);
+}
+
+.download-groups ul {
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.download-groups li {
+  display: flex;
+  flex-wrap: wrap;
+  padding-block: 0.9rem;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  border-top: 0.125rem solid var(--ink);
+  font-size: clamp(1.0625rem, 1.1cqw, 2rem);
+}
+
+@media (max-width: 760px) {
+  .download-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .download-groups section + section {
+    border-top: 0.125rem solid var(--ink);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 260px) {
+  .page-banner h1 {
+    font-size: 14cqw;
+  }
+
+  .page-banner .page-status {
+    font-size: 1rem;
+  }
+
+  .download-groups h2 {
+    font-size: 1.25rem;
+  }
+
+  .download-groups li {
+    overflow-wrap: anywhere;
+  }
+}

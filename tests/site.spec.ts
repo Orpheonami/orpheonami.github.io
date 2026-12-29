@@ -21,7 +21,7 @@ test('localized navigation and assets resolve inside the site', async ({ page })
     return [...new Set([...links, ...images])].map((target) => target ?? '');
   });
   expect(targets).toEqual(
-    expect.arrayContaining(['/en/', '/es/', '/en/faq/', '/brand/wordmark.svg']),
+    expect.arrayContaining(['/en/', '/es/', '/en/faq/', '/en/downloads/', '/brand/wordmark.svg']),
   );
   for (const target of targets) {
     expect((await page.request.get(target)).status(), target).toBe(200);
@@ -43,7 +43,7 @@ for (const locale of ['en', 'es'] as const) {
     await expect(page).toHaveURL(new RegExp(`/${locale}/#features$`));
     await expect(page.locator('#features')).toBeVisible();
 
-    await page.getByRole('link', { name: architecture }).first().click();
+    await page.getByRole('link', { name: architecture }).click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/#architecture$`));
     await expect(page.locator('#architecture')).toBeVisible();
     await expect(page.locator('.connection-path li')).toHaveCount(3);
@@ -67,8 +67,20 @@ test('the questions page is reachable and keeps its place between languages', as
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Preguntas frecuentes');
   expect(await ids()).toEqual(english);
 
-  await page.getByRole('link', { name: 'Arquitectura' }).click();
-  await expect(page).toHaveURL(/\/es\/#architecture$/);
+  await page.getByRole('link', { name: 'Inicio' }).click();
+  await expect(page).toHaveURL('/es/');
+});
+
+test('the downloads page says nothing is available yet and links no files', async ({ page }) => {
+  await page.goto('en/');
+  await page.getByRole('link', { name: 'Downloads', exact: true }).click();
+  await expect(page).toHaveURL('/en/downloads/');
+  await expect(page.locator('main')).toContainText('Coming soon');
+  await expect(page.locator('main a')).toHaveCount(0);
+
+  await page.getByRole('link', { name: 'ES', exact: true }).click();
+  await expect(page).toHaveURL('/es/downloads/');
+  await expect(page.locator('main')).toContainText('Próximamente');
 });
 
 test('the support link opens the provided Ko-fi page', async ({ page }) => {
@@ -126,7 +138,7 @@ test('the content security policy allows the pages and nothing else', async ({ p
   });
   await page.goto('');
   await page.waitForURL('**/en/');
-  for (const path of ['en/', 'es/', 'en/faq/', 'es/faq/']) {
+  for (const path of ['en/', 'es/', 'en/faq/', 'es/faq/', 'en/downloads/', 'es/downloads/']) {
     await page.goto(path);
     const missing = await page.evaluate(async () => {
       const policy =
@@ -181,7 +193,7 @@ test('keyboard focus and responsive layouts remain usable', async ({ page }) => 
   await expect(skipLink).toBeFocused();
   expect(await skipLink.evaluate((element) => getComputedStyle(element).outlineWidth)).toBe('3px');
 
-  for (const path of ['es/', 'es/faq/']) {
+  for (const path of ['es/', 'es/faq/', 'es/downloads/']) {
     await page.goto(path);
     for (const width of [3840, 1920, 900, 320, 160]) {
       await page.setViewportSize({ width, height: width >= 1920 ? 1080 : 600 });
@@ -198,7 +210,7 @@ for (const locale of ['en', 'es'] as const) {
         page,
       }) => {
         await page.setViewportSize({ width, height: 900 });
-        for (const path of ['', 'faq/']) {
+        for (const path of ['', 'faq/', 'downloads/']) {
           await page.goto(`${locale}/${path}`);
           await page.getByLabel(locale === 'en' ? 'Theme' : 'Tema').selectOption(theme);
           const results = await new AxeBuilder({ page })

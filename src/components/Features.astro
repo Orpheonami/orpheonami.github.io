@@ -1,0 +1,133 @@
+---
+import { featuresCopy } from '../i18n/features';
+import type { Locale } from '../i18n/messages';
+import PixelIcon from './PixelIcon.astro';
+import Waves from './Waves.astro';
+import '../styles/features.css';
+
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const copy = featuresCopy[locale];
+// Each list takes the shape of its own screen in the client, one drawing per item of the text.
+const results = ['tabs', 'network', 'filter', 'folder', 'wish'] as const;
+const blocks = 28;
+const transfers = [
+  { done: 19 },
+  { done: 12, held: 4 },
+  { done: 23, upload: true },
+  { done: 15 },
+  { done: blocks },
+];
+const speakers = ['folder', 'friend', 'chat'] as const;
+const swell = (position: number) => 0.3 - 0.26 * Math.sin(position * Math.PI * 1.4 + 0.5);
+---
+
+<div class="feat-hero">
+  <h1>{copy.title}</h1>
+  <p>{copy.intro}</p>
+</div>
+
+{copy.sections.map((section) => (
+  <div class={`feat-band feat-${section.id}`}>
+    {section.id === 'search' && (
+      <Waves class="feat-waves" width={1920} height={900} radius={150} crest={swell} />
+    )}
+    <section id={section.id} class="window">
+      <div class="window-bar">
+        <h2>{section.title}</h2>
+      </div>
+      {section.id === 'search' && (
+        <div class="feat-query" aria-hidden="true">
+          <span />
+          <b>
+            <PixelIcon name="search" />
+          </b>
+        </div>
+      )}
+      <ul>
+        {section.items?.map((text, index) => (
+          <li>
+            {section.id === 'search' && <PixelIcon name={results[index] ?? 'search'} />}
+            {section.id === 'people' && <PixelIcon name={speakers[index] ?? 'chat'} />}
+            <span class="feat-text">{text}</span>
+            {section.id === 'transfers' && (
+              <span
+                class:list={['feat-blocks', { 'is-upload': transfers[index]?.upload }]}
+                aria-hidden="true"
+              >
+                {Array.from({ length: blocks }, (_, block) => {
+                  const { done = 0, held = 0 } = transfers[index] ?? {};
+                  return (
+                    <i
+                      class:list={{
+                        'is-done': block < done,
+                        'is-held': block >= done && block < done + held,
+                      }}
+                    />
+                  );
+                })}
+              </span>
+            )}
+            {section.id === 'control' && (
+              <svg
+                class="feat-widget"
+                viewBox="0 0 220 64"
+                width="220"
+                height="64"
+                aria-hidden="true"
+                focusable="false"
+              >
+                {index === 0 && (
+                  <>
+                    <path class="ctl-line" d="M2 14H218V50H2z" />
+                    <path class="fill-accent" d="M8 20H138V44H8z" />
+                  </>
+                )}
+                {index === 1 && (
+                  <>
+                    <path class="ctl-line" d="M2 14H218M2 32H218M2 50H218" />
+                    <path
+                      class="ctl-knob"
+                      d="M150 5h14v18h-14zM60 23h14v18H60zM110 41h14v18h-14z"
+                    />
+                  </>
+                )}
+                {index === 2 &&
+                  ['cream', 'accent', 'lilac'].map((tone, look) => (
+                    <>
+                      <path class={`fill-${tone}`} d={`M${2 + look * 76} 6h32v52h-32z`} />
+                      <path class="ctl-night" d={`M${34 + look * 76} 6h32v52h-32z`} />
+                      <path class="ctl-line" d={`M${2 + look * 76} 6h64v52h-64zm0 12h64`} />
+                    </>
+                  ))}
+                {index === 3 && (
+                  <>
+                    <path class="ctl-knob" d="M2 8H110V56H2z" />
+                    <path class="ctl-line" d="M2 8H218V56H2zM110 8V56" />
+                    <text class="ctl-text ctl-on" x="56" y="41" text-anchor="middle">
+                      EN
+                    </text>
+                    <text class="ctl-text" x="164" y="41" text-anchor="middle">
+                      ES
+                    </text>
+                  </>
+                )}
+                {index === 4 &&
+                  [true, false, true].map((on, toggle) => (
+                    <>
+                      <path
+                        class={on ? 'fill-accent' : 'ctl-off'}
+                        d={`M${2 + toggle * 76} 16h64v32h-64z`}
+                      />
+                      <path class="ctl-line" d={`M${2 + toggle * 76} 16h64v32h-64z`} />
+                      <path class="ctl-knob" d={`M${(on ? 36 : 2) + toggle * 76} 16h30v32h-30z`} />
+                    </>
+                  ))}
+              </svg>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+))}

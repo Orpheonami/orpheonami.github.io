@@ -1,8 +1,9 @@
 ---
+import Strings from '../../components/Strings.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { downloadsCopy } from '../../i18n/downloads';
 import { locales, type Locale } from '../../i18n/messages';
-import '../../styles/pages.css';
+import '../../styles/downloads.css';
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
@@ -10,22 +11,57 @@ export function getStaticPaths() {
 
 const locale = Astro.params.locale as Locale;
 const copy = downloadsCopy[locale];
+
+// Outlines of the packages, in the order of the texts. They stay empty while there is no release.
+const outlines = [
+  [
+    'M35 40H147L165 58V170H35ZM65 40V88H135V40M112 50V78M57 170V112H143V170M72 130H128M72 148H128',
+    'M12 100H188V170H12ZM12 100L34 66H166L188 100M82 66L78 100V126H122V100L118 66',
+    'M35 40H165V170H35ZM51 40V170M160 105a51 51 0 1 1-102 0a51 51 0 1 1 102 0M125 105a16 16 0 1 1-32 0a16 16 0 1 1 32 0',
+  ],
+  [
+    'M12 112H98V170H12ZM102 112H188V170H102ZM57 50H143V108H57ZM34 124V158M55 124V158M76 124V158M124 124V158M145 124V158M166 124V158M79 62V96M100 62V96M121 62V96',
+    'M55 14H145V170H55ZM69 30H131V46H69ZM69 58H131V74H69ZM116 130a16 16 0 1 1-32 0a16 16 0 1 1 32 0M100 110V130M69 90H131',
+    'M170 92a70 70 0 1 1-140 0a70 70 0 1 1 140 0M150 92a50 50 0 1 1-100 0a50 50 0 1 1 100 0M116 92a16 16 0 1 1-32 0a16 16 0 1 1 32 0M100 8V76M100 108V170M16 92H84M116 92H184M41 33L89 81M111 103L159 151M159 33L111 81M89 103L41 151',
+  ],
+];
 ---
 
 <SiteLayout locale={locale} path="downloads" title={copy.pageTitle} description={copy.description}>
-  <div class="page-banner">
+  <div class="dl-hero">
     <h1>{copy.title}</h1>
-    <p class="page-status">{copy.status}</p>
-    <p>{copy.intro}</p>
+    <div class="dl-status">
+      <p class="dl-soon">{copy.status}</p>
+      <p>{copy.intro}</p>
+    </div>
+    <svg
+      class="dl-arrow"
+      viewBox="0 0 460 420"
+      width="460"
+      height="420"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <Strings d="M230-4000V340M60 170L230 340L400 170" line={10} gap={13} />
+    </svg>
   </div>
-  <div class="download-groups">
-    {copy.groups.map((group) => (
+  <div class="dl-shelf">
+    {copy.groups.map((group, side) => (
       <section aria-labelledby={`${group.id}-title`}>
         <h2 id={`${group.id}-title`}>{group.title}</h2>
         <p>{group.system}</p>
         <ul aria-label={copy.planned}>
-          {group.formats.map((format) => (
+          {group.formats.map((format, index) => (
             <li>
+              <svg
+                viewBox="0 0 200 172"
+                width="200"
+                height="172"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d={outlines[side]?.[index]} />
+              </svg>
               <strong>{format.name}</strong>
               <span>{format.detail}</span>
             </li>

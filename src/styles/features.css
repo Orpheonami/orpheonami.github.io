@@ -1,0 +1,449 @@
+/* The page is the client seen up close: every section is one of its windows, and each window
+   hangs over the edge of the next band. */
+
+.feat-hero {
+  display: grid;
+  padding: calc(30 * var(--u)) var(--pad) calc(70 * var(--u));
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  background: var(--desk);
+  color: var(--cream);
+}
+
+.feat-hero h1 {
+  font-size: calc(212 * var(--u));
+  letter-spacing: -0.075em;
+  line-height: 1.02;
+  grid-column: 1 / -1;
+}
+
+.feat-hero h1:lang(en) {
+  font-size: calc(330 * var(--u));
+  line-height: 0.95;
+}
+
+.feat-hero p {
+  max-width: 34ch;
+  margin-top: calc(40 * var(--u));
+  font-size: calc(34 * var(--u));
+  font-weight: 500;
+  line-height: 1.25;
+  grid-column: 9 / -1;
+}
+
+.feat-band {
+  --hang: calc(90 * var(--u));
+  position: relative;
+  display: grid;
+  padding: calc(2.1 * var(--hang)) var(--pad) 0;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+}
+
+.feat-band .window {
+  position: relative;
+  z-index: 1;
+  margin-bottom: calc(-1 * var(--hang));
+  outline: 0;
+}
+
+.feat-band .window-bar {
+  gap: calc(20 * var(--u));
+  padding: calc(16 * var(--u)) calc(18 * var(--u));
+}
+
+.feat-band .window-bar::before,
+.feat-band .window-bar::after {
+  height: calc(54 * var(--u));
+  background: repeating-linear-gradient(
+    var(--window-line) 0 calc(6 * var(--u)),
+    transparent calc(6 * var(--u)) calc(12 * var(--u))
+  );
+}
+
+.feat-band .window-bar::before {
+  max-width: calc(80 * var(--u));
+}
+
+.feat-band .window-bar h2 {
+  font-size: calc(76 * var(--u));
+  letter-spacing: -0.06em;
+}
+
+.feat-text {
+  font-size: clamp(1.125rem, 1.4cqw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.32;
+}
+
+.feat-search {
+  z-index: 4;
+  padding-top: 0;
+  background: var(--desk);
+}
+
+.feat-waves {
+  --wave-line: var(--desk-line);
+  --wave-gap: var(--desk);
+  height: 100%;
+}
+
+.feat-search .window {
+  grid-column: 1 / span 14;
+}
+
+.feat-query {
+  display: grid;
+  margin: calc(28 * var(--u));
+  grid-template-columns: minmax(0, 1fr) auto;
+  border: calc(4 * var(--u)) solid var(--window-line);
+}
+
+.feat-query span::before {
+  display: block;
+  width: calc(6 * var(--u));
+  height: calc(56 * var(--u));
+  margin: calc(18 * var(--u)) calc(24 * var(--u));
+  background: var(--coral);
+  content: '';
+}
+
+.feat-query b {
+  --pixel-ink: var(--window);
+  --pixel-paper: var(--window-line);
+  display: grid;
+  width: calc(150 * var(--u));
+  place-items: center;
+  background: var(--window-line);
+}
+
+.feat-query b .pixel-icon {
+  width: calc(56 * var(--u));
+  height: auto;
+}
+
+.feat-search li {
+  display: grid;
+  padding: calc(18 * var(--u)) calc(28 * var(--u));
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: calc(28 * var(--u));
+  border-top: 0.125rem solid var(--window-line);
+}
+
+.feat-search li:nth-child(3) {
+  --pixel-ink: var(--petrol);
+  --pixel-paper: var(--cream);
+  background: var(--lilac);
+  color: var(--petrol);
+}
+
+.feat-search li .pixel-icon,
+.feat-people li .pixel-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.feat-transfers {
+  z-index: 3;
+  background: var(--hero-ground);
+}
+
+.feat-transfers .window {
+  grid-column: 4 / -1;
+}
+
+.feat-transfers li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: calc(24 * var(--u)) calc(28 * var(--u));
+  gap: 0.75rem;
+}
+
+.feat-transfers li + li {
+  border-top: 0.125rem solid var(--window-line);
+}
+
+.feat-blocks {
+  display: grid;
+  height: calc(40 * var(--u));
+  min-height: 1.7rem;
+  padding: 4px;
+  grid-template-columns: repeat(28, minmax(0, 1fr));
+  gap: 3px;
+  border: 0.125rem solid var(--window-line);
+}
+
+.feat-blocks .is-done {
+  background: var(--coral);
+}
+
+.feat-blocks .is-held {
+  background: repeating-linear-gradient(var(--window-line) 0 2px, transparent 2px 5px);
+}
+
+.feat-blocks.is-upload {
+  direction: rtl;
+}
+
+.feat-blocks.is-upload .is-done {
+  background: light-dark(#8f7ae0, var(--lilac));
+}
+
+.feat-people {
+  z-index: 2;
+  background: var(--lilac-ground);
+}
+
+.feat-people .window {
+  grid-column: 1 / span 11;
+}
+
+.feat-people ul {
+  display: grid;
+  padding: calc(36 * var(--u)) calc(28 * var(--u)) calc(44 * var(--u));
+  gap: calc(30 * var(--u));
+}
+
+.feat-people li {
+  display: flex;
+  max-width: 88%;
+  align-items: end;
+  gap: 1.5rem;
+}
+
+.feat-people li:nth-child(2) {
+  flex-direction: row-reverse;
+  justify-self: end;
+}
+
+.feat-people li .pixel-icon {
+  flex: none;
+}
+
+/* A speech bubble with a stepped tail, like the pixel icons. */
+.feat-people .feat-text {
+  position: relative;
+  padding: 0.9rem 1.15rem;
+  background: var(--lilac);
+  color: var(--petrol);
+}
+
+.feat-people .feat-text::before {
+  position: absolute;
+  bottom: 0;
+  left: -0.75rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  background:
+    linear-gradient(var(--lilac), var(--lilac)) 100% 0 / 50% 50% no-repeat,
+    linear-gradient(var(--lilac), var(--lilac)) 0 100% / 100% 50% no-repeat;
+  content: '';
+}
+
+.feat-people li:nth-child(2) .feat-text {
+  background: var(--coral);
+}
+
+.feat-people li:nth-child(2) .feat-text::before {
+  right: -0.75rem;
+  left: auto;
+  background:
+    linear-gradient(var(--coral), var(--coral)) 0 0 / 50% 50% no-repeat,
+    linear-gradient(var(--coral), var(--coral)) 0 100% / 100% 50% no-repeat;
+}
+
+.feat-control {
+  z-index: 1;
+  background: var(--desk);
+}
+
+.feat-control .window {
+  margin-bottom: calc(90 * var(--u));
+  grid-column: 3 / -1;
+}
+
+.feat-control li {
+  display: grid;
+  padding: calc(24 * var(--u)) calc(28 * var(--u));
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: calc(50 * var(--u));
+}
+
+.feat-control li + li {
+  border-top: 0.125rem solid var(--window-line);
+}
+
+.feat-widget {
+  width: calc(270 * var(--u));
+  height: auto;
+  background: none;
+}
+
+.ctl-line {
+  fill: none;
+  stroke: var(--window-line);
+  stroke-width: 3;
+}
+
+.ctl-knob {
+  fill: var(--window-line);
+}
+
+.ctl-night {
+  fill: var(--night);
+}
+
+.ctl-off {
+  fill: var(--window);
+}
+
+.ctl-text {
+  fill: var(--window-ink);
+  font-family: var(--pixel);
+  font-size: 26px;
+}
+
+.ctl-on {
+  fill: var(--window);
+}
+
+@media (max-width: 760px) {
+  .feat-hero {
+    display: block;
+    padding-block: 0.75rem 2rem;
+  }
+
+  .feat-hero p {
+    max-width: none;
+    margin-top: 0.75rem;
+    font-size: 1.125rem;
+  }
+
+  .feat-band {
+    --hang: 1.5rem;
+  }
+
+  .feat-band .window-bar::before,
+  .feat-band .window-bar::after {
+    height: 1.75rem;
+    background: repeating-linear-gradient(
+      var(--window-line) 0 0.1875rem,
+      transparent 0.1875rem 0.390625rem
+    );
+  }
+
+  .feat-band .window-bar::before {
+    max-width: 1.5rem;
+  }
+
+  .feat-band .window-bar {
+    gap: 0.6rem;
+    padding: 0.6rem;
+  }
+
+  .feat-band .window-bar h2 {
+    font-size: 7.6cqw;
+  }
+
+  .feat-search .window,
+  .feat-people .window {
+    grid-column: 1 / -1;
+  }
+
+  .feat-transfers .window,
+  .feat-control .window {
+    grid-column: 1 / -1;
+  }
+
+  .feat-control .window {
+    margin-bottom: 2.5rem;
+  }
+
+  .feat-query {
+    margin: 0.75rem;
+    border-width: 0.125rem;
+  }
+
+  .feat-query span::before {
+    width: 3px;
+    height: 1.75rem;
+    margin: 0.6rem 0.75rem;
+  }
+
+  .feat-query b {
+    width: 3.75rem;
+  }
+
+  .feat-query b .pixel-icon {
+    width: 1.75rem;
+  }
+
+  .feat-search li,
+  .feat-transfers li,
+  .feat-control li {
+    padding: 0.9rem 0.75rem;
+    gap: 0.75rem;
+  }
+
+  .feat-control li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feat-widget {
+    width: 9.5rem;
+    max-width: 100%;
+  }
+
+  .feat-people ul {
+    padding: 1.1rem 0.75rem 1.5rem;
+    gap: 1.25rem;
+  }
+
+  .feat-people li {
+    max-width: none;
+    gap: 1.1rem;
+  }
+
+  .feat-search li .pixel-icon,
+  .feat-people li .pixel-icon {
+    width: 2.625rem;
+    height: 2.625rem;
+  }
+
+  .feat-blocks {
+    padding: 3px;
+    gap: 1px;
+  }
+}
+
+@media (max-width: 260px) {
+  .feat-hero h1 {
+    font-size: 11cqw;
+  }
+
+  .feat-band .window-bar::before,
+  .feat-band .window-bar::after,
+  .feat-band li .pixel-icon {
+    display: none;
+  }
+
+  .feat-band .window-bar h2 {
+    font-size: 1rem;
+  }
+
+  .feat-text {
+    overflow-wrap: anywhere;
+  }
+
+  .feat-people .feat-text {
+    padding: 0.6rem;
+  }
+
+  .feat-search li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feat-people .feat-text::before {
+    display: none;
+  }
+}

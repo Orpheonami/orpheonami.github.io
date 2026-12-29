@@ -316,6 +316,11 @@ main {
   container-type: inline-size;
 }
 
+/* One unit of the 1600-unit drawings that the pages are laid out on. */
+main > * {
+  --u: calc(100cqw / 1600);
+}
+
 .hero,
 .tracks {
   --units: 1516;

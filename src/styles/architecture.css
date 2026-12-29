@@ -1,12 +1,11 @@
 /* One cable runs down the page: from the network into the daemon, on to the client, and through
-   the two ports. --u is one unit of a 1600-unit drawing; every section clips its own strings. */
+   the two ports. Every section clips its own strings. */
 
 .arch-hero,
 .arch-daemon,
 .arch-client,
 .arch-access,
 .arch-data {
-  --u: calc(100cqw / 1600);
   position: relative;
   overflow: hidden;
   font-size: clamp(1.0625rem, 1.15cqw, 2.4rem);

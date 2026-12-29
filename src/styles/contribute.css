@@ -1,0 +1,296 @@
+/* Two envelopes side by side: a report is open to everyone and a vulnerability is sealed. */
+
+.help-hero {
+  display: grid;
+  padding: calc(30 * var(--u)) var(--pad) calc(70 * var(--u));
+  background: var(--lilac-ground);
+  color: var(--lilac-ink);
+}
+
+.help-hero h1 {
+  font-size: calc(286 * var(--u));
+  letter-spacing: -0.075em;
+  line-height: 0.98;
+}
+
+.help-hero p {
+  max-width: 30ch;
+  margin: calc(30 * var(--u)) 0 0 calc(720 * var(--u));
+  font-size: calc(36 * var(--u));
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.help {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  font-size: clamp(1.0625rem, 1.25cqw, 2.6rem);
+}
+
+.help h2 {
+  font-size: calc(84 * var(--u));
+  letter-spacing: -0.065em;
+}
+
+.help-text {
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+}
+
+.help-text > * {
+  max-width: 54ch;
+}
+
+.help-text h2 {
+  max-width: none;
+  margin-bottom: 0.15em;
+}
+
+.help-text ul {
+  display: grid;
+  padding-left: 1.4rem;
+  gap: 0.6rem;
+  list-style: square;
+}
+
+.help-text a {
+  display: inline-block;
+  padding-block: 0.4rem;
+  font-weight: 600;
+}
+
+.help-report,
+.help-security {
+  display: grid;
+  padding: calc(70 * var(--u)) var(--pad) calc(80 * var(--u));
+  grid-template-rows: auto 1fr;
+  gap: calc(56 * var(--u));
+}
+
+.help-report svg,
+.help-security svg {
+  width: calc(600 * var(--u));
+  height: auto;
+}
+
+.help-report {
+  background: var(--hero-ground);
+  color: var(--hero-text);
+}
+
+.help-security {
+  --string: var(--petrol);
+  --string-gap: var(--cream);
+  background: light-dark(var(--petrol), var(--night));
+  color: var(--cream);
+}
+
+.mail-back {
+  fill: var(--petrol);
+}
+
+.mail-paper {
+  fill: var(--cream);
+  stroke: var(--petrol);
+  stroke-width: 6;
+}
+
+.mail-front {
+  fill: var(--cream);
+}
+
+.help-report .mail-front {
+  fill: var(--lilac);
+  stroke: var(--petrol);
+  stroke-linejoin: round;
+  stroke-width: 9;
+}
+
+.mail-line {
+  fill: none;
+  stroke: var(--petrol);
+  stroke-width: 9;
+}
+
+.mail-edge {
+  stroke-width: 6;
+}
+
+.help-changes {
+  display: grid;
+  overflow: hidden;
+  padding: calc(60 * var(--u)) 0 calc(90 * var(--u));
+  gap: calc(60 * var(--u));
+  grid-column: 1 / -1;
+}
+
+.branch {
+  width: 100%;
+  height: auto;
+}
+
+.branch path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 8;
+}
+
+.branch .is-coral {
+  stroke: var(--coral);
+}
+
+.branch circle {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 8;
+}
+
+.branch circle:nth-of-type(3) {
+  fill: var(--coral);
+}
+
+.help-changes .help-text,
+.help-terms {
+  padding-inline: var(--pad);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: calc(60 * var(--u));
+}
+
+.help-changes .help-text > * {
+  grid-column: 2;
+}
+
+.help-changes .help-text > h2 {
+  max-width: 11ch;
+  grid-row: 1 / span 6;
+  grid-column: 1;
+}
+
+.help-terms {
+  display: grid;
+  padding-block: calc(80 * var(--u)) calc(100 * var(--u));
+  align-items: center;
+  background: var(--lilac-ground);
+  color: var(--lilac-ink);
+  grid-column: 1 / -1;
+}
+
+.labels {
+  display: grid;
+  justify-items: start;
+}
+
+.labels span {
+  padding: 0.35em 0.6em 0.45em;
+  border: calc(6 * var(--u)) solid var(--petrol);
+  background: var(--petrol);
+  color: var(--cream);
+  font-family: var(--pixel);
+  font-size: calc(48 * var(--u));
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.labels span + span {
+  margin: calc(-8 * var(--u)) 0 0 calc(150 * var(--u));
+  background: var(--coral);
+  color: var(--petrol);
+  font-size: calc(62 * var(--u));
+}
+
+.labels img {
+  width: calc(210 * var(--u));
+  height: auto;
+  padding: calc(30 * var(--u));
+  margin: calc(-34 * var(--u)) 0 0 calc(40 * var(--u));
+  border: calc(6 * var(--u)) solid var(--petrol);
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+@media (max-width: 760px) {
+  .help-hero {
+    padding-block: 0.75rem 1.75rem;
+  }
+
+  .help-hero p {
+    max-width: none;
+    margin: 0.75rem 0 0;
+    font-size: 1.125rem;
+  }
+
+  .help {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .help section {
+    grid-column: 1;
+  }
+
+  .help h2 {
+    font-size: 9.6cqw;
+  }
+
+  .help-report,
+  .help-security {
+    padding-block: 2rem 2.25rem;
+    gap: 1.5rem;
+  }
+
+  .help-report svg,
+  .help-security svg {
+    width: min(74cqw, 22rem);
+  }
+
+  .help-changes {
+    padding-block: 1.75rem 2.25rem;
+    gap: 1.25rem;
+  }
+
+  .branch {
+    width: 200%;
+    margin-left: -50%;
+  }
+
+  .help-changes .help-text,
+  .help-terms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .help-changes .help-text > * {
+    max-width: 54ch;
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  .help-terms {
+    padding-block: 2.25rem;
+    row-gap: 2rem;
+  }
+
+  .labels span {
+    font-size: 6cqw;
+  }
+
+  .labels span + span {
+    margin-left: 10cqw;
+    font-size: 7.4cqw;
+  }
+
+  .labels img {
+    width: 26cqw;
+    padding: 3.4cqw;
+    margin-top: -3cqw;
+  }
+}
+
+@media (max-width: 260px) {
+  .help h2 {
+    font-size: 1.15rem;
+  }
+
+  .help-text a {
+    overflow-wrap: anywhere;
+  }
+}

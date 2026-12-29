@@ -1,0 +1,108 @@
+---
+import { contributeCopy } from '../i18n/contribute';
+import type { Locale } from '../i18n/messages';
+import Strings from './Strings.astro';
+import '../styles/contribute.css';
+
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const copy = contributeCopy[locale];
+const brand = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/brand`;
+---
+
+<div class="help-hero">
+  <h1>{copy.title}</h1>
+  <p>{copy.intro}</p>
+</div>
+
+<div class="help">
+  {copy.sections.map((section) => (
+    <section id={section.id} class={`help-${section.id}`}>
+      {section.id === 'report' && (
+        <svg viewBox="0 0 640 520" width="640" height="520" aria-hidden="true" focusable="false">
+          <path class="mail-back" d="M20 236L320 20l300 216v264H20z" />
+          <path class="mail-paper" d="M92 78h456v330H92zM92 126h456" />
+          <path
+            class="fill-ink"
+            d={[0, 1, 2, 3, 4].map((line) => `M108 ${88 + line * 7}h424v4H108z`).join('')}
+          />
+          {[0, 1, 2].map((row) => (
+            <>
+              <path class="mail-paper" d={`M116 ${148 + row * 54}h36v36h-36z`} />
+              <path class="fill-accent" d={`M124 ${156 + row * 54}h20v20h-20z`} />
+              <path
+                class="fill-ink"
+                d={`M172 ${152 + row * 54}h${[330, 270, 300][row]}v8H172zM172 ${170 + row * 54}h${[210, 330, 160][row]}v8H172z`}
+              />
+            </>
+          ))}
+          <path class="mail-front" d="M20 236l220 158h160l220-158v264H20z" />
+          <path class="mail-line" d="M20 500l222-108M620 500L398 392" />
+        </svg>
+      )}
+      {section.id === 'security' && (
+        <svg viewBox="0 0 640 520" width="640" height="520" aria-hidden="true" focusable="false">
+          <path class="mail-front" d="M20 90h600v410H20z" />
+          <svg x="20" y="90" width="600" height="410" viewBox="20 90 600 410">
+            <Strings d="M-20 61.5l340 242.5L660 61.5" line={9} gap={11} />
+          </svg>
+          <path class="mail-line mail-edge" d="M20 90h600v410H20z" />
+          <circle class="fill-ink" cx="320" cy="304" r="92" />
+          <circle class="fill-accent" cx="320" cy="304" r="82" />
+          <circle class="fill-cream" cx="320" cy="304" r="66" />
+          <image href={`${brand}/symbol.svg`} x="274" y="258" width="92" height="92" />
+        </svg>
+      )}
+      {section.id === 'changes' && (
+        <svg
+          class="branch"
+          viewBox="0 0 1600 300"
+          width="1600"
+          height="300"
+          aria-hidden="true"
+          focusable="false"
+        >
+          {[0, 1, 2, 3, 4].map((line) => {
+            const y = 180 + line * 24;
+            return line < 2 ? (
+              <path
+                class:list={[{ 'is-coral': line === 1 }]}
+                d={`M-10 ${y}H330c90 0 90-130 180-130H1090c90 0 90 130 180 130H1610`}
+              />
+            ) : (
+              <path class:list={[{ 'is-coral': line === 3 }]} d={`M-10 ${y}H1610`} />
+            );
+          })}
+          {[620, 800, 980].map((x) => (
+            <circle cx={x} cy="62" r="30" />
+          ))}
+        </svg>
+      )}
+      <div class="help-text">
+        <h2>{section.title}</h2>
+        {section.paragraphs?.map((text) => (
+          <p>{text}</p>
+        ))}
+        {section.items && (
+          <ul>
+            {section.items.map((text) => (
+              <li>{text}</li>
+            ))}
+          </ul>
+        )}
+        {section.links?.map((link) => (
+          <p>
+            <a href={link.href}>{link.label}</a>
+          </p>
+        ))}
+      </div>
+      {section.id === 'terms' && (
+        <div class="labels" aria-hidden="true">
+          <span>AGPL-3.0-or-later</span>
+          <span>CC BY-SA 4.0</span>
+          <img src={`${brand}/symbol.svg`} width="804" height="804" alt="" />
+        </div>
+      )}
+    </section>
+  ))}
+</div>

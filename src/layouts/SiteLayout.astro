@@ -112,6 +112,12 @@ Astro.csp?.insertScriptHash(`sha256-${themeHash}`);
             {copy.docs}
           </a>
           <a
+            href={getRelativeLocaleUrl(locale, 'roadmap')}
+            aria-current={path === 'roadmap' ? 'page' : undefined}
+          >
+            {copy.roadmap}
+          </a>
+          <a
             href={getRelativeLocaleUrl(locale, 'blog')}
             aria-current={path.startsWith('blog') ? 'page' : undefined}
           >

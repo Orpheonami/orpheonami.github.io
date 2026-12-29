@@ -1,0 +1,223 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { tapeRows } from '../graphics/tape';
+import type { Locale } from '../i18n/messages';
+import { roadmapCopy } from '../i18n/roadmap';
+import PixelIcon from './PixelIcon.astro';
+import Strings from './Strings.astro';
+import '../styles/roadmap.css';
+
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const copy = roadmapCopy[locale];
+const done = copy.done.plans.slice(0, 3);
+const sizes = tapeRows(copy.next.plans.length);
+const lastRow = sizes.length - 1;
+const places = sizes.flatMap((size, row) =>
+  Array.from({ length: size }, (_, place) => ({ size, row, opens: place === 0 })),
+);
+const plans = copy.next.plans.map((plan, index) => ({ ...plan, ...places[index]! }));
+const wound = [296, 278, 260, 242, 224, 206, 188, 170, 152];
+const teeth = [0, 60, 120, 180, 240, 300];
+---
+
+<div class="road-hero">
+  <h1>{copy.title}</h1>
+  <svg
+    class="road-cassette"
+    viewBox="0 0 860 540"
+    width="860"
+    height="540"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <Strings class="tape-wide" d="M430 500V4000" line={8} gap={10} />
+    <Strings
+      class="tape-side"
+      d="M430 500V570a100 100 0 0 1-100 100H140a100 100 0 0 0-100 100V4000"
+      line={8}
+      gap={10}
+    />
+    <path class="fill-petrol" d="M0 0h860v540H0z" />
+    <path class="fill-cream" d="M10 10h840v520H10z" />
+    <path class="fill-petrol" d="M50 46h760v350H50z" />
+    <path class="fill-lilac" d="M60 56h740v330H60z" />
+    <path class="fill-cream" d="M60 56h740v92H60z" />
+    <path
+      class="fill-petrol"
+      d={[0, 1, 2, 3, 4].map((line) => `M60 ${148 + line * 14}h740v6H60z`).join('')}
+    />
+    <path class="fill-petrol" d="M84 78h48v48H84z" />
+    <text class="road-side" x="108" y="116" text-anchor="middle">
+      A
+    </text>
+    <text class="road-label" x="156" y="118">
+      orpheonami
+    </text>
+    <path class="fill-petrol" d="M150 228h560v136H150z" />
+    <path class="fill-cream" d="M330 240h200v112H330z" />
+    <path
+      class="fill-petrol"
+      d="M320 230h84v10a130 130 0 0 1 0 112v10h-84zM540 230h-24v10a90 90 0 0 0 0 112v10h24z"
+    />
+    {[240, 620].map((x) => (
+      <g class="spin">
+        <circle class="fill-cream" cx={x} cy="296" r="54" />
+        {teeth.map((angle) => (
+          <path
+            class="fill-petrol"
+            d={`M${x - 8} 242h16v24h-16z`}
+            transform={`rotate(${angle} ${x} 296)`}
+          />
+        ))}
+      </g>
+    ))}
+    <path class="fill-petrol" d="M170 530l28-104h464l28 104z" />
+    <path class="fill-lilac" d="M184 530l22-94h448l22 94z" />
+    <path class="fill-petrol" d="M262 462h40v40h-40zM558 462h40v40h-40zM384 484h92v56h-92z" />
+  </svg>
+  <p>{copy.intro}</p>
+</div>
+
+{done.length > 0 && (
+  <section id="done" class="road-done">
+    <svg
+      class="road-bend"
+      viewBox="0 0 1600 240"
+      width="1600"
+      height="240"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <Strings d="M490 -4000V9000" line={8} gap={10} />
+    </svg>
+    <h2>{copy.done.title}</h2>
+    <ul>
+      {done.map((plan) => (
+        <li>
+          <span class="road-number">{plan.version}</span>
+          <h3>{plan.title}</h3>
+          <p>{plan.text}</p>
+          {plan.post && (
+            <p>
+              <a href={getRelativeLocaleUrl(locale, `blog/${plan.post}`)}>{copy.done.post}</a>
+            </p>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<section id="now" class="road-now">
+  <svg
+    class="road-bend"
+    viewBox="0 0 1600 240"
+    width="1600"
+    height="240"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <Strings d="M490 -4000V60a130 130 0 0 0 130 130H5000" line={8} gap={10} />
+  </svg>
+  <h2>{copy.now.title}</h2>
+  <ul>
+    {copy.now.plans.map((plan) => (
+      <li>
+        <h3>{plan.title}</h3>
+        <p>{plan.text}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section id="next" class="road-next">
+  <div class="road-heading">
+    <h2>{copy.next.title}</h2>
+    <p>{copy.next.intro}</p>
+  </div>
+  <ol>
+    {plans.map((plan, index) => (
+      <li class={`road-by-${plan.size}`}>
+        {plan.opens && (
+          <span
+            class:list={[
+              'road-tape',
+              plan.row === 0 ? 'is-start' : plan.row % 2 === 1 ? 'is-left' : 'is-right',
+            ]}
+            aria-hidden="true"
+          >
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+        )}
+        {plan.opens && plan.row === lastRow && (
+          <span class="road-tape is-end" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+        )}
+        <span class="road-number" aria-hidden="true">
+          {index + 1}
+        </span>
+        <h3>{plan.title}</h3>
+        <p>{plan.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section id="later" class="road-later">
+  <svg
+    class="road-reel"
+    viewBox="0 0 740 700"
+    width="740"
+    height="700"
+    aria-hidden="true"
+    focusable="false"
+  >
+    {wound.map((r) => (
+      <circle class="road-wound" cx="420" cy="380" r={r} />
+    ))}
+    <Strings class="tape-wide" d="M-4000 120H420" line={8} gap={10} />
+    <Strings class="tape-side" d="M160 -4000V380" line={8} gap={10} />
+    <g class="spin">
+      <circle class="fill-petrol" cx="420" cy="380" r="134" />
+      <circle class="fill-cream" cx="420" cy="380" r="122" />
+      {teeth.map((angle) => (
+        <path class="fill-petrol" d="M404 258h32v52h-32z" transform={`rotate(${angle} 420 380)`} />
+      ))}
+    </g>
+  </svg>
+  <div>
+    <h2>{copy.later.title}</h2>
+    <p>{copy.later.intro}</p>
+    <ul>
+      {copy.later.plans.map((plan) => (
+        <li>{plan}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section id="never" class="road-never">
+  <h2>{copy.never.title}</h2>
+  <ul>
+    {copy.never.plans.map((plan) => (
+      <li>
+        <PixelIcon name="blocked" />
+        {plan}
+      </li>
+    ))}
+  </ul>
+  <p>
+    {`${copy.ideas.text} `}
+    <a href={getRelativeLocaleUrl(locale, 'contribute')}>{copy.ideas.link}</a>
+  </p>
+</section>

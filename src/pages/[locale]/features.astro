@@ -1,5 +1,6 @@
 ---
-import ProsePage from '../../components/ProsePage.astro';
+import Features from '../../components/Features.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
 import { featuresCopy } from '../../i18n/features';
 import { locales, type Locale } from '../../i18n/messages';
 
@@ -8,6 +9,9 @@ export function getStaticPaths() {
 }
 
 const locale = Astro.params.locale as Locale;
+const { pageTitle, description } = featuresCopy[locale];
 ---
 
-<ProsePage locale={locale} path="features" copy={featuresCopy[locale]} />
+<SiteLayout locale={locale} path="features" title={pageTitle} description={description}>
+  <Features locale={locale} />
+</SiteLayout>

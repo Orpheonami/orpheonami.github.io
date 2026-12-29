@@ -993,8 +993,8 @@ main > * {
   color: var(--night);
 }
 
-@media (max-width: 1100px) {
-  /* The note takes its own row so that the links share the next one. */
+/* The note takes its own row before the links stop fitting beside it. */
+@media (max-width: 1420px) {
   .footer-inner p {
     flex-basis: 100%;
   }
@@ -1007,7 +1007,21 @@ main > * {
   .footer-inner a:first-of-type {
     border-left: 0;
   }
+}
 
+/* Two rows of four links, so that none is left alone. */
+@media (max-width: 1200px) {
+  .footer-inner a {
+    flex: 1 1 25%;
+    padding-inline: 0.75rem;
+  }
+
+  .footer-inner a:nth-of-type(4n + 1) {
+    border-left: 0;
+  }
+}
+
+@media (max-width: 1100px) {
   .hero-note {
     width: calc(150 * var(--u));
     font-size: 0.625rem;

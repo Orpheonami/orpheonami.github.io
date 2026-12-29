@@ -61,7 +61,66 @@
   font-size: clamp(1.0625rem, 1.1cqw, 2rem);
 }
 
+/* Long text: the section title to the left of its text, as on the questions page. */
+
+.prose {
+  font-size: clamp(1.0625rem, 1.1cqw, 2rem);
+  overflow-wrap: break-word;
+}
+
+.prose section {
+  display: grid;
+  padding: clamp(1.75rem, 2.4cqw, 4rem) var(--pad);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-content: start;
+  gap: 1.1rem var(--pad);
+}
+
+.prose section + section {
+  border-top: 0.125rem solid var(--ink);
+}
+
+.prose section > * {
+  max-width: 62ch;
+  grid-column: 2;
+}
+
+.prose section > h2 {
+  grid-row: 1 / span 8;
+  grid-column: 1;
+  font-size: clamp(1.6rem, 2.5cqw, 5rem);
+  line-height: 1.1;
+}
+
+.prose ul,
+.prose ol {
+  display: grid;
+  padding-left: 1.25rem;
+  gap: 0.5rem;
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose a {
+  font-weight: 600;
+}
+
 @media (max-width: 760px) {
+  .prose section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .prose section > * {
+    grid-column: 1;
+  }
+
+  .prose section > h2 {
+    grid-row: auto;
+  }
+
   .download-groups {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -81,7 +140,8 @@
     font-size: 1rem;
   }
 
-  .download-groups h2 {
+  .download-groups h2,
+  .prose h2 {
     font-size: 1.25rem;
   }
 

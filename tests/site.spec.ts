@@ -83,6 +83,19 @@ test('the downloads page says nothing is available yet and links no files', asyn
   await expect(page.locator('main')).toContainText('Próximamente');
 });
 
+test('the privacy page is linked from the footer in both languages', async ({ page }) => {
+  await page.goto('en/');
+  await page.getByRole('link', { name: 'Privacy', exact: true }).click();
+  await expect(page).toHaveURL('/en/privacy/');
+  const ids = () =>
+    page.locator('.prose section').evaluateAll((items) => items.map((item) => item.id));
+  const english = await ids();
+
+  await page.getByRole('link', { name: 'ES', exact: true }).click();
+  await expect(page).toHaveURL('/es/privacy/');
+  expect(await ids()).toEqual(english);
+});
+
 test('the support link opens the provided Ko-fi page', async ({ page }) => {
   await page.route('https://ko-fi.com/spicymip17', (route) =>
     route.fulfill({ status: 200, contentType: 'text/html', body: 'Ko-fi' }),
@@ -138,7 +151,16 @@ test('the content security policy allows the pages and nothing else', async ({ p
   });
   await page.goto('');
   await page.waitForURL('**/en/');
-  for (const path of ['en/', 'es/', 'en/faq/', 'es/faq/', 'en/downloads/', 'es/downloads/']) {
+  for (const path of [
+    'en/',
+    'es/',
+    'en/faq/',
+    'es/faq/',
+    'en/downloads/',
+    'es/downloads/',
+    'en/privacy/',
+    'es/privacy/',
+  ]) {
     await page.goto(path);
     const missing = await page.evaluate(async () => {
       const policy =
@@ -193,7 +215,7 @@ test('keyboard focus and responsive layouts remain usable', async ({ page }) => 
   await expect(skipLink).toBeFocused();
   expect(await skipLink.evaluate((element) => getComputedStyle(element).outlineWidth)).toBe('3px');
 
-  for (const path of ['es/', 'es/faq/', 'es/downloads/']) {
+  for (const path of ['es/', 'es/faq/', 'es/downloads/', 'es/privacy/']) {
     await page.goto(path);
     for (const width of [3840, 1920, 900, 320, 160]) {
       await page.setViewportSize({ width, height: width >= 1920 ? 1080 : 600 });
@@ -210,7 +232,7 @@ for (const locale of ['en', 'es'] as const) {
         page,
       }) => {
         await page.setViewportSize({ width, height: 900 });
-        for (const path of ['', 'faq/', 'downloads/']) {
+        for (const path of ['', 'faq/', 'downloads/', 'privacy/']) {
           await page.goto(`${locale}/${path}`);
           await page.getByLabel(locale === 'en' ? 'Theme' : 'Tema').selectOption(theme);
           const results = await new AxeBuilder({ page })

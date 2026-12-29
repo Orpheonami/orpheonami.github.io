@@ -67,7 +67,7 @@ export const faqCopy: Record<Locale, FaqCopy> = {
         id: 'privacy',
         question: 'Who can see my password and my data?',
         answer:
-          'Your Soulseek password is kept in your daemon, which uses it to log in to the network. The client never asks for it. We collect no statistics. Other people see your username and what you share.',
+          'Your Soulseek password is kept in your daemon, which uses it to log in to the network. The client never asks for it. We collect no statistics. Other people on Soulseek can see your username, your IP address and what you share.',
       },
       {
         id: 'license',
@@ -138,7 +138,7 @@ export const faqCopy: Record<Locale, FaqCopy> = {
         id: 'privacy',
         question: '¿Quién ve mi contraseña y mis datos?',
         answer:
-          'La contraseña de Soulseek se guarda en tu demonio, que la usa para entrar en la red; el cliente no la pide. No enviamos estadísticas. Los demás ven tu nombre de usuario y lo que compartes.',
+          'La contraseña de Soulseek se guarda en tu demonio, que la usa para entrar en la red; el cliente no la pide. No enviamos estadísticas. Los demás usuarios de Soulseek pueden ver tu nombre, tu dirección IP y lo que compartes.',
       },
       {
         id: 'license',

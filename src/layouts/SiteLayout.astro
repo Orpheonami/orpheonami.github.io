@@ -112,6 +112,12 @@ Astro.csp?.insertScriptHash(`sha256-${themeHash}`);
         >
           {copy.faq}
         </a>
+        <a
+          href={getRelativeLocaleUrl(locale, 'privacy')}
+          aria-current={path === 'privacy' ? 'page' : undefined}
+        >
+          {copy.privacy}
+        </a>
         <a class="ko-fi" href="https://ko-fi.com/spicymip17">
           <img src={`${brand}/ko-fi-symbol.svg`} width="241" height="194" alt="" />
           {copy.supportOnKoFi}

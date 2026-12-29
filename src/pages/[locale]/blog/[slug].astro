@@ -1,10 +1,12 @@
 ---
 import { getCollection, render } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import PostCover from '../../../components/PostCover.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { blogCopy, postDate } from '../../../i18n/blog';
 import type { Locale } from '../../../i18n/messages';
-import '../../../styles/pages.css';
+import '../../../styles/docs.css';
+import '../../../styles/blog.css';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', (post) => !post.data.draft);
@@ -18,32 +20,61 @@ const locale = Astro.params.locale as Locale;
 const { post } = Astro.props;
 const copy = blogCopy[locale];
 const { Content } = await render(post);
+const slug = Astro.params.slug ?? '';
+const symbol = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/brand/symbol.svg`;
+const holes = Array.from({ length: 21 }, (_, index) => 20 + index * 46);
 ---
 
 <SiteLayout
   locale={locale}
-  path={`blog/${Astro.params.slug}`}
+  path={`blog/${slug}`}
   title={`${post.data.title} · Orpheonami`}
   description={post.data.description}
 >
-  <div class="page-banner">
-    <h1>{post.data.title}</h1>
-    <p>
-      <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
-        {postDate(post.data.pubDate, locale)}
-      </time>
-    </p>
+  <div class="letter-head">
+    <div>
+      <h1>{post.data.title}</h1>
+      <p>
+        <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
+          {postDate(post.data.pubDate, locale)}
+        </time>
+      </p>
+    </div>
+    <div class="stamp" aria-hidden="true">
+      <svg class="stamp-paper" viewBox="0 0 960 960" width="960" height="960" focusable="false">
+        <path class="fill-cream" d="M20 20h920v920H20z" />
+        {holes.map((at) => (
+          <>
+            <circle class="stamp-hole" cx={at} cy="20" r="17" />
+            <circle class="stamp-hole" cx={at} cy="940" r="17" />
+            <circle class="stamp-hole" cx="20" cy={at} r="17" />
+            <circle class="stamp-hole" cx="940" cy={at} r="17" />
+          </>
+        ))}
+      </svg>
+      <PostCover name={slug} />
+      <svg class="postmark" viewBox="0 0 900 300" width="900" height="300" focusable="false">
+        {[0, 1, 2, 3, 4].map((line) => (
+          <path d={`M-20 ${70 + line * 40}q55-60 110 0t110 0 110 0 110 0 110 0 110 0`} />
+        ))}
+        <circle cx="760" cy="150" r="132" />
+        <circle cx="760" cy="150" r="104" />
+        <text x="760" y="150" text-anchor="middle">
+          {post.data.pubDate.getUTCDate()}
+        </text>
+        <text class="postmark-year" x="760" y="200" text-anchor="middle">
+          {post.data.pubDate.getUTCFullYear()}
+        </text>
+      </svg>
+    </div>
   </div>
-  <div class="doc">
+  <div class="letter">
     <article class="doc-body">
       <Content />
     </article>
-    <nav aria-label={copy.title}>
-      <ul class="guide-list">
-        <li>
-          <a href={getRelativeLocaleUrl(locale, 'blog')}>{copy.all}</a>
-        </li>
-      </ul>
-    </nav>
+    <div class="letter-end">
+      <img src={symbol} width="1000" height="1000" alt="" />
+      <a href={getRelativeLocaleUrl(locale, 'blog')}>{copy.all}</a>
+    </div>
   </div>
 </SiteLayout>

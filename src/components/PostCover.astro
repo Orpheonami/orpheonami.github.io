@@ -1,0 +1,30 @@
+---
+import { drawCover } from '../graphics/cover';
+import PixelIcon from './PixelIcon.astro';
+import Strings from './Strings.astro';
+
+type Props = { name: string };
+const { name } = Astro.props;
+const { d, empty } = drawCover(name);
+const kinds = ['music', 'books', 'film', 'series', 'games'] as const;
+---
+
+<svg
+  class="post-cover"
+  viewBox="0 0 800 800"
+  width="800"
+  height="800"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path class="cover-ground" d="M0 0h800v800H0z" />
+  <Strings d={d} line={10} gap={12} />
+  {empty.map((cell, index) => (
+    <PixelIcon
+      name={kinds[index % kinds.length] ?? 'music'}
+      x={cell.column * 200 + 44}
+      y={cell.row * 200 + 44}
+      size={112}
+    />
+  ))}
+</svg>

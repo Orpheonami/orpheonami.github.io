@@ -1,0 +1,363 @@
+/* The latest post is a record half out of its sleeve. The strings draw a different sleeve for
+   each post, and the same drawing is the stamp of its letter. */
+
+.post-cover {
+  --string: var(--hero-ink);
+  --string-gap: var(--hero-gap);
+  width: 100%;
+  height: auto;
+}
+
+.cover-ground {
+  fill: var(--hero-ground);
+}
+
+.blog-front {
+  display: grid;
+  overflow: hidden;
+  padding: calc(20 * var(--u)) 0 calc(80 * var(--u)) var(--pad);
+  grid-template-columns: minmax(0, 1fr) calc(790 * var(--u));
+  grid-template-rows: auto 1fr;
+  column-gap: calc(50 * var(--u));
+  background: var(--lilac-ground);
+  color: var(--lilac-ink);
+}
+
+.blog-title {
+  position: relative;
+  z-index: 1;
+}
+
+.blog-title h1 {
+  font-size: calc(400 * var(--u));
+  letter-spacing: -0.08em;
+  line-height: 0.98;
+  white-space: nowrap;
+}
+
+.blog-title p {
+  margin-top: calc(10 * var(--u));
+  font-size: calc(34 * var(--u));
+  font-weight: 500;
+}
+
+.record {
+  position: relative;
+  width: calc(650 * var(--u));
+  margin-top: calc(70 * var(--u));
+  grid-row: 1 / span 2;
+  grid-column: 2;
+}
+
+.record > svg:first-child {
+  position: absolute;
+  top: 2.5%;
+  left: 40%;
+  width: 95%;
+  height: auto;
+}
+
+.record-groove {
+  fill: none;
+  stroke: var(--lilac);
+  stroke-width: 2.5;
+  opacity: 0.55;
+}
+
+.record .post-cover {
+  position: relative;
+  outline: calc(4 * var(--u)) solid var(--petrol);
+}
+
+.post-latest {
+  align-self: end;
+  padding-top: calc(70 * var(--u));
+}
+
+.blog-front time {
+  font-family: var(--display);
+  font-size: calc(36 * var(--u));
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.post-latest h2 {
+  margin-block: 0.12em 0.25em;
+  font-size: calc(104 * var(--u));
+  letter-spacing: -0.07em;
+  text-wrap: balance;
+}
+
+.post-latest a,
+.post-list a {
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.14em;
+}
+
+.post-latest a:hover,
+.post-list a:hover {
+  text-decoration-color: var(--coral);
+}
+
+.post-latest p {
+  max-width: 36ch;
+  font-size: clamp(1.125rem, 1.6cqw, 3.2rem);
+  line-height: 1.35;
+}
+
+.post-list li {
+  display: grid;
+  padding: calc(40 * var(--u)) var(--pad);
+  grid-template-columns: calc(220 * var(--u)) minmax(0, 1fr);
+  align-items: center;
+  gap: calc(50 * var(--u));
+}
+
+.post-list li + li {
+  border-top: 0.125rem solid var(--ink);
+}
+
+.post-list h2 {
+  margin-block: 0.2em 0.3em;
+  font-size: calc(64 * var(--u));
+}
+
+/* The post is a letter: a stamp and its postmark, a single column and the seal at the end. */
+
+.letter-head {
+  display: grid;
+  overflow: hidden;
+  padding: calc(60 * var(--u)) calc(70 * var(--u)) calc(70 * var(--u)) var(--pad);
+  grid-template-columns: minmax(0, 1fr) calc(430 * var(--u));
+  align-items: end;
+  gap: calc(100 * var(--u));
+  background: var(--lilac-ground);
+  color: var(--lilac-ink);
+}
+
+.letter-head h1 {
+  font-size: calc(158 * var(--u));
+  letter-spacing: -0.075em;
+  text-wrap: balance;
+}
+
+.letter-head time {
+  display: block;
+  margin-top: calc(40 * var(--u));
+  font-size: calc(34 * var(--u));
+  font-weight: 500;
+}
+
+.stamp {
+  position: relative;
+  transform: rotate(3deg);
+}
+
+.stamp-paper {
+  width: 100%;
+  height: auto;
+}
+
+.stamp-hole {
+  fill: var(--lilac-ground);
+}
+
+.stamp .post-cover {
+  position: absolute;
+  top: 8%;
+  left: 8%;
+  width: 84%;
+}
+
+.postmark {
+  position: absolute;
+  right: 28%;
+  bottom: -9%;
+  width: 118%;
+  height: auto;
+  overflow: visible;
+}
+
+.postmark path,
+.postmark circle {
+  fill: none;
+  stroke: light-dark(var(--petrol), var(--cream));
+  stroke-width: 9;
+}
+
+.postmark circle:first-of-type {
+  fill: var(--lilac-ground);
+}
+
+.postmark text {
+  fill: var(--lilac-ink);
+  font-family: var(--display);
+  font-size: 88px;
+  font-weight: 700;
+}
+
+.postmark .postmark-year {
+  font-size: 44px;
+}
+
+.letter {
+  display: grid;
+  padding: calc(80 * var(--u)) var(--pad) calc(70 * var(--u));
+  grid-template-columns: minmax(0, 42rem);
+  justify-content: center;
+  font-size: clamp(1.125rem, 1.2cqw, 2.4rem);
+  line-height: 1.6;
+}
+
+.letter .doc-body {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.4rem;
+}
+
+.letter .doc-body > p:first-child {
+  font-size: 1.5em;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+.letter-end {
+  display: flex;
+  margin-top: calc(56 * var(--u));
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.letter-end::after {
+  height: 2.25rem;
+  flex: 1;
+  background: repeating-linear-gradient(var(--ink) 0 0.25rem, transparent 0.25rem 0.5rem);
+  content: '';
+}
+
+.letter-end img {
+  width: 5.5rem;
+  height: 5.5rem;
+  padding: 0.7rem;
+  border: 0.25rem solid var(--ink);
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+.letter-end a {
+  padding-block: 0.6rem;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .blog-front {
+    padding-top: 0.75rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .blog-title h1 {
+    font-size: 34cqw;
+  }
+
+  .blog-title p {
+    margin-top: 0.25rem;
+    font-size: 1.125rem;
+  }
+
+  .record {
+    width: 68cqw;
+    margin-top: 1.5rem;
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  .record .post-cover {
+    outline-width: 2px;
+  }
+
+  .post-latest {
+    padding: 1.75rem var(--pad) 2rem 0;
+  }
+
+  .blog-front time {
+    font-size: 1.125rem;
+  }
+
+  .post-latest h2 {
+    font-size: 10.5cqw;
+  }
+
+  .post-list li {
+    padding-block: 1.5rem;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+  }
+
+  .post-list h2 {
+    font-size: 1.4rem;
+  }
+
+  .letter-head {
+    padding: 1.25rem var(--pad) 2.25rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .letter-head h1 {
+    font-size: 12cqw;
+  }
+
+  .letter-head time {
+    margin-top: 0.75rem;
+    font-size: 1.125rem;
+  }
+
+  .stamp {
+    width: 44cqw;
+    margin-right: 0.75rem;
+    justify-self: end;
+  }
+
+  .letter {
+    padding-block: 2rem 2.5rem;
+  }
+
+  .letter .doc-body > p:first-child {
+    font-size: 1.25em;
+  }
+
+  .letter-end {
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 260px) {
+  .post-latest h2 {
+    font-size: 1.3rem;
+  }
+
+  .post-list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .letter-end {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .letter-end::after {
+    display: none;
+  }
+}
+
+/* The record comes a little further out of its sleeve when the title is pointed at. */
+@media (prefers-reduced-motion: no-preference) {
+  .record > svg:first-child {
+    transition: transform 0.35s ease-out;
+  }
+
+  .blog-front:has(.post-latest a:is(:hover, :focus-visible)) .record > svg:first-child {
+    transform: translateX(6%) rotate(20deg);
+  }
+}

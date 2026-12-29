@@ -1,14 +1,20 @@
 ---
 title: 'Una web antes de la beta'
-description: 'Qué es Orpheonami, en qué estado está y qué tiene este sitio por ahora.'
+description: 'Por qué empecé Orpheonami, en qué estado está y qué vas a encontrar aquí.'
 pubDate: 2026-12-29
 locale: es
 ---
 
-Orpheonami es un proyecto mío para Soulseek, en dos partes. Un demonio se queda conectado a la red y hace las descargas. Un cliente de escritorio lo controla, y puedes cerrarlo sin detener nada.
+¡Hola! Te damos la bienvenida a Orpheonami. Antes de contarte qué hay en este sitio, quiero contarte por qué existe.
 
-Todavía no hay una versión pública. El demonio y el cliente funcionan, y los dos siguen cambiando. La primera beta está en camino y no voy a dar una fecha.
+Yo quería algo bastante sencillo: compartir mis archivos en Soulseek todo el tiempo, sin tener que mantener dos cuentas ni dejar mi computador encendido día y noche. Probé otras soluciones, pero ninguna me terminó de convencer. Así que me puse a hacer la mía.
 
-Este sitio llega antes. Tiene [las características](/es/features/), [cómo se conectan las piezas](/es/architecture/) y las [guías](/es/docs/) para instalarlas y usarlas. Las guías describen el código tal como está hoy, y todavía no he seguido los pasos de instalación en una máquina limpia.
+Orpheonami quedó en dos partes. Un demonio se queda conectado a la red, compartiendo y descargando, en el equipo que tú elijas. Un cliente de escritorio lo controla: lo abres cuando quieres, lo cierras cuando terminas y todo sigue su curso.
 
-Las novedades de la beta se publicarán aquí. Si mientras tanto encuentras un error, [esta página](/es/contribute/) explica cómo informarlo.
+Todavía no hay una versión pública. El demonio y el cliente ya funcionan, aunque los dos siguen cambiando. La primera beta está en camino, y prefiero no prometer una fecha.
+
+Mientras tanto, puedes mirar [las características](/es/features/), ver [cómo se conectan las piezas](/es/architecture/) y leer las [guías](/es/docs/) para instalar y usar todo. Te aviso de algo: describen el código tal como está hoy, y todavía no he seguido los pasos de instalación en una máquina limpia.
+
+Aquí iré contando cómo avanza la beta. Y si encuentras algo que no funciona o no se entiende, [aquí explico cómo avisarme](/es/contribute/). Me ayuda mucho.
+
+Gracias por pasar.

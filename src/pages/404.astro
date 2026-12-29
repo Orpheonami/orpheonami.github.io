@@ -1,0 +1,37 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { locales, siteCopy } from '../i18n/messages';
+import '../styles/pages.css';
+
+// GitHub Pages serves one error page for every address, so it speaks both languages.
+const text = {
+  en: { title: 'Page not found', body: 'There is nothing at this address.' },
+  es: { title: 'Página no encontrada', body: 'No hay nada en esta dirección.' },
+};
+---
+
+<SiteLayout locale="en" path="404" title="Page not found · Orpheonami" notFound>
+  <div class="page-banner">
+    <h1>{text.en.title}</h1>
+  </div>
+  <div class="not-found">
+    {locales.map((locale) => (
+      <section lang={locale}>
+        {locale === 'es' && <h2>{text.es.title}</h2>}
+        <p>{text[locale].body}</p>
+        <ul>
+          <li>
+            <a href={getRelativeLocaleUrl(locale)}>{siteCopy[locale].overview}</a>
+          </li>
+          <li>
+            <a href={getRelativeLocaleUrl(locale, 'downloads')}>{siteCopy[locale].downloads}</a>
+          </li>
+          <li>
+            <a href={getRelativeLocaleUrl(locale, 'docs')}>{siteCopy[locale].docs}</a>
+          </li>
+        </ul>
+      </section>
+    ))}
+  </div>
+</SiteLayout>

@@ -1,0 +1,403 @@
+/* One cable runs down the page: from the network into the daemon, on to the client, and through
+   the two ports. --u is one unit of a 1600-unit drawing; every section clips its own strings. */
+
+.arch-hero,
+.arch-daemon,
+.arch-client,
+.arch-access,
+.arch-data {
+  --u: calc(100cqw / 1600);
+  position: relative;
+  overflow: hidden;
+  font-size: clamp(1.0625rem, 1.15cqw, 2.4rem);
+}
+
+.arch-art {
+  display: block;
+  width: calc(760 * var(--u));
+  height: auto;
+  position: relative;
+  overflow: visible;
+}
+
+.arch-text {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+}
+
+.arch-text p {
+  max-width: 54ch;
+}
+
+.arch-text h2 + p {
+  max-width: 40ch;
+  font-size: 1.35em;
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.arch-text h2 {
+  margin-bottom: 0.15em;
+  font-size: calc(118 * var(--u));
+  letter-spacing: -0.07em;
+}
+
+.arch-text a {
+  font-weight: 600;
+}
+
+.arch-hero {
+  --string: var(--lilac-ink);
+  --string-gap: var(--lilac-ground);
+  --pixel-ink: var(--petrol);
+  --pixel-paper: var(--cream);
+  display: grid;
+  padding: calc(30 * var(--u)) calc(40 * var(--u)) 0 var(--pad);
+  grid-template-columns: minmax(0, 1fr) auto;
+  background: var(--lilac-ground);
+  color: var(--lilac-ink);
+}
+
+.arch-hero h1 {
+  font-size: calc(252 * var(--u));
+  letter-spacing: -0.075em;
+  line-height: 0.95;
+  grid-column: 1 / -1;
+}
+
+.arch-intro {
+  max-width: 27ch;
+  padding-block: calc(70 * var(--u)) calc(80 * var(--u));
+  font-size: calc(38 * var(--u));
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.arch-daemon {
+  --string: var(--cream);
+  --string-gap: var(--desk);
+  --pixel-ink: var(--petrol);
+  --pixel-paper: var(--cream);
+  display: grid;
+  padding: 0 calc(40 * var(--u)) calc(90 * var(--u)) var(--pad);
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: calc(60 * var(--u));
+  background: var(--desk);
+  color: var(--cream);
+}
+
+.arch-daemon .arch-art {
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.arch-daemon .arch-text {
+  padding-top: calc(110 * var(--u));
+  grid-row: 1;
+  grid-column: 1;
+  grid-template-rows: 1fr;
+}
+
+.arch-ripple {
+  fill: none;
+  stroke: var(--petrol);
+  stroke-width: 8;
+}
+
+.arch-idle {
+  fill: var(--desk-line);
+}
+
+.arch-client {
+  --string: var(--ink);
+  --string-gap: var(--paper);
+  display: grid;
+  padding: calc(100 * var(--u)) var(--pad) calc(100 * var(--u)) calc(40 * var(--u));
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: calc(80 * var(--u));
+}
+
+.arch-client .arch-art {
+  --pixel-ink: var(--petrol);
+  --pixel-paper: var(--cream);
+}
+
+.arch-client .arch-text {
+  padding-top: calc(170 * var(--u));
+}
+
+.arch-bend {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.cable-through {
+  display: none;
+}
+
+.arch-name {
+  font-size: 26px;
+}
+
+.arch-access {
+  --string: var(--hero-ink);
+  --string-gap: var(--hero-gap);
+  display: grid;
+  padding: calc(90 * var(--u)) var(--pad);
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: calc(90 * var(--u)) calc(60 * var(--u));
+  background: var(--hero-ground);
+  color: var(--hero-text);
+}
+
+.arch-number {
+  width: calc(930 * var(--u));
+  height: auto;
+  overflow: visible;
+}
+
+.arch-local {
+  margin-left: calc(30 * var(--u));
+}
+
+.arch-local,
+.arch-access .arch-text:last-child {
+  grid-column: 1 / span 10;
+}
+
+.arch-access .arch-text {
+  grid-column: 11 / -1;
+}
+
+.arch-access .arch-public {
+  grid-row: 2;
+  grid-column: 7 / -1;
+}
+
+.arch-access .arch-text:last-child {
+  grid-row: 2;
+  grid-column: 1 / span 5;
+  align-content: end;
+}
+
+.arch-data {
+  padding: calc(90 * var(--u)) var(--pad) calc(110 * var(--u));
+  background: var(--lilac-ground);
+  color: var(--lilac-ink);
+}
+
+.arch-data h2 {
+  max-width: 16ch;
+  font-size: calc(118 * var(--u));
+  letter-spacing: -0.07em;
+}
+
+.arch-data ul {
+  display: grid;
+  margin-top: calc(50 * var(--u));
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+}
+
+.arch-data .window {
+  outline-color: var(--lilac-ground);
+}
+
+.arch-data .window:first-child {
+  grid-area: 1 / 1 / 2 / 20;
+}
+
+/* It overlaps the free half of the daemon's text, never the drawers. */
+.arch-data .window:last-child {
+  z-index: 1;
+  margin-top: -4.5rem;
+  grid-area: 2 / 14 / 3 / 25;
+}
+
+.arch-data .window-bar span {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.arch-data .window p {
+  max-width: 60ch;
+  padding: 1.1rem 1.25rem 1.5rem;
+}
+
+.arch-data .window:first-child p {
+  width: 66%;
+  padding-bottom: 2rem;
+}
+
+.arch-drawers {
+  display: grid;
+  overflow: hidden;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  border-bottom: 0.125rem solid var(--window-line);
+}
+
+.arch-data .window:last-child .arch-drawers {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.arch-drawers span {
+  display: grid;
+  padding-block: 1.75rem;
+  place-items: center;
+}
+
+.arch-drawers span + span {
+  border-left: 0.125rem solid var(--window-line);
+}
+
+/* Whole multiples of 14, so that every pixel of an icon has the same size. */
+.arch-drawers .pixel-icon.pixel-icon {
+  width: 5.25rem;
+  height: 5.25rem;
+}
+
+@media (max-width: 1400px) {
+  .arch-drawers .pixel-icon.pixel-icon {
+    width: 2.625rem;
+    height: 2.625rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .arch-hero,
+  .arch-daemon,
+  .arch-client,
+  .arch-access {
+    display: block;
+    padding-inline: var(--pad);
+  }
+
+  .arch-hero h1 {
+    padding-top: 0.75rem;
+  }
+
+  .arch-intro {
+    max-width: none;
+    padding-block: 1rem 1.75rem;
+    font-size: 1.125rem;
+  }
+
+  .arch-art {
+    width: 100%;
+  }
+
+  .cable-out,
+  .arch-bend {
+    display: none;
+  }
+
+  .cable-through {
+    display: inline;
+  }
+
+  .arch-daemon {
+    padding-bottom: 2.5rem;
+  }
+
+  .arch-client,
+  .arch-access,
+  .arch-data {
+    padding-block: 2.5rem;
+  }
+
+  .arch-daemon .arch-text,
+  .arch-client .arch-text {
+    padding-top: 1.75rem;
+  }
+
+  .arch-text h2 + p {
+    font-size: 1.15em;
+  }
+
+  .arch-text h2,
+  .arch-data h2 {
+    font-size: 14cqw;
+  }
+
+  .arch-number {
+    width: 88cqw;
+  }
+
+  .arch-local {
+    margin-left: 0;
+  }
+
+  .arch-access .arch-text {
+    padding-block: 1.5rem 2.25rem;
+  }
+
+  .arch-access .arch-text:last-child {
+    padding-bottom: 0;
+  }
+
+  .arch-data ul {
+    margin-top: 1.5rem;
+  }
+
+  .arch-data .window:first-child {
+    grid-area: 1 / 1 / 2 / 24;
+  }
+
+  .arch-data .window:last-child {
+    margin-top: -0.75rem;
+    grid-area: 2 / 3 / 3 / 25;
+  }
+
+  .arch-data .window:first-child p {
+    width: auto;
+  }
+
+  .arch-drawers,
+  .arch-data .window:last-child .arch-drawers {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .arch-drawers span {
+    padding-block: 0.875rem;
+  }
+
+  .arch-drawers span:nth-child(5) {
+    border-left: 0;
+  }
+
+  .arch-drawers span:nth-child(n + 5) {
+    border-top: 0.125rem solid var(--window-line);
+  }
+}
+
+@media (max-width: 260px) {
+  .arch-hero h1 {
+    font-size: 13cqw;
+  }
+
+  .arch-data .window:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+
+  .arch-data .window:nth-child(n) p {
+    padding: 0.75rem;
+  }
+
+  .arch-data .window-bar span {
+    font-size: 0.95rem;
+  }
+
+  .arch-drawers .pixel-icon.pixel-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}

@@ -31,4 +31,4 @@ The [README](README.md) lists the required versions and commands. Run `pnpm veri
 
 ## Continuous integration
 
-The checks run on the project's own runner. Pull requests from forks are skipped there so untrusted code never runs on it; to get the checks, a maintainer brings the change onto a branch in this repository.
+The checks run on GitHub-hosted runners, including for pull requests from forks. A maintainer may have to approve the run first.

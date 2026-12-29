@@ -69,7 +69,26 @@ Hay además un servicio para un servidor, `orpheonami-daemon.system.service`. To
 
 ## En Kubernetes
 
-El chart de Helm está en `contrib/helm/orpheonami-daemon`. Ejecuta una sola réplica, porque Soulseek admite una sesión por cuenta. Las credenciales se le entregan como un Secret y la imagen la pones tú.
+El chart de Helm está en `contrib/helm/orpheonami-daemon`. Ejecuta una sola réplica, porque Soulseek admite una sesión por cuenta, y guarda los ajustes y las descargas en dos volúmenes.
+
+1. Crea el Secret con las credenciales:
+
+```sh
+kubectl create secret generic orpheonami-credentials \
+  --from-literal=SLSK_USER=... --from-literal=SLSK_PASS=... \
+  --from-literal=ORPHEONAMI_API_TOKEN="$(openssl rand -hex 24)"
+```
+
+2. Instálalo desde la raíz del código, con la imagen que construiste y subiste:
+
+```sh
+helm install orpheonami ./contrib/helm/orpheonami-daemon \
+  --set image.repository=... --set image.tag=...
+```
+
+3. Para poder subir, activa `peerPort.enabled` y reenvía ese puerto desde tu router al nodo.
+
+Para ofrecer carpetas del nodo, ponlas en `shares`. Se montan en solo lectura y después las compartes desde el cliente. El README del chart explica lo demás.
 
 ## Después
 

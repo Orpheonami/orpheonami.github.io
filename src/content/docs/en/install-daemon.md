@@ -69,7 +69,26 @@ There is also a service file for a server, `orpheonami-daemon.system.service`. I
 
 ## On Kubernetes
 
-The Helm chart is in `contrib/helm/orpheonami-daemon`. It runs one replica, because Soulseek allows one session per account. You give it the credentials as a Secret and your own image.
+The Helm chart is in `contrib/helm/orpheonami-daemon`. It runs one replica, because Soulseek allows one session per account, and keeps the settings and the downloads in two volumes.
+
+1. Create the Secret with the credentials:
+
+```sh
+kubectl create secret generic orpheonami-credentials \
+  --from-literal=SLSK_USER=... --from-literal=SLSK_PASS=... \
+  --from-literal=ORPHEONAMI_API_TOKEN="$(openssl rand -hex 24)"
+```
+
+2. Install it from the root of the source, with the image you built and pushed:
+
+```sh
+helm install orpheonami ./contrib/helm/orpheonami-daemon \
+  --set image.repository=... --set image.tag=...
+```
+
+3. To upload, set `peerPort.enabled` and forward that port from your router to the node.
+
+To offer folders of the node, list them in `shares`. They are mounted read-only, and then you share them from the client. The README of the chart explains the rest.
 
 ## Next
 

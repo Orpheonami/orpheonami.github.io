@@ -4,6 +4,8 @@ export default defineConfig({
   site: 'https://orpheonami.github.io',
   output: 'static',
   trailingSlash: 'always',
+  // Highlighting writes inline styles, which the policy below blocks.
+  markdown: { syntaxHighlight: false },
   security: {
     // GitHub Pages cannot send headers, so the policy goes in a <meta> with a hash per script.
     csp: {

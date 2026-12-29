@@ -68,6 +68,12 @@ Astro.csp?.insertScriptHash(`sha256-${themeHash}`);
           >
             {copy.downloads}
           </a>
+          <a
+            href={getRelativeLocaleUrl(locale, 'docs')}
+            aria-current={path.startsWith('docs') ? 'page' : undefined}
+          >
+            {copy.docs}
+          </a>
         </nav>
         <div class="header-tools">
           <nav class="language-nav" aria-label={copy.languageNav}>

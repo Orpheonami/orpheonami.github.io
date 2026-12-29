@@ -22,6 +22,7 @@ type SiteCopy = {
   themeDark: string;
   overview: string;
   downloads: string;
+  docs: string;
   heroStart: string;
   heroEnd: string;
   heroIntro: string;
@@ -68,6 +69,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     themeDark: 'Dark',
     overview: 'Overview',
     downloads: 'Downloads',
+    docs: 'Docs',
     heroStart: 'Find files on',
     heroEnd: 'Soulseek.',
     heroIntro:
@@ -164,6 +166,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     themeDark: 'Oscuro',
     overview: 'Inicio',
     downloads: 'Descargas',
+    docs: 'Documentación',
     heroStart: 'Busca en',
     heroEnd: 'Soulseek.',
     heroIntro:

@@ -96,6 +96,31 @@ test('the privacy page is linked from the footer in both languages', async ({ pa
   expect(await ids()).toEqual(english);
 });
 
+test('the guides are listed and keep their place between languages', async ({ page }) => {
+  await page.goto('en/docs/');
+  const paths = () =>
+    page
+      .locator('main .guide-list a')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href')!.slice(3)));
+  const english = await paths();
+  expect(english).toHaveLength(6);
+
+  // Every guide loads, and the links written inside it lead to real pages.
+  for (const path of english) {
+    await page.goto(`en${path}`);
+    for (const href of await page
+      .locator('.doc-body a')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href')!))) {
+      expect((await page.request.get(href)).status()).toBe(200);
+    }
+  }
+
+  await page.getByRole('link', { name: 'ES', exact: true }).click();
+  await expect(page).toHaveURL(`/es${english.at(-1)}`);
+  await page.goto('es/docs/');
+  expect(await paths()).toEqual(english);
+});
+
 test('the support link opens the provided Ko-fi page', async ({ page }) => {
   await page.route('https://ko-fi.com/spicymip17', (route) =>
     route.fulfill({ status: 200, contentType: 'text/html', body: 'Ko-fi' }),
@@ -160,6 +185,8 @@ test('the content security policy allows the pages and nothing else', async ({ p
     'es/downloads/',
     'en/privacy/',
     'es/privacy/',
+    'en/docs/',
+    'es/docs/install-daemon/',
   ]) {
     await page.goto(path);
     const missing = await page.evaluate(async () => {
@@ -215,7 +242,14 @@ test('keyboard focus and responsive layouts remain usable', async ({ page }) => 
   await expect(skipLink).toBeFocused();
   expect(await skipLink.evaluate((element) => getComputedStyle(element).outlineWidth)).toBe('3px');
 
-  for (const path of ['es/', 'es/faq/', 'es/downloads/', 'es/privacy/']) {
+  for (const path of [
+    'es/',
+    'es/faq/',
+    'es/downloads/',
+    'es/privacy/',
+    'es/docs/',
+    'es/docs/administration/',
+  ]) {
     await page.goto(path);
     for (const width of [3840, 1920, 900, 320, 160]) {
       await page.setViewportSize({ width, height: width >= 1920 ? 1080 : 600 });
@@ -232,7 +266,7 @@ for (const locale of ['en', 'es'] as const) {
         page,
       }) => {
         await page.setViewportSize({ width, height: 900 });
-        for (const path of ['', 'faq/', 'downloads/', 'privacy/']) {
+        for (const path of ['', 'faq/', 'downloads/', 'privacy/', 'docs/', 'docs/api/']) {
           await page.goto(`${locale}/${path}`);
           await page.getByLabel(locale === 'en' ? 'Theme' : 'Tema').selectOption(theme);
           const results = await new AxeBuilder({ page })

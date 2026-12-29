@@ -1306,8 +1306,13 @@ main {
     border-left: 0;
   }
 
+  .footer-inner .ko-fi,
   .footer-inner a:last-of-type {
     flex-basis: 100%;
+  }
+
+  .footer-inner .ko-fi {
+    border-left: 0;
   }
 }
 

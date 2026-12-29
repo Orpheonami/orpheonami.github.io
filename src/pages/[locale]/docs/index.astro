@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { docsCopy } from '../../../i18n/docs';
+import { locales, type Locale } from '../../../i18n/messages';
+import '../../../styles/pages.css';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const copy = docsCopy[locale];
+const guides = (await getCollection('docs', (doc) => doc.data.locale === locale)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<SiteLayout locale={locale} path="docs" title={copy.pageTitle} description={copy.description}>
+  <div class="page-banner">
+    <h1>{copy.title}</h1>
+    <p>{copy.intro}</p>
+  </div>
+  <ul class="guide-list" aria-label={copy.guides}>
+    {guides.map((guide) => (
+      <li>
+        <a href={getRelativeLocaleUrl(locale, `docs/${guide.id.split('/')[1]}`)}>
+          {guide.data.title}
+        </a>
+      </li>
+    ))}
+  </ul>
+</SiteLayout>

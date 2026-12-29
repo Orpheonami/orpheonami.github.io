@@ -1,11 +1,12 @@
 ---
 import { getCollection, render } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import PixelIcon from '../../../components/PixelIcon.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
-import { docsCopy } from '../../../i18n/docs';
+import { docsCopy, guideIcon } from '../../../i18n/docs';
 import type { Locale } from '../../../i18n/messages';
 import { componentsArePublic } from '../../../release';
-import '../../../styles/pages.css';
+import '../../../styles/docs.css';
 
 export async function getStaticPaths() {
   const docs = await getCollection('docs');
@@ -31,24 +32,33 @@ const guides = (await getCollection('docs', (entry) => entry.data.locale === loc
   title={`${doc.data.title} · Orpheonami`}
   description={copy.description}
 >
-  <div class="page-banner">
+  <div class="guide-head">
     <h1>{doc.data.title}</h1>
     {!componentsArePublic && <p>{copy.notPublic}</p>}
   </div>
-  <div class="doc">
-    <article class="doc-body">
+  <div class="guide">
+    <article
+      class="doc-body"
+      data-copy={copy.copy}
+      data-copied={copy.copied}
+      data-selected={copy.selected}
+    >
       <Content />
     </article>
-    <nav aria-label={copy.guides}>
-      <ul class="guide-list">
+    <nav class="window" aria-label={copy.guides}>
+      <div class="window-bar" aria-hidden="true">
+        <span>{copy.guides}</span>
+      </div>
+      <ul>
         {guides.map((guide) => {
-          const id = guide.id.split('/')[1];
+          const id = guide.id.split('/')[1] ?? '';
           return (
             <li>
               <a
                 href={getRelativeLocaleUrl(locale, `docs/${id}`)}
                 aria-current={id === slug ? 'page' : undefined}
               >
+                <PixelIcon name={guideIcon(id)} />
                 {guide.data.title}
               </a>
             </li>
@@ -58,3 +68,7 @@ const guides = (await getCollection('docs', (entry) => entry.data.locale === loc
     </nav>
   </div>
 </SiteLayout>
+
+<script>
+  import '../../../scripts/copy.ts';
+</script>

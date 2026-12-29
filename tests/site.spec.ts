@@ -139,6 +139,21 @@ test('the guides are listed and keep their place between languages', async ({ pa
   expect(await paths()).toEqual(english);
 });
 
+test('each command of a guide can be copied with the keyboard', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('es/docs/install-daemon/');
+  const commands = page.locator('.doc-body pre');
+  await expect(page.getByRole('button', { name: 'Copiar' })).toHaveCount(await commands.count());
+
+  await page.getByRole('button', { name: 'Copiar' }).nth(1).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('status')).toHaveText('Copiado');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    'cp credentials.example credentials.env\nchmod 600 credentials.env',
+  );
+  await expect(page.getByRole('button', { name: 'Copiado' })).toHaveCount(0);
+});
+
 test('pages carry sharing data and are listed in the sitemap', async ({ page }) => {
   const site = 'https://orpheonami.github.io';
   await page.goto('es/docs/api/');
@@ -198,7 +213,7 @@ test('no page links to the private repositories and the guides say why', async (
   }
 
   await page.goto('en/docs/install-daemon/');
-  await expect(page.locator('.page-banner')).toContainText('is not public yet');
+  await expect(page.locator('.guide-head')).toContainText('is not public yet');
 });
 
 test('the support link opens the provided Ko-fi page', async ({ page }) => {

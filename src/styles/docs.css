@@ -1,0 +1,597 @@
+/* The list of guides is a route: five strings run down it, stop at the three guides that go in
+   order, and then leave one or two at a time under the guides that are looked up when needed. */
+
+.route-head,
+.route {
+  --line: calc(7 * var(--u));
+  --step: calc(23 * var(--u));
+  --rail: calc(4 * var(--step) + var(--line));
+  --text: calc(var(--pad) + 230 * var(--u));
+}
+
+.route-head {
+  display: grid;
+  padding: calc(40 * var(--u)) var(--pad) calc(80 * var(--u)) var(--text);
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(56 * var(--u));
+  background: repeating-linear-gradient(
+      90deg,
+      var(--cream) 0 var(--line),
+      transparent var(--line) var(--step)
+    )
+    calc(var(--pad) + 30 * var(--u)) 0 / var(--rail) 100% no-repeat var(--desk);
+  color: var(--cream);
+}
+
+.route-head h1 {
+  font-size: calc(178 * var(--u));
+  letter-spacing: -0.075em;
+}
+
+.route-head h1:lang(en) {
+  font-size: calc(400 * var(--u));
+  line-height: 0.88;
+}
+
+.route-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: calc(60 * var(--u));
+}
+
+.route-intro p {
+  max-width: 46ch;
+  font-size: clamp(1.0625rem, 1.25cqw, 2.6rem);
+}
+
+.route-intro p:first-child {
+  max-width: 32ch;
+  font-size: calc(34 * var(--u));
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.route {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: calc(70 * var(--u));
+}
+
+.route li {
+  position: relative;
+  display: grid;
+  padding: 0 var(--pad) 0 var(--text);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: calc(40 * var(--u));
+}
+
+.route a {
+  position: relative;
+  z-index: 1;
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.16em;
+}
+
+.route a:hover {
+  text-decoration-color: var(--coral);
+}
+
+.route .pixel-icon {
+  width: 7rem;
+  height: 7rem;
+}
+
+.route-station {
+  min-height: calc(250 * var(--u));
+}
+
+.route-station a {
+  font-size: calc(112 * var(--u));
+}
+
+.route-stop {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--rail) / 2 - 200 * var(--u));
+  display: grid;
+  width: calc(136 * var(--u));
+  height: calc(136 * var(--u));
+  place-items: center;
+  border: var(--line) solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 var(--line) var(--paper),
+    0 0 0 calc(2 * var(--line)) var(--ink);
+  font-size: calc(84 * var(--u));
+  line-height: 1;
+  transform: translate(-50%, -50%);
+}
+
+.route a:hover .route-stop {
+  background: var(--coral);
+  color: var(--petrol);
+}
+
+.route-branch {
+  min-height: calc(168 * var(--u));
+}
+
+.route-branch a {
+  font-size: calc(72 * var(--u));
+}
+
+.route-branch .pixel-icon {
+  width: 4.375rem;
+  height: 4.375rem;
+}
+
+/* Each string is taller than the list, which clips it at the top edge. */
+.route-branch::before,
+.route-branch::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: calc(var(--pad) + 30 * var(--u) + (var(--n) - 1) * var(--step));
+  height: 400rem;
+  border: solid var(--string-color, var(--ink));
+  border-width: 0 0 var(--line) var(--line);
+  border-bottom-left-radius: calc((160 - 23 * var(--n)) * var(--u));
+  content: '';
+  pointer-events: none;
+}
+
+.route-branch::after {
+  --string-color: var(--coral);
+}
+
+.route-branch::before {
+  bottom: var(--step);
+}
+
+.route-branch:nth-child(4)::before {
+  --n: 5;
+}
+
+.route-branch:nth-child(4)::after {
+  --n: 4;
+}
+
+.route-branch:nth-child(5)::before {
+  --n: 3;
+}
+
+.route-branch:nth-child(5)::after {
+  --n: 2;
+}
+
+.route-branch:nth-child(6)::before {
+  --n: 1;
+  bottom: 0;
+}
+
+.route-branch:nth-child(6)::after {
+  display: none;
+}
+
+/* A guide: the same strings, thin, beside the text, with a stop at each heading. */
+
+.guide-head,
+.guide {
+  --line: 0.125rem;
+  --step: 0.5rem;
+  --rail: calc(4 * var(--step) + var(--line));
+  --text: calc(var(--pad) + var(--rail) + clamp(1.75rem, 3cqw, 5rem));
+  background: repeating-linear-gradient(
+      90deg,
+      var(--rail-ink) 0 var(--line),
+      transparent var(--line) var(--step)
+    )
+    var(--pad) 0 / var(--rail) 100% no-repeat var(--ground);
+}
+
+.guide-head {
+  --rail-ink: var(--cream);
+  --ground: var(--desk);
+  display: grid;
+  padding: calc(56 * var(--u)) var(--pad) calc(60 * var(--u)) var(--text);
+  gap: 1.5rem;
+  color: var(--cream);
+}
+
+.guide-head h1 {
+  font-size: calc(132 * var(--u));
+  letter-spacing: -0.07em;
+}
+
+.guide-head p {
+  max-width: 56ch;
+  font-size: clamp(1.0625rem, 1.25cqw, 2.6rem);
+}
+
+.guide {
+  --rail-ink: var(--ink);
+  --ground: var(--paper);
+  display: grid;
+  padding: calc(56 * var(--u)) var(--pad) calc(80 * var(--u)) var(--text);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 23rem);
+  gap: calc(70 * var(--u));
+  font-size: clamp(1.0625rem, 1.1cqw, 2rem);
+}
+
+.guide nav {
+  position: sticky;
+  top: 1.5rem;
+  outline: 0;
+}
+
+.guide .window-bar span {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.guide nav li + li {
+  border-top: 0.125rem solid var(--window-line);
+}
+
+.guide nav a {
+  display: grid;
+  min-height: 2.75rem;
+  padding: 0.7rem 0.9rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.guide nav a:hover {
+  text-decoration: underline;
+}
+
+.guide nav a[aria-current] {
+  --pixel-ink: var(--petrol);
+  --pixel-paper: var(--cream);
+  background: var(--lilac);
+  color: var(--petrol);
+}
+
+.guide nav a:focus-visible {
+  outline-offset: -5px;
+}
+
+.doc-body {
+  display: grid;
+  grid-template-columns: minmax(0, 44rem) minmax(0, 18rem);
+  align-content: start;
+  gap: 1.1rem 0;
+  overflow-wrap: break-word;
+}
+
+.doc-body > * {
+  grid-column: 1;
+}
+
+/* Commands may run past the text column, so that fewer of them wrap. */
+.doc-body > h2,
+.doc-body > pre,
+.doc-body > .command {
+  grid-column: 1 / -1;
+}
+
+.doc-body > p:first-child {
+  font-size: 1.25em;
+  font-weight: 500;
+  line-height: 1.38;
+}
+
+.doc-body h2 {
+  position: relative;
+  padding-top: 1.75rem;
+  font-size: clamp(1.7rem, 3.2cqw, 6rem);
+  line-height: 1.1;
+}
+
+.guide .doc-body h2::before {
+  position: absolute;
+  top: calc(1.75rem + 0.55em);
+  left: calc(var(--pad) + var(--rail) / 2 - var(--text));
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0.25rem solid var(--ink);
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 0 0.25rem var(--paper);
+  content: '';
+  transform: translate(-50%, -50%);
+}
+
+.doc-body ul,
+.doc-body ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+.doc-body ul {
+  padding-left: 1.4rem;
+  list-style: square;
+}
+
+.doc-body ul ::marker {
+  color: var(--coral);
+}
+
+.doc-body ol > li {
+  position: relative;
+  min-height: 2.25rem;
+  padding: 0.3rem 0 0 3.25rem;
+}
+
+/* The built-in counter keeps the number when a command splits the list. */
+.doc-body ol > li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--coral);
+  color: var(--petrol);
+  content: counter(list-item);
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.doc-body a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.doc-body code {
+  padding: 0.05em 0.3em;
+  background: light-dark(#efe6cb, #1d3239);
+  font-family: ui-monospace, monospace;
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+/* Commands sit in a window. Long ones wrap on screen; copying them keeps the real lines. */
+.doc-body pre {
+  margin: 0;
+  padding: 3.35rem 1.1rem 1.1rem;
+  border: 0.125rem solid var(--window-line);
+  background:
+    linear-gradient(var(--window-line), var(--window-line)) 0 2.25rem / 100% 0.125rem no-repeat,
+    repeating-linear-gradient(var(--window-line) 0 0.125rem, transparent 0.125rem 0.25rem) 0.6rem
+      0.5625rem / calc(100% - 1.2rem) 1.125rem no-repeat,
+    var(--window);
+  color: var(--window-ink);
+  white-space: pre-wrap;
+}
+
+.command {
+  position: relative;
+}
+
+.command button {
+  position: absolute;
+  top: 0.125rem;
+  right: 0.125rem;
+  height: 2.25rem;
+  padding-inline: 1rem;
+  border: 0 solid var(--window-line);
+  border-left-width: 0.125rem;
+  background: var(--window);
+  color: var(--window-ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.command button:hover {
+  background: var(--window-line);
+  color: var(--window);
+}
+
+.command button:active {
+  background: var(--coral);
+  color: var(--night);
+}
+
+.command button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.doc-body pre code {
+  padding: 0;
+  background: none;
+}
+
+@media (max-width: 1000px) {
+  .guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide nav {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .route-head,
+  .route {
+    --line: 2px;
+    --step: 7px;
+    --text: calc(var(--pad) + var(--rail) + 1.1rem);
+  }
+
+  .route-head {
+    padding-block: 1.1rem 2rem;
+    gap: 1rem;
+    background-position: var(--pad) 0;
+  }
+
+  .route-head h1 {
+    font-size: 9.8cqw;
+  }
+
+  .route-head h1:lang(en) {
+    font-size: 22cqw;
+  }
+
+  .route-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .route-intro p:first-child {
+    max-width: none;
+    font-size: 1.125rem;
+  }
+
+  .route li {
+    padding-block: 1.1rem;
+    gap: 0.75rem;
+  }
+
+  .route-station {
+    min-height: 5.5rem;
+  }
+
+  .route-station a {
+    font-size: 8.4cqw;
+  }
+
+  .route-stop {
+    left: calc(var(--pad) + var(--rail) / 2 - var(--text));
+    width: 2.1rem;
+    height: 2.1rem;
+    border-width: 3px;
+    box-shadow: 0 0 0 3px var(--paper);
+    font-size: 1.2rem;
+  }
+
+  .route-branch a {
+    font-size: 6.6cqw;
+  }
+
+  .route-branch::before,
+  .route-branch::after {
+    left: calc(var(--pad) + (var(--n) - 1) * var(--step));
+    border-bottom-left-radius: calc((48px - 7px * var(--n)));
+  }
+
+  .route .pixel-icon {
+    width: 2.625rem;
+    height: 2.625rem;
+  }
+
+  .guide-head,
+  .guide {
+    --step: 0.3125rem;
+    --line: 0.09375rem;
+    --text: calc(var(--pad) + var(--rail) + 0.9rem);
+  }
+
+  .guide-head {
+    padding-block: 1.25rem 1.75rem;
+    gap: 0.9rem;
+  }
+
+  .guide-head h1 {
+    font-size: 10.5cqw;
+  }
+
+  .guide {
+    padding-block: 1.75rem 2.5rem;
+    gap: 2.5rem;
+  }
+
+  .guide .doc-body h2::before {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.1875rem;
+  }
+
+  .doc-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doc-body ol > li {
+    padding-left: 2.75rem;
+  }
+
+  .doc-body ol > li::before {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 260px) {
+  .guide nav.window {
+    grid-column: 1;
+  }
+
+  .guide nav a {
+    padding-inline: 0.5rem;
+    overflow-wrap: anywhere;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .route-head h1,
+  .route-head h1:lang(en) {
+    font-size: 9.6cqw;
+  }
+
+  .doc-body pre {
+    padding-inline: 0.5rem;
+  }
+
+  .route .pixel-icon,
+  .guide .pixel-icon {
+    display: none;
+  }
+
+  .route-head,
+  .route,
+  .guide-head,
+  .guide {
+    --step: 3px;
+    --line: 1px;
+    --text: calc(var(--pad) + var(--rail) + 0.6rem);
+  }
+
+  .route-stop {
+    display: none;
+  }
+
+  .route a,
+  .doc-body h2 {
+    font-size: 1.1rem;
+  }
+}

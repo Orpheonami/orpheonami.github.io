@@ -1,0 +1,123 @@
+---
+import type { Locale } from '../i18n/messages';
+import { privacyCopy } from '../i18n/privacy';
+import PixelIcon from './PixelIcon.astro';
+import Strings from './Strings.astro';
+import '../styles/privacy.css';
+
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const copy = privacyCopy[locale];
+// The cable runs down the right side of the column, clear of the titles.
+const cable = 560;
+const peers = [
+  { x: 132, y: 150, r: 92, icon: 'music' },
+  { x: 318, y: 104, r: 84, icon: 'books' },
+  { x: 500, y: 180, r: 150, icon: 'folder' },
+] as const;
+const rings = ['ink', 'cream', 'ink', 'cream', 'ink', 'cream'] as const;
+// What the text says the network gets: name, password, address, searches and messages.
+const sent = [
+  { icon: 'friend', x: 62, y: 352 },
+  { icon: 'key', x: 206, y: 352 },
+  { icon: 'network', x: 350, y: 352 },
+  { icon: 'search', x: 62, y: 470 },
+  { icon: 'chat', x: 206, y: 470 },
+] as const;
+const kept = ['settings', 'folder', 'friend', 'chat'] as const;
+---
+
+<div class="priv-hero">
+  <h1>{copy.title}</h1>
+  <p>{copy.intro}</p>
+</div>
+
+<article class="priv">
+  {copy.sections.map((section) => (
+    <section id={section.id}>
+      <div class={`priv-zone zone-${section.id}`}>
+        <h2>{section.title}</h2>
+        {section.id === 'website' && (
+          <svg viewBox="0 0 680 330" width="680" height="330" aria-hidden="true" focusable="false">
+            <path class="zone-paper" d="M24 24h632v282H24zM24 78h632" />
+            <path
+              class="fill-ink"
+              d={[0, 1, 2, 3, 4].map((line) => `M42 ${35 + line * 7}h596v4H42z`).join('')}
+            />
+            <path class="fill-ink" d="M340 78h313v225H340z" />
+            <path class="zone-paper" d="M340 146H232v90h108" />
+            <path class="zone-night" d="M340 146h108v90H340" />
+            <path class="fill-accent" d="M244 158h96v66h-96z" />
+          </svg>
+        )}
+        {section.id === 'network' && (
+          <svg viewBox="0 0 680 590" width="680" height="590" aria-hidden="true" focusable="false">
+            <Strings d={`M${cable} 170V4000`} line={8} gap={10} />
+            {peers.map((peer) => (
+              <>
+                {rings.map((tone, ring) => (
+                  <circle class={`fill-${tone}`} cx={peer.x} cy={peer.y} r={peer.r - 8 * ring} />
+                ))}
+                <PixelIcon
+                  name={peer.icon}
+                  x={peer.x - (peer.r - 40) * 0.6}
+                  y={peer.y - (peer.r - 40) * 0.6}
+                  size={(peer.r - 40) * 1.2}
+                />
+              </>
+            ))}
+            {sent.map((item) => (
+              <>
+                <path class="zone-paper" d={`M${item.x - 12} ${item.y - 12}h94v94h-94z`} />
+                <PixelIcon name={item.icon} x={item.x} y={item.y} size={70} />
+              </>
+            ))}
+          </svg>
+        )}
+        {section.id === 'software' && (
+          <svg viewBox="0 0 680 640" width="680" height="640" aria-hidden="true" focusable="false">
+            <Strings d={`M${cable} -4000V190`} line={8} gap={10} />
+            <path class="fill-cream" d="M504 96h112v130H504z" />
+            <path class="zone-roof" d="M20 270L340 70l320 200" />
+            <path class="fill-cream" d="M62 262L340 90l278 172v358H62z" />
+            <PixelIcon name="server" x={118} y={272} size={196} />
+            <PixelIcon name="screen" x={366} y={272} size={196} />
+            <path class="fill-ink" d="M62 500h556v6H62z" />
+            {kept.map((name, index) => (
+              <PixelIcon name={name} x={100 + index * 137} y={528} size={70} />
+            ))}
+          </svg>
+        )}
+      </div>
+      <div class="priv-text">
+        {section.paragraphs.map((text) => (
+          <p>{text}</p>
+        ))}
+        {section.items && (
+          <ul>
+            {section.items.map((text) => (
+              <li>{text}</li>
+            ))}
+          </ul>
+        )}
+        {section.id === 'website' && (
+          <p>
+            <a href={copy.githubLink.href}>{copy.githubLink.label}</a>
+          </p>
+        )}
+      </div>
+    </section>
+  ))}
+  <section id="contact">
+    <div class="priv-zone zone-contact">
+      <h2>{copy.contactTitle}</h2>
+    </div>
+    <div class="priv-text">
+      <p>{copy.contact}</p>
+      <p>
+        <a href={copy.contactLink.href}>{copy.contactLink.label}</a>
+      </p>
+      <p>{copy.updated}</p>
+    </div>
+  </section>
+</article>

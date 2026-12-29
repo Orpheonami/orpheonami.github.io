@@ -1,0 +1,224 @@
+/* The left column is a map of where the data goes: the site keeps to itself, and a single cable
+   joins the network with the house where everything else stays. The text runs beside it. */
+
+.priv-hero {
+  display: grid;
+  padding: calc(40 * var(--u)) var(--pad) calc(70 * var(--u));
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.priv-hero h1 {
+  font-size: calc(280 * var(--u));
+  letter-spacing: -0.075em;
+  line-height: 0.98;
+}
+
+.priv-hero h1:lang(en) {
+  font-size: calc(360 * var(--u));
+}
+
+.priv-hero p {
+  max-width: 38ch;
+  margin: calc(40 * var(--u)) 0 0 calc(720 * var(--u));
+  font-size: calc(36 * var(--u));
+  font-weight: 500;
+  line-height: 1.28;
+}
+
+.priv {
+  border-top: 0.125rem solid var(--ink);
+  font-size: clamp(1.0625rem, 1.4cqw, 2.9rem);
+  line-height: 1.55;
+}
+
+.priv section {
+  display: grid;
+  grid-template-columns: calc(680 * var(--u)) minmax(0, 1fr);
+}
+
+.priv-zone {
+  --pixel-ink: var(--petrol);
+  --pixel-paper: var(--cream);
+  display: grid;
+  overflow: hidden;
+  padding: calc(56 * var(--u)) var(--pad) 0;
+  grid-template-rows: auto 1fr;
+  gap: calc(40 * var(--u));
+}
+
+.priv-zone h2 {
+  position: relative;
+  z-index: 1;
+  max-width: calc(480 * var(--u));
+  font-size: calc(70 * var(--u));
+  letter-spacing: -0.065em;
+}
+
+.priv-zone svg:not(.pixel-icon) {
+  width: calc(100% + 2 * var(--pad));
+  height: auto;
+  margin-inline: calc(-1 * var(--pad));
+  align-self: end;
+  overflow: visible;
+}
+
+.zone-paper {
+  fill: var(--cream);
+  stroke: var(--petrol);
+  stroke-width: 6;
+}
+
+.zone-website {
+  padding-bottom: calc(50 * var(--u));
+  background: var(--lilac-ground);
+  color: var(--lilac-ink);
+}
+
+.zone-network {
+  --string: var(--hero-ink);
+  --string-gap: var(--hero-gap);
+  background: var(--hero-ground);
+  color: var(--hero-text);
+}
+
+.zone-software {
+  --string: var(--cream);
+  --string-gap: var(--house-ground);
+  --house-ground: light-dark(var(--petrol), #1d1a38);
+  padding-bottom: calc(56 * var(--u));
+  background: var(--house-ground);
+  color: var(--cream);
+}
+
+.zone-night {
+  fill: var(--petrol);
+  stroke: var(--cream);
+  stroke-width: 6;
+}
+
+.zone-roof {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 34;
+}
+
+.zone-contact {
+  padding-bottom: calc(56 * var(--u));
+}
+
+.priv-text {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-self: start;
+  padding: calc(66 * var(--u)) var(--pad) calc(66 * var(--u)) calc(70 * var(--u));
+  align-content: start;
+  gap: 1.1rem;
+}
+
+.priv section + section {
+  border-top: 0.125rem solid var(--ink);
+}
+
+/* The cable crosses this line, so the two zones share the space without it. */
+.priv #software {
+  border-top: 0;
+}
+
+.priv #software .priv-text {
+  border-top: 0.125rem solid var(--ink);
+}
+
+.priv-text > * {
+  max-width: 58ch;
+}
+
+.priv-text > p:first-child {
+  font-size: 1.25em;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.priv-text ul {
+  display: grid;
+  padding-left: 1.4rem;
+  gap: 0.6rem;
+  list-style: square;
+}
+
+.priv-text a {
+  display: inline-block;
+  padding-block: 0.3rem;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .priv-hero {
+    padding-block: 0.75rem 1.75rem;
+  }
+
+  .priv-hero h1 {
+    font-size: 16.4cqw;
+  }
+
+  .priv-hero h1:lang(en) {
+    font-size: 21cqw;
+  }
+
+  .priv-hero p {
+    max-width: none;
+    margin: 0.75rem 0 0;
+    font-size: 1.125rem;
+  }
+
+  .priv section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .priv-zone {
+    padding-top: 1.75rem;
+    gap: 1.25rem;
+  }
+
+  .priv-zone h2 {
+    max-width: none;
+    padding-right: 26cqw;
+    font-size: 9cqw;
+  }
+
+  .zone-website {
+    padding-bottom: 1.25rem;
+  }
+
+  .zone-software {
+    padding-bottom: 1.75rem;
+  }
+
+  .zone-contact {
+    padding-bottom: 0;
+  }
+
+  .priv-text {
+    position: static;
+    padding: 1.5rem var(--pad) 2.25rem;
+  }
+
+  .priv #software .priv-text {
+    border-top: 0;
+  }
+
+  .priv-text > p:first-child {
+    font-size: 1.15em;
+  }
+}
+
+@media (max-width: 260px) {
+  .priv-zone h2 {
+    padding-right: 1.75rem;
+    font-size: 1.15rem;
+  }
+
+  .priv-text {
+    overflow-wrap: anywhere;
+  }
+}

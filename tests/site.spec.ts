@@ -88,7 +88,7 @@ test('the privacy page is linked from the footer in both languages', async ({ pa
   await page.getByRole('link', { name: 'Privacy', exact: true }).click();
   await expect(page).toHaveURL('/en/privacy/');
   const ids = () =>
-    page.locator('.prose section').evaluateAll((items) => items.map((item) => item.id));
+    page.locator('main section[id]').evaluateAll((items) => items.map((item) => item.id));
   const english = await ids();
 
   await page.getByRole('link', { name: 'ES', exact: true }).click();

@@ -1,5 +1,6 @@
 ---
-import ProsePage from '../../components/ProsePage.astro';
+import Contribute from '../../components/Contribute.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
 import { contributeCopy } from '../../i18n/contribute';
 import { locales, type Locale } from '../../i18n/messages';
 
@@ -8,6 +9,9 @@ export function getStaticPaths() {
 }
 
 const locale = Astro.params.locale as Locale;
+const { pageTitle, description } = contributeCopy[locale];
 ---
 
-<ProsePage locale={locale} path="contribute" copy={contributeCopy[locale]} />
+<SiteLayout locale={locale} path="contribute" title={pageTitle} description={description}>
+  <Contribute locale={locale} />
+</SiteLayout>

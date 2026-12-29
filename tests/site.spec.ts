@@ -96,6 +96,24 @@ test('the privacy page is linked from the footer in both languages', async ({ pa
   expect(await ids()).toEqual(english);
 });
 
+for (const page_ of ['contribute']) {
+  test(`${page_} is linked from the footer and keeps its place between languages`, async ({
+    page,
+  }) => {
+    await page.goto('en/');
+    await page.locator(`.site-footer a[href="/en/${page_}/"]`).click();
+    await expect(page).toHaveURL(`/en/${page_}/`);
+    const ids = () =>
+      page.locator('.prose section').evaluateAll((items) => items.map((item) => item.id));
+    const english = await ids();
+    expect(english.length).toBeGreaterThan(0);
+
+    await page.getByRole('link', { name: 'ES', exact: true }).click();
+    await expect(page).toHaveURL(`/es/${page_}/`);
+    expect(await ids()).toEqual(english);
+  });
+}
+
 test('the guides are listed and keep their place between languages', async ({ page }) => {
   await page.goto('en/docs/');
   const paths = () =>
@@ -137,7 +155,7 @@ test('pages carry sharing data and are listed in the sitemap', async ({ page }) 
 
   const sitemap = await (await page.request.get('sitemap.xml')).text();
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]!);
-  expect(urls).toHaveLength(22);
+  expect(urls).toHaveLength(24);
   for (const url of urls) {
     expect((await page.request.get(new URL(url).pathname)).status(), url).toBe(200);
   }
@@ -221,6 +239,7 @@ test('the content security policy allows the pages and nothing else', async ({ p
     'es/privacy/',
     'en/docs/',
     'es/docs/install-daemon/',
+    'en/contribute/',
     '404.html',
   ]) {
     await page.goto(path);
@@ -284,6 +303,7 @@ test('keyboard focus and responsive layouts remain usable', async ({ page }) => 
     'es/privacy/',
     'es/docs/',
     'es/docs/administration/',
+    'es/contribute/',
     '404.html',
   ]) {
     await page.goto(path);
@@ -302,7 +322,7 @@ for (const locale of ['en', 'es'] as const) {
         page,
       }) => {
         await page.setViewportSize({ width, height: 900 });
-        const pages = ['', 'faq/', 'downloads/', 'privacy/', 'docs/', 'docs/api/'];
+        const pages = ['', 'faq/', 'downloads/', 'privacy/', 'docs/', 'docs/api/', 'contribute/'];
         for (const path of [...pages.map((page) => `${locale}/${page}`), '404.html']) {
           await page.goto(path);
           await page.getByRole('combobox').selectOption(theme);

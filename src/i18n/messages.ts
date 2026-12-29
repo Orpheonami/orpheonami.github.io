@@ -10,6 +10,7 @@ type SiteCopy = {
   supportOnKoFi: string;
   footerNote: string;
   faq: string;
+  contribute: string;
   privacy: string;
   pageTitle: string;
   description: string;
@@ -57,6 +58,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     supportOnKoFi: 'Support on Ko-fi',
     footerNote: 'Orpheonami is a personal project.',
     faq: 'Questions',
+    contribute: 'Contribute',
     privacy: 'Privacy',
     pageTitle: 'Orpheonami · Soulseek client',
     description: 'Explore Orpheonami, a desktop client and self-hosted daemon for Soulseek.',
@@ -153,6 +155,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     supportOnKoFi: 'Apoyar en Ko-fi',
     footerNote: 'Orpheonami es un proyecto personal.',
     faq: 'Preguntas',
+    contribute: 'Contribuir',
     privacy: 'Privacidad',
     pageTitle: 'Orpheonami · Cliente de Soulseek',
     description:

@@ -10,6 +10,7 @@ export const GET: APIRoute = async ({ site }) => {
       '',
       'faq',
       'downloads',
+      'contribute',
       'privacy',
       'docs',
       ...guides.filter(([language]) => language === locale).map(([, slug]) => `docs/${slug}`),

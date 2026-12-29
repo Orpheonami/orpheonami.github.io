@@ -1,0 +1,38 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import type { Locale } from '../i18n/messages';
+import type { Page } from '../i18n/page';
+import '../styles/pages.css';
+
+type Props = { locale: Locale; path: string; copy: Page };
+const { locale, path, copy } = Astro.props;
+---
+
+<SiteLayout locale={locale} path={path} title={copy.pageTitle} description={copy.description}>
+  <div class="page-banner">
+    <h1>{copy.title}</h1>
+    <p>{copy.intro}</p>
+  </div>
+  <article class="prose">
+    {copy.sections.map((section) => (
+      <section id={section.id}>
+        <h2>{section.title}</h2>
+        {section.paragraphs?.map((text) => (
+          <p>{text}</p>
+        ))}
+        {section.items && (
+          <ul>
+            {section.items.map((text) => (
+              <li>{text}</li>
+            ))}
+          </ul>
+        )}
+        {section.links?.map((link) => (
+          <p>
+            <a href={link.href}>{link.label}</a>
+          </p>
+        ))}
+      </section>
+    ))}
+  </article>
+</SiteLayout>

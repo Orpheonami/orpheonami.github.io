@@ -28,6 +28,7 @@ type SiteCopy = {
   overview: string;
   downloads: string;
   docs: string;
+  roadmap: string;
   heroStart: string;
   heroEnd: string;
   heroIntro: string;
@@ -80,6 +81,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     overview: 'Overview',
     downloads: 'Downloads',
     docs: 'Docs',
+    roadmap: 'Roadmap',
     heroStart: 'Find files on',
     heroEnd: 'Soulseek.',
     heroIntro:
@@ -182,6 +184,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     overview: 'Inicio',
     downloads: 'Descargas',
     docs: 'Documentación',
+    roadmap: 'Roadmap',
     heroStart: 'Busca en',
     heroEnd: 'Soulseek.',
     heroIntro:

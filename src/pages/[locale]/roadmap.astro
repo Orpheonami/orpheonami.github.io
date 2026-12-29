@@ -1,0 +1,17 @@
+---
+import Roadmap from '../../components/Roadmap.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { roadmapCopy } from '../../i18n/roadmap';
+import { locales, type Locale } from '../../i18n/messages';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const { pageTitle, description } = roadmapCopy[locale];
+---
+
+<SiteLayout locale={locale} path="roadmap" title={pageTitle} description={description}>
+  <Roadmap locale={locale} />
+</SiteLayout>

@@ -1,0 +1,637 @@
+/* A tape leaves the cassette, passes the head at what is being done now, winds through the plans
+   and ends on the reel that holds the farthest ones. */
+
+.road-hero,
+.road-done,
+.road-now,
+.road-next,
+.road-later {
+  position: relative;
+  overflow: hidden;
+}
+
+.road-hero,
+.road-done,
+.road-now,
+.road-next,
+.road-later,
+.road-never {
+  font-size: clamp(1.0625rem, 1.15cqw, 2.4rem);
+}
+
+.tape-side {
+  display: none;
+}
+
+.fill-petrol {
+  fill: var(--petrol);
+}
+
+.road-done h2,
+.road-now h2,
+.road-next h2,
+.road-later h2,
+.road-never h2 {
+  font-size: calc(118 * var(--u));
+  letter-spacing: -0.07em;
+}
+
+.road-done h3,
+.road-now h3,
+.road-next h3 {
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+}
+
+.road-hero {
+  --string: var(--hero-ink);
+  --string-gap: var(--hero-gap);
+  display: grid;
+  padding: calc(30 * var(--u)) var(--pad) 0 calc(60 * var(--u));
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: calc(80 * var(--u));
+  background: var(--hero-ground);
+  color: var(--hero-text);
+}
+
+.road-hero h1 {
+  font-size: calc(286 * var(--u));
+  letter-spacing: -0.075em;
+  line-height: 0.98;
+  grid-column: 1 / -1;
+}
+
+.road-cassette {
+  width: calc(860 * var(--u));
+  height: auto;
+  margin-block: calc(40 * var(--u)) calc(110 * var(--u));
+  overflow: visible;
+}
+
+.road-hero p {
+  max-width: 24ch;
+  padding-top: calc(60 * var(--u));
+  font-size: calc(44 * var(--u));
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.road-side,
+.road-label {
+  font-family: var(--pixel);
+  font-size: 44px;
+}
+
+.road-side {
+  fill: var(--cream);
+}
+
+.road-label {
+  fill: var(--petrol);
+}
+
+.road-done {
+  --string: var(--lilac-ink);
+  --string-gap: var(--lilac-ground);
+  display: grid;
+  padding: calc(90 * var(--u)) var(--pad);
+  grid-template-columns: calc(600 * var(--u) - var(--pad)) minmax(0, 1fr);
+  background: var(--lilac-ground);
+  color: var(--lilac-ink);
+}
+
+.road-done h2,
+.road-done ul {
+  position: relative;
+}
+
+.road-done ul {
+  display: grid;
+  gap: calc(56 * var(--u));
+}
+
+.road-done h3 {
+  font-size: calc(48 * var(--u));
+}
+
+.road-done li p {
+  max-width: 46ch;
+  margin-top: 0.6rem;
+}
+
+.road-done a {
+  display: inline-block;
+  padding-block: 0.4rem;
+  font-weight: 600;
+}
+
+.road-done .road-number {
+  display: block;
+  color: inherit;
+}
+
+.road-now {
+  --string: var(--ink);
+  --string-gap: var(--paper);
+  padding: calc(96 * var(--u)) var(--pad) calc(100 * var(--u));
+}
+
+.road-bend {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.road-now h2,
+.road-now ul {
+  position: relative;
+}
+
+.road-now ul {
+  display: grid;
+  margin-top: calc(110 * var(--u));
+  grid-template-columns: 3fr 2fr;
+  gap: calc(60 * var(--u)) calc(100 * var(--u));
+}
+
+.road-now h3 {
+  font-size: calc(64 * var(--u));
+}
+
+.road-now li p {
+  max-width: 46ch;
+  margin-top: 0.9rem;
+  font-size: 1.15em;
+}
+
+.road-next {
+  background: var(--desk);
+  color: var(--cream);
+}
+
+.road-heading {
+  display: grid;
+  padding: calc(100 * var(--u)) var(--pad) calc(30 * var(--u));
+  grid-template-columns: auto minmax(0, 24ch);
+  justify-content: space-between;
+  column-gap: calc(80 * var(--u));
+  align-items: end;
+}
+
+.road-heading p {
+  font-size: 1.25em;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.road-next ol {
+  --side: calc(170 * var(--u));
+  display: grid;
+  padding-inline: var(--side);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: calc(50 * var(--u));
+}
+
+/* The numbers, titles and texts of a row start at the same height. */
+.road-next li {
+  position: relative;
+  display: grid;
+  padding: calc(56 * var(--u)) 0 calc(116 * var(--u));
+  grid-row: span 3;
+  grid-column: span 6;
+  grid-template-rows: subgrid;
+}
+
+.road-next .road-by-1 {
+  grid-column: 1 / -1;
+}
+
+.road-next .road-by-3 {
+  grid-column: span 4;
+}
+
+.road-next .road-by-4 {
+  grid-column: span 3;
+}
+
+.road-next li > :not(.road-tape) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Sized so that today's titles fit on one line in both languages. */
+.road-next h3 {
+  font-size: calc(48 * var(--u));
+}
+
+.road-by-3 h3 {
+  font-size: calc(37 * var(--u));
+}
+
+.road-by-4 h3 {
+  font-size: calc(32 * var(--u));
+}
+
+.road-next li p {
+  max-width: 38ch;
+  margin-top: 0.6rem;
+}
+
+.road-number {
+  margin-bottom: 0.5rem;
+  color: var(--coral);
+  font-family: var(--pixel);
+  font-size: 1.5em;
+  line-height: 1;
+}
+
+/* Each piece covers half a page and joins two rows, so the tape keeps up with any text height.
+   Whole pixels, so that the two halves of a line meet. */
+.road-tape {
+  --line: round(8 * var(--u), 1px);
+  --step: calc(var(--line) + round(10 * var(--u), 1px));
+  position: absolute;
+  top: calc(-4 * var(--step) - var(--line));
+  bottom: 0;
+  left: calc(40 * var(--u) - var(--side));
+  width: calc(50cqw - 39 * var(--u));
+}
+
+.road-tape.is-right,
+.road-tape.is-start {
+  left: calc(50cqw - var(--side) - var(--u));
+}
+
+.road-tape.is-start {
+  width: 51cqw;
+}
+
+.road-tape.is-end {
+  left: calc(-1 * var(--side));
+  width: calc(50cqw + var(--u));
+}
+
+.road-tape i {
+  --in: calc(var(--ring) * var(--step));
+  --turn: calc(150 * var(--u) - var(--in));
+  position: absolute;
+  inset: var(--in) 0 var(--in) var(--in);
+  border: solid var(--cream);
+  border-width: var(--line) 0 var(--line) var(--line);
+  border-radius: var(--turn) 0 0 var(--turn);
+}
+
+.road-tape.is-right i {
+  right: var(--in);
+  left: 0;
+  border-width: var(--line) var(--line) var(--line) 0;
+  border-radius: 0 var(--turn) var(--turn) 0;
+}
+
+.road-tape.is-start i,
+.road-tape.is-end i {
+  left: 0;
+  border-width: 0 0 var(--line);
+  border-radius: 0;
+}
+
+.road-tape i:nth-child(1) {
+  --ring: 0;
+}
+
+.road-tape i:nth-child(2) {
+  --ring: 1;
+}
+
+.road-tape i:nth-child(3) {
+  --ring: 2;
+}
+
+.road-tape i:nth-child(4) {
+  --ring: 3;
+}
+
+.road-tape i:nth-child(5) {
+  --ring: 4;
+}
+
+.road-later {
+  --string: var(--lilac-ink);
+  --string-gap: var(--lilac-ground);
+  display: grid;
+  padding-right: var(--pad);
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: calc(70 * var(--u));
+  align-items: center;
+  background: var(--lilac-ground);
+  color: var(--lilac-ink);
+}
+
+.road-reel {
+  width: calc(740 * var(--u));
+  height: auto;
+  margin-block: calc(20 * var(--u));
+  overflow: visible;
+}
+
+/* Crisp, or the end of the tape shows as a faint line over the reel. */
+.road-reel .strings {
+  shape-rendering: crispEdges;
+}
+
+.road-wound {
+  fill: none;
+  stroke: var(--lilac-ink);
+  stroke-width: 8;
+}
+
+.road-later p {
+  margin-top: 1.1rem;
+  font-size: 1.25em;
+  font-weight: 500;
+}
+
+.road-later ul {
+  display: grid;
+  margin-top: calc(50 * var(--u));
+  gap: 1rem;
+  font-family: var(--display);
+  font-size: calc(42 * var(--u));
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.road-never {
+  padding: calc(90 * var(--u)) var(--pad) calc(110 * var(--u));
+}
+
+.road-never ul {
+  display: grid;
+  margin-top: calc(50 * var(--u));
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  column-gap: calc(60 * var(--u));
+  font-size: calc(36 * var(--u));
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.road-never li {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* Whole multiples of 14, so that every pixel of an icon has the same size. */
+.road-never .pixel-icon {
+  width: 5.25rem;
+  height: 5.25rem;
+  flex: none;
+}
+
+.road-never p {
+  margin-top: calc(60 * var(--u));
+  font-size: 1.15em;
+}
+
+.road-never a {
+  display: inline-block;
+  padding-block: 0.4rem;
+  font-weight: 600;
+}
+
+/* The turns need room, so here the tape swings to the side, runs down it and reaches the reel from
+   above. --s is one unit of the cassette, which sets the width of the tape. */
+@media (max-width: 1000px) {
+  .road-hero,
+  .road-done,
+  .road-now,
+  .road-next,
+  .road-later {
+    --s: var(--u);
+    --beside: calc(var(--pad) + 80 * var(--s) + 1.5rem);
+  }
+
+  .tape-wide,
+  .road-tape,
+  .road-bend {
+    display: none;
+  }
+
+  .tape-side {
+    display: inline;
+  }
+
+  .road-hero {
+    padding-left: var(--pad);
+  }
+
+  .road-cassette {
+    margin-bottom: calc(260 * var(--s));
+  }
+
+  .road-next {
+    --string: var(--cream);
+  }
+
+  .road-done,
+  .road-now,
+  .road-next {
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--string) 0 calc(8 * var(--s)),
+      transparent calc(8 * var(--s)) calc(18 * var(--s))
+    );
+    background-position: var(--pad) 0;
+    background-repeat: no-repeat;
+    background-size: calc(80 * var(--s)) 100%;
+  }
+
+  .road-done,
+  .road-now,
+  .road-heading,
+  .road-next ol {
+    padding-left: var(--beside);
+  }
+
+  .road-now {
+    padding-top: calc(60 * var(--u));
+  }
+
+  .road-done {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .road-done ul,
+  .road-now ul {
+    margin-top: calc(50 * var(--u));
+  }
+
+  .road-next ol {
+    padding-right: var(--pad);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  .road-next li:nth-child(n) {
+    padding: 0 0 2.25rem;
+    grid-column: auto;
+  }
+
+  .road-next li h3 {
+    font-size: min(1.6rem, 7.8cqw);
+  }
+
+  .road-heading {
+    padding-bottom: 2.25rem;
+  }
+
+  .road-reel {
+    width: calc(740 * var(--s));
+    margin: 0 0 calc(20 * var(--u)) calc(var(--pad) - 120 * var(--s));
+  }
+
+  .road-never .pixel-icon {
+    width: 2.625rem;
+    height: 2.625rem;
+  }
+
+  .road-later ul,
+  .road-never ul {
+    font-size: 1.35rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .road-hero,
+  .road-heading,
+  .road-now ul,
+  .road-later,
+  .road-never ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .road-hero,
+  .road-done,
+  .road-now,
+  .road-next,
+  .road-later {
+    --s: calc((100cqw - 2 * var(--pad)) / 860);
+  }
+
+  .road-hero {
+    padding: 0.75rem var(--pad) 0;
+  }
+
+  .road-hero h1 {
+    font-size: 19cqw;
+  }
+
+  .road-hero p {
+    max-width: none;
+    padding: 0.75rem 0 1.25rem;
+    font-size: 1.125rem;
+    grid-row: 2;
+  }
+
+  .road-cassette {
+    width: 100%;
+    margin-block: 0 calc(270 * var(--s));
+  }
+
+  .road-now {
+    padding-block: 2.25rem 2.5rem;
+  }
+
+  .road-done h2,
+  .road-now h2,
+  .road-next h2,
+  .road-later h2,
+  .road-never h2 {
+    font-size: 12cqw;
+  }
+
+  .road-done ul,
+  .road-now ul {
+    margin-top: 1.5rem;
+    row-gap: 2rem;
+  }
+
+  .road-done h3,
+  .road-now h3 {
+    font-size: 1.6rem;
+  }
+
+  .road-heading {
+    padding-top: 2.5rem;
+    row-gap: 1rem;
+  }
+
+  .road-next ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .road-later {
+    padding: 0 0 2.5rem;
+  }
+
+  .road-later > div {
+    padding-inline: var(--pad);
+  }
+
+  .road-later ul {
+    margin-top: 1.5rem;
+  }
+
+  .road-never {
+    padding-block: 2.5rem;
+  }
+
+  .road-never ul {
+    margin-top: 1.5rem;
+    row-gap: 1.25rem;
+  }
+
+  .road-never p {
+    margin-top: 1.75rem;
+  }
+}
+
+@media (max-width: 260px) {
+  .tape-side {
+    display: none;
+  }
+
+  .road-cassette {
+    margin-bottom: 1.5rem;
+  }
+
+  .road-done,
+  .road-now,
+  .road-next {
+    background-image: none;
+  }
+
+  .road-done,
+  .road-now,
+  .road-heading,
+  .road-next ol {
+    padding-left: var(--pad);
+  }
+
+  .road-now h3,
+  .road-next li h3,
+  .road-later ul,
+  .road-never ul {
+    font-size: 1.05rem;
+  }
+
+  .road-never li {
+    display: block;
+  }
+}

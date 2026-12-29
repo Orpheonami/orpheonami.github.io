@@ -10,5 +10,5 @@
 - Give the site a distinct Orpheonami identity informed by desktop media software. Use the approved logo, its cream, teal and coral palette, and Comfortaa for headings.
 - Use editorial compositions with large typography and original multimedia illustrations. Keep early-web details restrained and vary the layout by content.
 - Represent music, books, film, series and games in the file-sharing context.
-- Keep the forum and public roadmap out of the site until their scope is approved. Do not publish response deadlines or activate donations without a chosen provider.
+- Keep the forum out of the site until its scope is approved. The roadmap page shows only the plans SpicyMip approved, in that order, without dates or percentages. Do not publish response deadlines or activate donations without a chosen provider.
 - Avoid placeholder sections and links for features that are still deferred.

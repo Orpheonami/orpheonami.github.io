@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { tapeRows } from '../src/graphics/tape';
 
 test('the repository root routes to the English default', async ({ page }) => {
   await page.goto('');
@@ -114,6 +115,33 @@ for (const page_ of ['features', 'architecture', 'contribute']) {
   });
 }
 
+test('the roadmap is in the menu and lists the same plans in both languages', async ({ page }) => {
+  await page.goto('en/');
+  await page.getByRole('link', { name: 'Roadmap', exact: true }).click();
+  await expect(page).toHaveURL('/en/roadmap/');
+  const counts = () =>
+    page
+      .locator('main section[id]')
+      .evaluateAll((items) => items.map((item) => [item.id, item.querySelectorAll('li').length]));
+  const english = await counts();
+  expect(english.map(([id]) => id)).toEqual(expect.arrayContaining(['now', 'next', 'later']));
+
+  await page.getByRole('link', { name: 'ES', exact: true }).click();
+  await expect(page).toHaveURL('/es/roadmap/');
+  expect(await counts()).toEqual(english);
+});
+
+test('the roadmap tape has a place for any number of plans', () => {
+  expect(tapeRows(15)).toEqual([2, 2, 3, 4, 4]);
+  for (let count = 1; count <= 40; count += 1) {
+    const rows = tapeRows(count);
+    expect(rows.reduce((sum, size) => sum + size)).toBe(count);
+    expect(rows.length % 2).toBe(1);
+    expect(Math.min(...rows)).toBeGreaterThan(0);
+    expect(Math.max(...rows)).toBeLessThanOrEqual(4);
+  }
+});
+
 test('the guides are listed and keep their place between languages', async ({ page }) => {
   await page.goto('en/docs/');
   const paths = () =>
@@ -170,7 +198,7 @@ test('pages carry sharing data and are listed in the sitemap', async ({ page }) 
 
   const sitemap = await (await page.request.get('sitemap.xml')).text();
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]!);
-  expect(urls).toHaveLength(32);
+  expect(urls).toHaveLength(34);
   for (const url of urls) {
     expect((await page.request.get(new URL(url).pathname)).status(), url).toBe(200);
   }
@@ -283,6 +311,7 @@ test('the content security policy allows the pages and nothing else', async ({ p
     'en/docs/',
     'es/docs/install-daemon/',
     'en/contribute/',
+    'en/roadmap/',
     'en/features/',
     'en/architecture/',
     'en/blog/',
@@ -351,6 +380,7 @@ test('keyboard focus and responsive layouts remain usable', async ({ page }) => 
     'es/docs/',
     'es/docs/administration/',
     'es/contribute/',
+    'es/roadmap/',
     'es/features/',
     'es/architecture/',
     'es/blog/',
@@ -358,7 +388,7 @@ test('keyboard focus and responsive layouts remain usable', async ({ page }) => 
     '404.html',
   ]) {
     await page.goto(path);
-    for (const width of [3840, 1920, 1001, 900, 761, 320, 160]) {
+    for (const width of [3840, 1920, 1161, 1101, 1051, 1001, 900, 761, 320, 160]) {
       await page.setViewportSize({ width, height: width >= 1920 ? 1080 : 600 });
       const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
       expect(documentWidth).toBeLessThanOrEqual(width);
@@ -381,6 +411,7 @@ for (const locale of ['en', 'es'] as const) {
           'docs/',
           'docs/api/',
           'contribute/',
+          'roadmap/',
           'features/',
           'architecture/',
           'blog/',

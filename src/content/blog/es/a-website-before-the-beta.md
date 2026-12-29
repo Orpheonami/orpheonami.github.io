@@ -13,7 +13,7 @@ Orpheonami quedó en dos partes. Un demonio se queda conectado a la red, compart
 
 Todavía no hay una versión pública. El demonio y el cliente ya funcionan, aunque los dos siguen cambiando. La primera beta está en camino, y prefiero no prometer una fecha.
 
-Mientras tanto, puedes mirar [las características](/es/features/), ver [cómo se conectan las piezas](/es/architecture/) y leer las [guías](/es/docs/) para instalar y usar todo. Te aviso de algo: describen el código tal como está hoy, y todavía no he seguido los pasos de instalación en una máquina limpia.
+Mientras tanto, puedes mirar [las características](/es/features/), ver [cómo se conectan las piezas](/es/architecture/) y leer las [guías](/es/docs/) para instalar y usar todo.
 
 Aquí iré contando cómo avanza la beta. Y si encuentras algo que no funciona o no se entiende, [aquí explico cómo avisarme](/es/contribute/). Me ayuda mucho.
 

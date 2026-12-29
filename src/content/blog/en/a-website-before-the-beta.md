@@ -13,7 +13,7 @@ Orpheonami ended up in two parts. A daemon stays connected to the network, shari
 
 There is no public release yet. The daemon and the client already work, though both are still changing. The first beta is on its way, and I would rather not promise a date.
 
-In the meantime, you can look through [the features](/en/features/), see [how the pieces connect](/en/architecture/) and read the [guides](/en/docs/) to install and use everything. One thing to know: they describe the code as it is today, and I have not yet followed the installation steps on a clean machine.
+In the meantime, you can look through [the features](/en/features/), see [how the pieces connect](/en/architecture/) and read the [guides](/en/docs/) to install and use everything.
 
 I will write here about how the beta is coming along. And if you find something that does not work or is hard to follow, [here is how to tell me](/en/contribute/). It helps a lot.
 

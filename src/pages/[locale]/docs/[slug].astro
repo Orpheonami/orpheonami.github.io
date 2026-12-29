@@ -1,0 +1,58 @@
+---
+import { getCollection, render } from 'astro:content';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { docsCopy } from '../../../i18n/docs';
+import type { Locale } from '../../../i18n/messages';
+import '../../../styles/pages.css';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs');
+  return docs.map((doc) => {
+    const [locale, slug] = doc.id.split('/');
+    return { params: { locale, slug }, props: { doc } };
+  });
+}
+
+const locale = Astro.params.locale as Locale;
+const { slug } = Astro.params;
+const { doc } = Astro.props;
+const copy = docsCopy[locale];
+const { Content } = await render(doc);
+const guides = (await getCollection('docs', (entry) => entry.data.locale === locale)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<SiteLayout
+  locale={locale}
+  path={`docs/${slug}`}
+  title={`${doc.data.title} · Orpheonami`}
+  description={copy.description}
+>
+  <div class="page-banner">
+    <h1>{doc.data.title}</h1>
+  </div>
+  <div class="doc">
+    <article class="doc-body">
+      <Content />
+    </article>
+    <nav aria-label={copy.guides}>
+      <ul class="guide-list">
+        {guides.map((guide) => {
+          const id = guide.id.split('/')[1];
+          return (
+            <li>
+              <a
+                href={getRelativeLocaleUrl(locale, `docs/${id}`)}
+                aria-current={id === slug ? 'page' : undefined}
+              >
+                {guide.data.title}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </div>
+</SiteLayout>

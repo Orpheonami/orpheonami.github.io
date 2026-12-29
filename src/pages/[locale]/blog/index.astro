@@ -1,10 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import PostCover from '../../../components/PostCover.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { blogCopy, postDate } from '../../../i18n/blog';
 import { locales, type Locale } from '../../../i18n/messages';
-import '../../../styles/pages.css';
+import '../../../styles/blog.css';
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
@@ -14,27 +15,59 @@ const locale = Astro.params.locale as Locale;
 const copy = blogCopy[locale];
 const posts = (
   await getCollection('blog', (post) => post.data.locale === locale && !post.data.draft)
-).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .map((post) => ({ ...post.data, slug: post.id.split('/')[1] ?? '' }));
+const [latest, ...older] = posts;
 ---
 
 <SiteLayout locale={locale} path="blog" title={copy.pageTitle} description={copy.description}>
-  <div class="page-banner">
-    <h1>{copy.title}</h1>
-    <p>{copy.intro}</p>
+  <div class="blog-front">
+    <div class="blog-title">
+      <h1>{copy.title}</h1>
+      <p>{copy.intro}</p>
+    </div>
+    {latest && (
+      <>
+        <div class="record" aria-hidden="true">
+          <svg viewBox="0 0 760 760" width="760" height="760" focusable="false">
+            <circle class="fill-ink" cx="380" cy="380" r="380" />
+            {[352, 334, 316, 298, 280, 262, 244, 226, 208, 190].map((r) => (
+              <circle class="record-groove" cx="380" cy="380" r={r} />
+            ))}
+            <circle class="fill-accent" cx="380" cy="380" r="150" />
+            <circle class="fill-cream" cx="380" cy="380" r="18" />
+          </svg>
+          <PostCover name={latest.slug} />
+        </div>
+        <article class="post-latest">
+          <time datetime={latest.pubDate.toISOString().slice(0, 10)}>
+            {postDate(latest.pubDate, locale)}
+          </time>
+          <h2>
+            <a href={getRelativeLocaleUrl(locale, `blog/${latest.slug}`)}>{latest.title}</a>
+          </h2>
+          <p>{latest.description}</p>
+        </article>
+      </>
+    )}
   </div>
-  <ul class="post-list">
-    {posts.map((post) => (
-      <li>
-        <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
-          {postDate(post.data.pubDate, locale)}
-        </time>
-        <h2>
-          <a href={getRelativeLocaleUrl(locale, `blog/${post.id.split('/')[1]}`)}>
-            {post.data.title}
-          </a>
-        </h2>
-        <p>{post.data.description}</p>
-      </li>
-    ))}
-  </ul>
+  {older.length > 0 && (
+    <ul class="post-list">
+      {older.map((post) => (
+        <li>
+          <PostCover name={post.slug} />
+          <div>
+            <time datetime={post.pubDate.toISOString().slice(0, 10)}>
+              {postDate(post.pubDate, locale)}
+            </time>
+            <h2>
+              <a href={getRelativeLocaleUrl(locale, `blog/${post.slug}`)}>{post.title}</a>
+            </h2>
+            <p>{post.description}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )}
 </SiteLayout>

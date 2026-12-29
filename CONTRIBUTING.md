@@ -1,6 +1,6 @@
 # Contributing to the Orpheonami website
 
-Thanks for your interest. This repository is the website only; the software lives in the [client](https://github.com/Orpheonami/Orpheonami-Client) and [daemon](https://github.com/Orpheonami/Orpheonami-Demon) repositories.
+Thanks for your interest. This repository is the website only; the software lives in the [client](https://github.com/Orpheonami/Orpheonami-Client) and [daemon](https://github.com/Orpheonami/Orpheonami-Demon) repositories, which are not public yet.
 
 ## Before you start
 

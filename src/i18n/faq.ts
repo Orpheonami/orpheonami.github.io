@@ -1,3 +1,4 @@
+import { componentsArePublic as open } from '../release';
 import type { Locale } from './messages';
 
 type Question = { id: string; question: string; answer: string };
@@ -72,7 +73,9 @@ export const faqCopy: Record<Locale, FaqCopy> = {
       {
         id: 'license',
         question: 'Is it free and open source?',
-        answer: 'Yes, under the AGPL license.',
+        answer: open
+          ? 'Yes, under the AGPL license.'
+          : 'The client and the daemon are free and use the AGPL license, but their code is not public yet.',
       },
       {
         id: 'legal',
@@ -143,7 +146,9 @@ export const faqCopy: Record<Locale, FaqCopy> = {
       {
         id: 'license',
         question: '¿Es gratis y de código abierto?',
-        answer: 'Sí, con licencia AGPL.',
+        answer: open
+          ? 'Sí, con licencia AGPL.'
+          : 'El cliente y el demonio son gratuitos y usan la licencia AGPL, pero su código todavía no es público.',
       },
       {
         id: 'legal',

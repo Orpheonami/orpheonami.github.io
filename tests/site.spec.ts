@@ -190,6 +190,17 @@ test('the blog is in the menu and its posts lead to real pages', async ({ page }
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Una web antes de la beta');
 });
 
+test('no page links to the private repositories and the guides say why', async ({ page }) => {
+  const sitemap = await (await page.request.get('sitemap.xml')).text();
+  for (const [, url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
+    const html = await (await page.request.get(new URL(url!).pathname)).text();
+    expect(html, url).not.toMatch(/Orpheonami\/Orpheonami-(Client|Demon)/);
+  }
+
+  await page.goto('en/docs/install-daemon/');
+  await expect(page.locator('.page-banner')).toContainText('is not public yet');
+});
+
 test('the support link opens the provided Ko-fi page', async ({ page }) => {
   await page.route('https://ko-fi.com/spicymip17', (route) =>
     route.fulfill({ status: 200, contentType: 'text/html', body: 'Ko-fi' }),

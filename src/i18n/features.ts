@@ -1,3 +1,4 @@
+import { componentsArePublic as open } from '../release';
 import type { Locale } from './messages';
 import type { Page } from './page';
 
@@ -6,8 +7,7 @@ export const featuresCopy: Record<Locale, Page> = {
     pageTitle: 'Features · Orpheonami',
     description: 'What the Orpheonami desktop client and daemon do for search, transfers and chat.',
     title: 'Features',
-    intro:
-      'There is no public release yet. This is what the desktop client and the daemon do today in their source code.',
+    intro: `There is no public release yet. This is what the desktop client and the daemon do today in their source code${open ? '' : ', which is not public yet'}.`,
     sections: [
       {
         id: 'search',
@@ -58,8 +58,7 @@ export const featuresCopy: Record<Locale, Page> = {
     description:
       'Qué hacen el cliente de escritorio y el demonio de Orpheonami en búsquedas, transferencias y chat.',
     title: 'Características',
-    intro:
-      'Todavía no hay una versión pública. Esto es lo que hoy hacen el cliente de escritorio y el demonio en su código fuente.',
+    intro: `Todavía no hay una versión pública. Esto es lo que hoy hacen el cliente de escritorio y el demonio en su código fuente${open ? '' : ', que todavía no es público'}.`,
     sections: [
       {
         id: 'search',

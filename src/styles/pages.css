@@ -281,3 +281,8 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* Long words would otherwise widen the page on very narrow windows. */
+.prose {
+  overflow-wrap: anywhere;
+}

@@ -96,7 +96,7 @@ test('the privacy page is linked from the footer in both languages', async ({ pa
   expect(await ids()).toEqual(english);
 });
 
-for (const page_ of ['contribute']) {
+for (const page_ of ['features', 'architecture', 'contribute']) {
   test(`${page_} is linked from the footer and keeps its place between languages`, async ({
     page,
   }) => {
@@ -155,7 +155,7 @@ test('pages carry sharing data and are listed in the sitemap', async ({ page }) 
 
   const sitemap = await (await page.request.get('sitemap.xml')).text();
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]!);
-  expect(urls).toHaveLength(24);
+  expect(urls).toHaveLength(28);
   for (const url of urls) {
     expect((await page.request.get(new URL(url).pathname)).status(), url).toBe(200);
   }
@@ -240,6 +240,8 @@ test('the content security policy allows the pages and nothing else', async ({ p
     'en/docs/',
     'es/docs/install-daemon/',
     'en/contribute/',
+    'en/features/',
+    'en/architecture/',
     '404.html',
   ]) {
     await page.goto(path);
@@ -304,6 +306,8 @@ test('keyboard focus and responsive layouts remain usable', async ({ page }) => 
     'es/docs/',
     'es/docs/administration/',
     'es/contribute/',
+    'es/features/',
+    'es/architecture/',
     '404.html',
   ]) {
     await page.goto(path);
@@ -322,7 +326,17 @@ for (const locale of ['en', 'es'] as const) {
         page,
       }) => {
         await page.setViewportSize({ width, height: 900 });
-        const pages = ['', 'faq/', 'downloads/', 'privacy/', 'docs/', 'docs/api/', 'contribute/'];
+        const pages = [
+          '',
+          'faq/',
+          'downloads/',
+          'privacy/',
+          'docs/',
+          'docs/api/',
+          'contribute/',
+          'features/',
+          'architecture/',
+        ];
         for (const path of [...pages.map((page) => `${locale}/${page}`), '404.html']) {
           await page.goto(path);
           await page.getByRole('combobox').selectOption(theme);

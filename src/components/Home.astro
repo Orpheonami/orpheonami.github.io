@@ -1,4 +1,5 @@
 ---
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import { siteCopy, type Locale } from '../i18n/messages';
 import ClientDesktop from './ClientDesktop.astro';
 import HeroLettering from './HeroLettering.astro';
@@ -80,6 +81,9 @@ const swell = (position: number) =>
         <li>{feature}</li>
       ))}
     </ul>
+    <a class="section-more" href={getRelativeLocaleUrl(locale, 'features')}>
+      {copy.allFeatures}
+    </a>
   </div>
 </section>
 
@@ -107,4 +111,7 @@ const swell = (position: number) =>
       ))}
     </ol>
   </div>
+  <a class="section-more" href={getRelativeLocaleUrl(locale, 'architecture')}>
+    {copy.architectureDetails}
+  </a>
 </section>

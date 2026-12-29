@@ -1,0 +1,112 @@
+/* The page is cut in two at the zero, with a language at each end of the cable. */
+
+.cut {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+/* Each half hides the strings of the other one and lets its own reach the edge of the page. */
+.cut section {
+  display: grid;
+  overflow: hidden;
+  padding: calc(70 * var(--u)) var(--pad) calc(80 * var(--u));
+  align-content: start;
+}
+
+.cut svg {
+  width: calc(570 * var(--u));
+  height: auto;
+  margin-bottom: calc(130 * var(--u));
+  overflow: visible;
+}
+
+.cut-en {
+  --string: var(--cream);
+  --string-gap: var(--desk);
+  background: var(--desk);
+  color: var(--cream);
+}
+
+.cut-en svg {
+  margin-right: calc(-1 * var(--pad));
+  justify-self: end;
+}
+
+.cut-es {
+  --string: var(--petrol);
+  --string-gap: var(--cream);
+  background: var(--coral);
+  color: #00303a;
+}
+
+.cut-es svg {
+  margin-top: calc(70 * var(--u));
+  margin-bottom: calc(60 * var(--u));
+  margin-left: calc(-1 * var(--pad));
+}
+
+.cut h1,
+.cut h2 {
+  font-size: calc(92 * var(--u));
+  letter-spacing: -0.07em;
+}
+
+.cut p {
+  margin-top: 1rem;
+  font-size: clamp(1.0625rem, 1.6cqw, 3.2rem);
+}
+
+.cut ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  gap: 0 2rem;
+}
+
+.cut a {
+  display: inline-block;
+  padding-block: 0.6rem;
+  font-size: clamp(1.0625rem, 1.4cqw, 2.8rem);
+  font-weight: 600;
+}
+
+.cut a:focus-visible {
+  outline-color: currentcolor;
+}
+
+@media (max-width: 760px) {
+  .cut section {
+    padding-block: 2rem 2.25rem;
+  }
+
+  .cut svg {
+    width: 44cqw;
+    margin-bottom: 2.75rem;
+  }
+
+  .cut-es svg {
+    margin-top: 1rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .cut h1,
+  .cut h2 {
+    font-size: 7.2cqw;
+    line-height: 1.05;
+  }
+
+  .cut ul {
+    display: grid;
+  }
+}
+
+@media (max-width: 260px) {
+  .cut {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cut h1,
+  .cut h2 {
+    font-size: 1.25rem;
+  }
+}

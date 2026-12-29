@@ -1,24 +1,35 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import Strings from '../components/Strings.astro';
+import { setNumber } from '../graphics/strings';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { locales, siteCopy } from '../i18n/messages';
-import '../styles/pages.css';
+import '../styles/404.css';
 
 // GitHub Pages serves one error page for every address, so it speaks both languages.
 const text = {
   en: { title: 'Page not found', body: 'There is nothing at this address.' },
   es: { title: 'Página no encontrada', body: 'No hay nada en esta dirección.' },
 };
+// One cable that comes in on the left and leaves on the right. The page cuts it at the zero.
+const cable = `M-3000 265H95${setNumber('404')}M770 265H4000`;
+const half = 391;
 ---
 
 <SiteLayout locale="en" path="404" title="Page not found · Orpheonami" notFound>
-  <div class="page-banner">
-    <h1>{text.en.title}</h1>
-  </div>
-  <div class="not-found">
-    {locales.map((locale) => (
-      <section lang={locale}>
-        {locale === 'es' && <h2>{text.es.title}</h2>}
+  <div class="cut">
+    {locales.map((locale, side) => (
+      <section lang={locale} class={`cut-${locale}`}>
+        <svg
+          viewBox={`${side * half} 0 ${half} 400`}
+          width={half}
+          height="400"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <Strings d={cable} />
+        </svg>
+        {locale === 'en' ? <h1>{text.en.title}</h1> : <h2>{text.es.title}</h2>}
         <p>{text[locale].body}</p>
         <ul>
           <li>

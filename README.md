@@ -44,7 +44,8 @@ pnpm verify
 - TypeScript 6.0.3 in Astro's strictest configuration.
 - pnpm 12.27.0 with exact direct dependency versions and a committed lockfile.
 - Native CSS custom properties for light, dark, and system themes. The visual system uses the Orpheonami logo palette plus lilac, Comfortaa headings, Familjen Grotesk text and Silkscreen labels.
-- One motif runs through the page: five parallel strings. `src/graphics/strings.ts` draws the hero lettering with them, and they return as track lines, window title bars, the connection cable and the footer waves. `src/graphics/pixels.ts` holds the pixel icons and `src/graphics/waves.ts` the wave pattern. All artwork is generated as SVG at build time.
+- One motif runs through the page: five parallel strings. `src/graphics/strings.ts` draws the hero lettering with them, and they return as track lines, window title bars, the connection cable and the footer waves. `src/graphics/pixels.ts` holds the pixel icons, `src/graphics/waves.ts` the wave pattern and `src/graphics/cover.ts` the cover of each blog post, drawn from its name. All artwork is generated as SVG at build time.
+- Each page has its own composition and style sheet in `src/styles`, laid out on a drawing 1600 units wide: `--u` is one unit.
 - Astro Content Collections for Markdown documentation and blog entries. MDX is not installed until a content need justifies it.
 - ESLint covers the TypeScript files; `astro check` covers Astro templates and project types; Prettier formats the project.
 - Playwright and axe-core provide initial browser and accessibility checks.
